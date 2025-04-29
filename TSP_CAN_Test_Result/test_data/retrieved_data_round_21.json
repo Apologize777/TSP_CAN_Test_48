@@ -1,0 +1,4851 @@
+{
+    "code": 0,
+    "errorKey": null,
+    "message": "success",
+    "data": {
+        "total": 51,
+        "pageNo": 0,
+        "pageSize": 1,
+        "rows": [
+            {
+                "vin": "ME11ERE19ST011731",
+                "vno": null,
+                "ts": 1745849248000,
+                "serverTs": 1745849248870,
+                "cmd": 2,
+                "data": null,
+                "cmds": 0,
+                "hex": "232302fe4d4531314552453139535430313137333101031d19041c16071c01ff030100000001fded0000000000070f9fec000002010100001f402e201e0000071005010000000000000000060101ffff0101ffff0101ff0101ff070000001000000000000801010000000000000001000901010000a00066000000000000000000000000000000001500000000000000000000150000000000000000000000000000000000000000000000000000000000000000000000000000001500000000000000000000000000000000000000000000000000000000000000000000a1001100000000ff000000000000000000000000a20011ff00000000ff000000ff000fff00000000a300140000000000c80000000000000000000000000000a4002a000000000000000000000000000000000000000000000000000000000000000000000000000001400000a500660000fa00000000000000000000000000000000ff00ffff00010000ff0000000000000000000000000000000000ffff1c200000000000000000000000000000000000640303ffffffffffff010103ffffffffff030f031e782800000000ff0000000000000000a6003303ffffffffffff071fff01070101010040000000000000000001ff00ffffff01070303ff01010101ff01ff01ff03ff03ff03ffa70071ff000000000000000000ff000000ff000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffff0fff0107ff0101010100282800000000000000ffff00000000000000ff1fff1fff3fff1fff00ffffff00ffff011fffffffffffffff00a80028ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffa900120000ff0fffff0000000000005c00a72da20daa00480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffab004830703070000000008000800000001838271000000000000000000000000000000000000000000000000000ff00000000000000000000000000000000020000000000000000307000e1",
+                "headerNames": [
+                    "纵向功能激活标志位",
+                    "ELK工作状态",
+                    "控制器请求的转角值",
+                    "EPS模式切换请求",
+                    "方向盘振动请求",
+                    "EPS角度控制请求和控制激活激活请求",
+                    "EPS扭矩请求",
+                    "LCC状态机",
+                    "LCC抑制、退出条件",
+                    "转向灯请求",
+                    "超车辅助功能系统状态",
+                    "EPS助力请求系数",
+                    "LKA_LDW抑制条件",
+                    "HMA抑制条件",
+                    "ELK抑制条件",
+                    "ACC/AEB/TJA/ICA故障状态",
+                    "ACC轮端扭矩请求激活状态",
+                    "ACC轮端扭矩请求值（Nm）",
+                    "FCM计算的轮端减速度（m/s2）",
+                    "ACC目标加速度值（m/s2）",
+                    "ACC弯道降速系统状态",
+                    "ACC目标加速度激活状态",
+                    "ACC抑制/退出条件",
+                    "ACC快退/慢退请求",
+                    "ACC目标减速度值（m/s2）",
+                    "ACC减速到停止状态",
+                    "ACC请求启动",
+                    "ACC目标减速度请求",
+                    "ACC状态机",
+                    "EPB请求",
+                    "前方对象ID",
+                    "AEB目标减速度值（m/s2）",
+                    "AEB刹停状态",
+                    "AEB刹停状态",
+                    "ABA请求",
+                    "EBA请求",
+                    "AWB等级",
+                    "ABA等级",
+                    "指示AEB系统的状态",
+                    "预充压请求",
+                    "AWB请求",
+                    "智能远近光灯状态",
+                    "远光灯请求",
+                    "AEB设置反馈信号",
+                    "AEB录制请求",
+                    "ELK设置反馈信号",
+                    "HMA设置反馈信号",
+                    "用于指示摄像头初始化的状态",
+                    "SLWF功能开关状态反馈",
+                    "指示当前道路的限速状态",
+                    "ISA功能的级联声音报警",
+                    "限速报警",
+                    "SLIF功能开关状态反馈",
+                    "ELK右侧工作模式",
+                    "ELK左侧工作模式",
+                    "交通标识",
+                    "交通标识纵向距离（m）",
+                    "交通标志识别设置反馈",
+                    "交通标识横向距离（m）",
+                    "交通限速值",
+                    "SLIF功能运行状态",
+                    "LCC接管请求",
+                    "脱手警告",
+                    "LKA音频报警",
+                    "摄像头故障状态",
+                    "ACC目标ID",
+                    "躲避卡车设置反馈",
+                    "前车起步提醒",
+                    "ADAS功能不可用原因",
+                    "ACC目标车速（km/h）",
+                    "ACC接管提醒",
+                    "LCC设置反馈",
+                    "ADAS功能向驾驶员提醒请求",
+                    "ACC时距",
+                    "ADAS功能退出原因",
+                    "前碰撞预警预报警",
+                    "前碰撞预警",
+                    "ACC状态机",
+                    "LDW设置反馈信号",
+                    "LDW状态",
+                    "LKA抑制原因",
+                    "LKA设置反馈",
+                    "左车道线颜色",
+                    "LKA状态",
+                    "LDW报警方式设置反馈",
+                    "右车道线颜色",
+                    "AEB目标ID",
+                    "LCC横向接管请求",
+                    "LDW音频警告",
+                    "后向AEB工作状态",
+                    "FCW设置反馈",
+                    "换挡杆请求位置",
+                    "右侧开关11状态",
+                    "右侧开关12状态",
+                    "右侧开关13状态",
+                    "前雨刮开关状态",
+                    "近光灯开关状态",
+                    "远光灯开关状态",
+                    "超车灯开关状态",
+                    "自动大灯状态",
+                    "左转向灯开关状态",
+                    "右转向灯开关状态",
+                    "主驾安全带未系告警",
+                    "副驾安全带未系告警",
+                    "副驾（中座）安全带未系告警",
+                    "碰撞信号",
+                    "当前国家",
+                    "指示当前所在国家",
+                    "远程上下电请求",
+                    "远程开关方向盘加热请求",
+                    "远程开关座椅加热加热请求",
+                    "HU空调开/关控制信号",
+                    "HU软开关空调运行模式设置信号",
+                    "HU软开关空调温度设置信号（℃）",
+                    "空调内/外循环调节开关设置信号",
+                    "HU空调风量挡位调节信号",
+                    "HU强制除霜开关",
+                    "HU空调出风模式设置信号",
+                    "HU空调AUTO开关",
+                    "远程空调",
+                    "远程通风",
+                    "远程空调温度设置（℃）",
+                    "远程强制除霜",
+                    "右侧RCTA报警",
+                    "RCTA设置反馈",
+                    "BSD设置反馈",
+                    "左侧BSD报警",
+                    "右侧BSD报警",
+                    "RCTB减速度值（m/s2）",
+                    "RCW报警信号",
+                    "FOV模式切换请求",
+                    "RCTB减速度请求",
+                    "左侧RCTA报警",
+                    "DOW设置反馈",
+                    "雷达遮挡状态",
+                    "雷达故障状态",
+                    "RCW设置反馈",
+                    "DOW左后门报警信号",
+                    "DOW右后门报警信号",
+                    "DOW左前门报警信号",
+                    "DOW右侧报警信号",
+                    "DOW左侧报警信号",
+                    "倒车雷达后左雷达障碍物距离（cm）",
+                    "倒车雷达后左中雷达障碍物距离（cm）",
+                    "倒车雷达后右中雷达障碍物距离（cm）",
+                    "倒车雷达右后雷达障碍物距离（cm）",
+                    "后左侧区域障碍物距离（cm）",
+                    "后左中侧区域障碍物距离（cm）",
+                    "后右中侧区域障碍物距离（cm）",
+                    "后右侧区域障碍物距离（cm）",
+                    "倒车雷达左前障碍物距离（cm）",
+                    "倒车雷达前左中障碍物距离（cm）",
+                    "倒车雷达前右中障碍物距离（cm）",
+                    "倒车雷达右前障碍物距离（cm）",
+                    "前左侧区域障碍物距离（cm）",
+                    "前左中侧区域障碍物距离（cm）",
+                    "前右中侧区域障碍物距离（cm）",
+                    "前右侧区域障碍物距离（cm）",
+                    "倒车雷达声音报警",
+                    "开关状态反馈信号",
+                    "倒车雷达系统状态",
+                    "后向AEB工作状态",
+                    "后向AEB设置反馈",
+                    "后向AEB激活请求",
+                    "后向AEB减速度值（m/s^2）",
+                    "后碰撞预警距离报警（cm）",
+                    "动态制动状态",
+                    "制动踏板行程（mm）",
+                    "制动踏板行程-百分比（%）",
+                    "制动行程传感器故障",
+                    "制动灯点亮请求",
+                    "制动踏板行程传感器故障",
+                    "拐点压力值（bar）",
+                    "驾驶员是否踩下制动踏板",
+                    "指示制动盘温度是否过高",
+                    "EHB输入推杆百分比",
+                    "右Moc状态",
+                    "自适应制动辅助激活状态",
+                    "自动警告制动激活状态",
+                    "自动紧急制动激活状态",
+                    "动态驻车请求",
+                    "左Moc状态",
+                    "EPB故障灯状态",
+                    "EPB故障状态",
+                    "EPB执行机构统一状态",
+                    "制动液位报警",
+                    "EHB故障状态",
+                    "AVH点灯请求",
+                    "HHC状态",
+                    "制动能量回收状态",
+                    "AVH功能状态",
+                    "电子助力器外部请求可用状态",
+                    "电子助力器制动灯请求",
+                    "EHB警告灯请求",
+                    "车辆静止状态",
+                    "ESC左前轮方向",
+                    "ESC左前轮速度（KPH）",
+                    "ESC右前轮方向",
+                    "ESC右前轮速度（KPH）",
+                    "主缸压力（bar）",
+                    "ESC左后轮方向",
+                    "ESC左后轮速度（KPH）",
+                    "ESC右后轮方向",
+                    "ESC右后轮速度（KPH）",
+                    "纵向加速度值（g）",
+                    "横向加速度值（g）",
+                    "横摆角速度（°/s）",
+                    "右Moc状态1",
+                    "ESC/TCS故障",
+                    "ABS激活状态",
+                    "车速（KPH）",
+                    "EBD故障",
+                    "ABS故障/正常电流运行状态",
+                    "TCS激活状态",
+                    "ESP激活状态",
+                    "请求点亮刹车灯",
+                    "RMI 激活状态",
+                    "CDP激活状态",
+                    "ESS激活状态",
+                    "电子制动力分配激活信号",
+                    "ESC关闭状态",
+                    "坡度信号（%）",
+                    "响应触觉请求的可用性",
+                    "横向驾驶服务可用性",
+                    "EPS电机的实际转矩输出",
+                    "内部允许的最大RPC扭矩(TBT级)",
+                    "内部允许的最小RPC扭矩(TBT级)",
+                    "触觉警告服务激活",
+                    "横向运动控制转向扭矩服务激活",
+                    "横向角度控制可用状态",
+                    "最大允许控制角速度（°/s）",
+                    "最大允许控制角度（°）",
+                    "EPS转向扭矩（Nm）",
+                    "横向角度控制激活状态",
+                    "LKS中断原因反馈",
+                    "扭矩传感器测量结果的有效性",
+                    "方向盘转角（Deg）",
+                    "方向盘转角速度（Deg/sec）",
+                    "方向盘角度的标定",
+                    "方向盘转角失效",
+                    "方向盘助力状态",
+                    "验证所测扭力杆扭矩",
+                    "电动助力模式状态",
+                    "EPS模式设置抑制反馈",
+                    "基本助力功能发生故障",
+                    "测量扭力杆扭矩（Nm）",
+                    "EPS助力电流信号（Amp）",
+                    "EPS高级模式状态",
+                    "EPS故障等级",
+                    "驾驶员脱手探测状态",
+                    "CCorCP连接状态",
+                    "CC电阻值（Ω）",
+                    "CP信号占空比（%）",
+                    "CP信号幅值电压（V）",
+                    "OBC流程码",
+                    "DCC低压端实际电压（V）",
+                    "DCC实际运行模式",
+                    "DCC低压端实际电流（A）",
+                    "高压互锁系统故障",
+                    "DCDC系统失效状态",
+                    "IPU过温故障",
+                    "DCC降级运行模式",
+                    "DCC预充完成标志位",
+                    "OBC直流侧高压回路连接状态",
+                    "OBC充放电工作时，HVDC侧电流（A）",
+                    "交流充电系统失效状态",
+                    "交流充电枪连接状态",
+                    "交流充电机根据充放电模式，请求充电或者放电",
+                    "OBC充放电工作时，HVDC侧电压（V）",
+                    "交流充电系统实际运行模式",
+                    "枪实际功率（kW）",
+                    "DCDC高压侧实际电流（A）",
+                    "DCDC高压侧实际电压（V）",
+                    "设备内部温度（℃）",
+                    "充电枪温度（℃）",
+                    "GB S2开关状态",
+                    "OBC唤醒VCU的模式",
+                    "充电枪电子锁状态",
+                    "充放电中，OBC允许最大充放电功率（kW）",
+                    "充电枪L3电压状态",
+                    "充电枪L2电压状态",
+                    "充电枪L1电压状态",
+                    "L1相电压（V）",
+                    "L2相电压（V）",
+                    "L3相电压（V）",
+                    "L1相电流（A）",
+                    "L2相电流（A）",
+                    "L3相电流（A）",
+                    "电池包热失控报警信号",
+                    "绝缘故障报警",
+                    "BMS供电电压状态",
+                    "预充继电器状态",
+                    "主正继电器状态",
+                    "主负继电器状态",
+                    "电池管理系统运行状态",
+                    "放电高压互锁状态",
+                    "充电高压互锁状态",
+                    "BMS紧急下电请求",
+                    "动力总成连接状态",
+                    "BMS热失控防爆阀状态",
+                    "热失控传感器故障",
+                    "电池包均衡状态",
+                    "BMS失效状态",
+                    "BMS故障码索引",
+                    "SOC_Rpt_电池表显剩余电量（%）",
+                    "SOH_高压电池健康状态（%）",
+                    "直流充电座最高温度（℃）",
+                    "BMS板载最高温度（℃）",
+                    "直流充电最大允许充电电流（A）",
+                    "电子锁开关控制",
+                    "直流充电最大允许充电电压（V）",
+                    "充电桩A+辅助信号",
+                    "直流充电请求",
+                    "直流充电继电器状态",
+                    "电子锁开关状态",
+                    "BMS交流充电实际状态",
+                    "电池实际出水口温度（℃）",
+                    "电池实际入水口温度（℃）",
+                    "高压电池对地绝缘阻值（mΩ）",
+                    "交流充电最大允许充电电压（V）",
+                    "交流充电最大允许充电电流（A）",
+                    "直流枪插抢连接状态",
+                    "剩余充电时间（min）",
+                    "直流充电桩实际输出电流（A）",
+                    "直流充电实际状态",
+                    "直流充电桩实际输出电压（V）",
+                    "桩实际输入功率（kW）",
+                    "平均电芯温度（℃）",
+                    "最大持续放电电流（A）",
+                    "能量回收最大持续充电电流（A）",
+                    "电池最大瞬时放电电流（A）",
+                    "能量回收最大瞬时充电电流（A）",
+                    "所有电池包平均单体电压（mV）",
+                    "主负继电器铜牌温度（℃）",
+                    "最高电芯温度限制值（℃）",
+                    "最高单体电压限制值（V）",
+                    "最低电芯温度限制值（℃）",
+                    "充电桩功率小于车辆允许功率标志位",
+                    "最低单体电压限制值（V）",
+                    "电池类型",
+                    "BMS硬件版本",
+                    "电池包识别标识(用于VCU识别不同电池包)",
+                    "BMS软件版本",
+                    "高压电池容量（Ah）",
+                    "名义单体容量（Ah）",
+                    "充电目标SOC反馈（%）",
+                    "接收SPN2560=0X00的充电机辨识报文超时",
+                    "接收SPN2560=0XAA的充电机辨识报文超时",
+                    "接收充电机的时间同步和充电机最大输出能力超时",
+                    "接收充电机完成充电准备报文超时",
+                    "接收充电机充电状态报文超时",
+                    "接收充电机中止充电报文超时",
+                    "接收充电机充电统计报文超时",
+                    "接收BMS和车辆的辨识报文超时",
+                    "接收电池充电参数报文超时",
+                    "接收BMS完成充电准备报文超时",
+                    "接收电池充电总状态报文超时",
+                    "接收电池充电要求报文超时",
+                    "接收BMS中止充电报文超时",
+                    "接收BMS充电统计报文超时",
+                    "达到所需的SOC目标值",
+                    "达到总电压设定值",
+                    "到达单体电压设定值",
+                    "充电机主动中止",
+                    "绝缘故障",
+                    "输出连接器过温故障",
+                    "BMS元件、输出连接线过温",
+                    "充电连接器故障",
+                    "电池组温度过高故障",
+                    "高压继电器故障",
+                    "检测点2电压检测故障",
+                    "其他故障",
+                    "电流过大",
+                    "电压异常",
+                    "到达充电机设定的条件中止",
+                    "人工中止",
+                    "故障中止",
+                    "BMS主动中止",
+                    "充电机过温故障",
+                    "充电机连接器故障",
+                    "充电机内部过温故障",
+                    "所需电量不能传送",
+                    "充电机急停故障",
+                    "其他故障",
+                    "电流不匹配",
+                    "电压异常",
+                    "左区温度反馈（℃）",
+                    "手动强制除霜开关反馈",
+                    "AC AUTO状态",
+                    "出风模式状态",
+                    "风量档位实际值",
+                    "AC Power状态反馈",
+                    "空调在自动模式下的吹风状态",
+                    "空调模式设置状态",
+                    "内外循环设置状态",
+                    "后视镜加热状态",
+                    "强制除霜请求",
+                    "环境温度有效性",
+                    "室内温度（℃）",
+                    "环境温度（℃）",
+                    "室外换热器出口温度（℃）",
+                    "蒸发器表面温度（℃）",
+                    "蒸发器出口温度（℃）",
+                    "chiller出口温度（℃）",
+                    "左转向灯状态",
+                    "右转向灯状态",
+                    "远光灯状态",
+                    "近光灯状态",
+                    "日间行车灯状态",
+                    "前雾灯状态",
+                    "后雾灯状态",
+                    "位置灯状态",
+                    "倒车灯状态",
+                    "制动灯状态",
+                    "背光灯状态",
+                    "自动大灯功能状态",
+                    "前雾灯开关状态",
+                    "后雾灯开关状态",
+                    "转向灯状态",
+                    "白天黑夜状态",
+                    "伴我回家延时时间反馈",
+                    "低音喇叭请求",
+                    "行李箱开关状态",
+                    "左前门开关状态",
+                    "右前门开关状态",
+                    "左后门开关状态",
+                    "右后门开关状态",
+                    "主驾门把手微动开关",
+                    "副驾门把手微动开关",
+                    "左前胎压状态",
+                    "右前胎压状态",
+                    "左后胎压状态",
+                    "右后胎压状态",
+                    "前雨刮控制状态",
+                    "前雨刮电机状态",
+                    "前洗涤状态",
+                    "左前车窗状态",
+                    "右前车窗状态",
+                    "左前车窗电机状态",
+                    "右前车窗电机状态",
+                    "车身防盗报警状态",
+                    "PS认证结果",
+                    "RKE 请求",
+                    "驾驶侧PE认证访问",
+                    "右前门PE认证访问",
+                    "PS请求",
+                    "雨刮间歇时间设置反馈",
+                    "BCM_StartReq",
+                    "车速超出四门闭锁设置反馈",
+                    "钥匙在车内状态",
+                    "已匹配钥匙数量",
+                    "禁用钥匙数量",
+                    "车内存在有效钥匙",
+                    "钥匙状态",
+                    "钥匙被禁止",
+                    "钥匙电池低电量报警",
+                    "警告钥匙离开车内",
+                    "提示请将钥匙靠近线圈",
+                    "PEPS迎宾状态",
+                    "方向盘加热状态",
+                    "后视镜加热状态",
+                    "伴我回家/迎宾/照我上车LOGO点亮标志位",
+                    "主驾座椅加热状态",
+                    "射频初始化状态",
+                    "前舱盖微动开关状态有效性",
+                    "前舱盖微动开关状态",
+                    "主驾占座",
+                    "暴雨指示(ME11预留)",
+                    "节电输出状态",
+                    "前顶灯输出状态",
+                    "货厢灯输出状态",
+                    "雨刮归位状态",
+                    "左前胎压值（kpa）",
+                    "右前胎压值（kpa）",
+                    "左后胎压值（kpa）",
+                    "右后胎压值（kpa）",
+                    "实际轮端扭矩（Nm）",
+                    "驾驶员请求轮端扭矩（Nm）",
+                    "最大允许驱动轮端扭矩（Nm）",
+                    "能量回收状态",
+                    "最大允许轮端扭矩状态",
+                    "制动能量回收的最大可用扭矩（Nm）",
+                    "功率回收实际车轮扭矩（Nm）",
+                    "VCU请求起步",
+                    "制动能量回收轮端扭矩状态",
+                    "制动能量回收实际轮端扭矩（Nm）",
+                    "实际电机端转速（r/min）",
+                    "WLTP续航里程距离（km）",
+                    "预估续驶里程距离（km）",
+                    "VCU信息提示",
+                    "IBS补电允许（次数）",
+                    "IBS补电允许（电池SOC）",
+                    "IBS补电允许（蓄电池电压）",
+                    "IBS补电次数（RTC唤醒次数）",
+                    "IBS补电状态",
+                    "IBS补电失败累计次数",
+                    "禁止RTC唤醒补电",
+                    "车辆实际驾驶强度",
+                    "车辆实际回收强度",
+                    "远程运营许可",
+                    "远程锁车版本",
+                    "远程限速等级",
+                    "远程控制锁反馈",
+                    "远程寻车反馈",
+                    "远程锁车版本切换反馈",
+                    "远程限速执行反馈",
+                    "远程禁止上电执行反馈",
+                    "远程上下电反馈",
+                    "远程开关方向盘加热反馈",
+                    "远程开关座椅加热加热反馈",
+                    "动力总成运行模式",
+                    "车辆实际档位",
+                    "系统电源模式",
+                    "12V电池低压状态",
+                    "跛行模式",
+                    "警示灯状态",
+                    "中控锁状态",
+                    "整车电源状态",
+                    "左前门锁状态",
+                    "车辆实际驾驶模式1",
+                    "OBD口诊断仪在线状态信号",
+                    "HDC状态",
+                    "加速踏板位置（%）",
+                    "制动踏板位置（%）",
+                    "EPB拉起/释放请求",
+                    "定速巡航状态",
+                    "定速巡航目标速度（km/h）",
+                    "载重估计值（kg）",
+                    "载重分布",
+                    "VCU允许ACC开启标志位",
+                    "加速踏板位置传感器状态",
+                    "驾驶员请求扭矩大于FCM请求扭矩",
+                    "ACC目标减速度（m/s2）",
+                    "ACC目标减速度请求",
+                    "制动扭矩请求（Nm）",
+                    "ACC请求VLC减速到停止"
+                ],
+                "protocolData": [
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "verticalActivationFlagBit",
+                        "name": "纵向功能激活标志位",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "elkOperatingStatus",
+                        "name": "ELK工作状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-780.0",
+                        "unit": null,
+                        "code": "angularValue",
+                        "name": "控制器请求的转角值",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "EPSModeSwitchRequest",
+                        "name": "EPS模式切换请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "steeringWheelVibrationRequest",
+                        "name": "方向盘振动请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "AngleAndActivationRequest",
+                        "name": "EPS角度控制请求和控制激活激活请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "转向扭矩请求未激活",
+                        "unit": null,
+                        "code": "epsTorqueRequest",
+                        "name": "EPS扭矩请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "TJA/ICA关闭",
+                        "unit": null,
+                        "code": "LCCStateMachine",
+                        "name": "LCC状态机",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "TJA/ICA没有被抑制",
+                        "unit": null,
+                        "code": "LCCSuppressionExitCondition",
+                        "name": "LCC抑制、退出条件",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有命令",
+                        "unit": null,
+                        "code": "TurnSignalRequest",
+                        "name": "转向灯请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "overtakingAssistSystemState",
+                        "name": "超车辅助功能系统状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": null,
+                        "code": "epsAssistanceReqCoefficient",
+                        "name": "EPS助力请求系数",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "LKA/LDW没有被抑制",
+                        "unit": null,
+                        "code": "LKALDWSuppressionCondition",
+                        "name": "LKA_LDW抑制条件",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "HMA无抑制",
+                        "unit": null,
+                        "code": "HMASuppressionCondition",
+                        "name": "HMA抑制条件",
+                        "child": null
+                    },
+                    {
+                        "value": 21,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "elkSuppressionCondition",
+                        "name": "ELK抑制条件",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "正常",
+                        "unit": null,
+                        "code": "ACCAEBTJAICAErrorState",
+                        "name": "ACC/AEB/TJA/ICA故障状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "accTorqueReqActivationState",
+                        "name": "ACC轮端扭矩请求激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-6200.0",
+                        "unit": "Nm",
+                        "code": "accWheelEndTorqueRequestValue",
+                        "name": "ACC轮端扭矩请求值（Nm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-9.5",
+                        "unit": "m/s2",
+                        "code": "fcmWheelDecel",
+                        "name": "FCM计算的轮端减速度（m/s2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-5.0",
+                        "unit": "m/s2",
+                        "code": "accTargetAccelerationValue",
+                        "name": "ACC目标加速度值（m/s2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "accCurveDecelerationSysState",
+                        "name": "ACC弯道降速系统状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "TargetActivationState",
+                        "name": "ACC目标加速度激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 21,
+                        "displayValue": "CDP激活",
+                        "unit": null,
+                        "code": "accSuppressionExitCondition",
+                        "name": "ACC抑制/退出条件",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "accFastReturnSlowReturnReq",
+                        "name": "ACC快退/慢退请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-9.5",
+                        "unit": "m/s2",
+                        "code": "accTargetDecelerationValue",
+                        "name": "ACC目标减速度值（m/s2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "accCDecelerationToStopState",
+                        "name": "ACC减速到停止状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "accStartRequest",
+                        "name": "ACC请求启动",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "accTargetDecelerationRequest",
+                        "name": "ACC目标减速度请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭模式",
+                        "unit": null,
+                        "code": "accStateMachine",
+                        "name": "ACC状态机",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "epbRequest",
+                        "name": "EPB请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": null,
+                        "code": "frontObjectID",
+                        "name": "前方对象ID",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-16.0",
+                        "unit": "m/s2",
+                        "code": "aebTargetDecelerationValue",
+                        "name": "AEB目标减速度值（m/s2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有停止",
+                        "unit": null,
+                        "code": "aebStopState",
+                        "name": "AEB刹停状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有停止",
+                        "unit": null,
+                        "code": "aebStopState",
+                        "name": "AEB刹停状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "abaRequest",
+                        "name": "ABA请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "ebaRequest",
+                        "name": "EBA请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有等级",
+                        "unit": null,
+                        "code": "awbLevel",
+                        "name": "AWB等级",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "等级0",
+                        "unit": null,
+                        "code": "abaLevel",
+                        "name": "ABA等级",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "indicateAEBSystemState",
+                        "name": "指示AEB系统的状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "prechargeRequest",
+                        "name": "预充压请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有需求",
+                        "unit": null,
+                        "code": "awbRequest",
+                        "name": "AWB请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "intelligentHighLowBeamState",
+                        "name": "智能远近光灯状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "highBeamRequest",
+                        "name": "远光灯请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "AEB关闭",
+                        "unit": null,
+                        "code": "aEBSettingFeedbackSignal",
+                        "name": "AEB设置反馈信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "aebRecordingRequest",
+                        "name": "AEB录制请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ELK关闭",
+                        "unit": null,
+                        "code": "elkSettingFeedbackSignal",
+                        "name": "ELK设置反馈信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "HMA关闭",
+                        "unit": null,
+                        "code": "hmaSettingFeedbackSignal",
+                        "name": "HMA设置反馈信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "成功",
+                        "unit": null,
+                        "code": "cameraInitializationStatusIndication",
+                        "name": "用于指示摄像头初始化的状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "slwfFunctionSwitchStateFeedback",
+                        "name": "SLWF功能开关状态反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有限速",
+                        "unit": null,
+                        "code": "indicateCurrentRoadSpeedLimitStatus",
+                        "name": "指示当前道路的限速状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "isaFunctionCascadeSoundAlarm",
+                        "name": "ISA功能的级联声音报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "speedLimitAlarm",
+                        "name": "限速报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "slifFunctionSwitchStateFeedback",
+                        "name": "SLIF功能开关状态反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有信息",
+                        "unit": null,
+                        "code": "elkRightWorkingMode",
+                        "name": "ELK右侧工作模式",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有信息",
+                        "unit": null,
+                        "code": "elkLeftWorkingMode",
+                        "name": "ELK左侧工作模式",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "默认值",
+                        "unit": null,
+                        "code": "traffiacSign",
+                        "name": "交通标识",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "m",
+                        "code": "trafficSignLngDistance",
+                        "name": "交通标识纵向距离（m）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "TSR关闭",
+                        "unit": null,
+                        "code": "trafficSignRecognitionSettingFeedback",
+                        "name": "交通标志识别设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-32.0",
+                        "unit": "m",
+                        "code": "trafficSignLateralDistance",
+                        "name": "交通标识横向距离（m）",
+                        "child": null
+                    },
+                    {
+                        "value": 21,
+                        "displayValue": "100",
+                        "unit": null,
+                        "code": "trafficSpeedLimitValue",
+                        "name": "交通限速值",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "slifFunctionOperationalState",
+                        "name": "SLIF功能运行状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有激活",
+                        "unit": null,
+                        "code": "lccTakeOverRequest",
+                        "name": "LCC接管请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "handsOffWarning",
+                        "name": "脱手警告",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "lkaaudioAlarm",
+                        "name": "LKA音频报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "正常",
+                        "unit": null,
+                        "code": "cameraFaultStatus",
+                        "name": "摄像头故障状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "acCTargetID",
+                        "name": "ACC目标ID",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "truckAvoidanceSettingFeedback",
+                        "name": "躲避卡车设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "frontCarStartReminder",
+                        "name": "前车起步提醒",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "adasFunctionUnavailableReason",
+                        "name": "ADAS功能不可用原因",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "km/h",
+                        "code": "acCTargetVehicleSpeed",
+                        "name": "ACC目标车速（km/h）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有接管请求",
+                        "unit": null,
+                        "code": "acCTakeOverReminder",
+                        "name": "ACC接管提醒",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ICA关闭",
+                        "unit": null,
+                        "code": "lccSettingFeedback",
+                        "name": "LCC设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "adasFunctionDriverReminderRequest",
+                        "name": "ADAS功能向驾驶员提醒请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "acCTimeDistance",
+                        "name": "ACC时距",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "adasFunctionExitReason",
+                        "name": "ADAS功能退出原因",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有预报警",
+                        "unit": null,
+                        "code": "preCollisionWarningPreAlarm",
+                        "name": "前碰撞预警预报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "preCollisionWarning",
+                        "name": "前碰撞预警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭模式",
+                        "unit": null,
+                        "code": "accStateMachine",
+                        "name": "ACC状态机",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "ldWSettingFeedbackSignal",
+                        "name": "LDW设置反馈信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "LDW关闭",
+                        "unit": null,
+                        "code": "ldWState",
+                        "name": "LDW状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不显示",
+                        "unit": null,
+                        "code": "lkaStateSuppressionReason",
+                        "name": "LKA抑制原因",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "LKA关闭",
+                        "unit": null,
+                        "code": "lkSettingFeedback",
+                        "name": "LKA设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不激活",
+                        "unit": null,
+                        "code": "leftLaneLineColor",
+                        "name": "左车道线颜色",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "LKA关闭",
+                        "unit": null,
+                        "code": "lkaState",
+                        "name": "LKA状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "ldWWarningMethodSettingFeedback",
+                        "name": "LDW报警方式设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不激活",
+                        "unit": null,
+                        "code": "rightLaneLineColor",
+                        "name": "右车道线颜色",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "",
+                        "code": "aEBTargetID",
+                        "name": "AEB目标ID",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "正常控制",
+                        "unit": null,
+                        "code": "lccLateralTakeOverRequest",
+                        "name": "LCC横向接管请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有报警",
+                        "unit": null,
+                        "code": "ldWAudioWarning",
+                        "name": "LDW音频警告",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "rearAEBWorkingState",
+                        "name": "后向AEB工作状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "fcWSettingFeedback",
+                        "name": "FCW设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "shiftLeverReqPos",
+                        "name": "换挡杆请求位置",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "rightSwitch11State",
+                        "name": "右侧开关11状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "rightSwitch12State",
+                        "name": "右侧开关12状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "rightSwitch13State",
+                        "name": "右侧开关13状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "frontWiperSwitchState",
+                        "name": "前雨刮开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "lowBeamSwitchState",
+                        "name": "近光灯开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "HighBeamSwitchState",
+                        "name": "远光灯开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "OvertakeLightSwitchState",
+                        "name": "超车灯开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "autoHeadlightState",
+                        "name": "自动大灯状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "leftTurnSignalSwitchState",
+                        "name": "左转向灯开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "rightTurnSignalSwitchState",
+                        "name": "右转向灯开关状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "安全带未系",
+                        "unit": null,
+                        "code": "driverSeatBeltUnfastenedAlert",
+                        "name": "主驾安全带未系告警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "警告(已坐未系)",
+                        "unit": null,
+                        "code": "coDriverSeatBeltUnfAlert",
+                        "name": "副驾安全带未系告警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "警告(已坐未系)",
+                        "unit": null,
+                        "code": "coDriverMiddleSeatBeltUnfAlert",
+                        "name": "副驾（中座）安全带未系告警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无碰撞",
+                        "unit": null,
+                        "code": "collisionSignal",
+                        "name": "碰撞信号",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "255",
+                        "unit": null,
+                        "code": "currentCountry",
+                        "name": "当前国家",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "China（中国）",
+                        "unit": null,
+                        "code": "indicateCurrentCountry",
+                        "name": "指示当前所在国家",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "remotePowerOnOffRequest",
+                        "name": "远程上下电请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "remoteSWHeatSwitchReq",
+                        "name": "远程开关方向盘加热请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "没有请求",
+                        "unit": null,
+                        "code": "remoteSeatHeatSwitchRequest",
+                        "name": "远程开关座椅加热加热请求",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "huAirConOnOffSignal",
+                        "name": "HU空调开/关控制信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "huSoftAirConModeSetSignal",
+                        "name": "HU软开关空调运行模式设置信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无效",
+                        "unit": "℃",
+                        "code": "huSoftAirConTempSetSignal",
+                        "name": "HU软开关空调温度设置信号（℃）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "airConRecircModeSwitchSignal",
+                        "name": "空调内/外循环调节开关设置信号",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "huAirConFanSpeedSignal",
+                        "name": "HU空调风量挡位调节信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "huDefrostSwitch",
+                        "name": "HU强制除霜开关",
+                        "child": null
+                    },
+                    {
+                        "value": 15,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "huAirConFlowModeSignal",
+                        "name": "HU空调出风模式设置信号",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "huAirConAutoSwitch",
+                        "name": "HU空调AUTO开关",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "remoteAirCon",
+                        "name": "远程空调",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "remoteVentilation",
+                        "name": "远程通风",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": "℃",
+                        "code": "remoteAirConTempSet",
+                        "name": "远程空调温度设置（℃）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "remoteDefrostForce",
+                        "name": "远程强制除霜",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告（初始值）",
+                        "unit": null,
+                        "code": "RightRCTAAlarm",
+                        "name": "右侧RCTA报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "RCTA关闭（初始值）",
+                        "unit": null,
+                        "code": "RCTASettingFeedback",
+                        "name": "RCTA设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "BSD和LCA关闭（初始值）",
+                        "unit": null,
+                        "code": "BSDSettingFeedback",
+                        "name": "BSD设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告（初始值）",
+                        "unit": null,
+                        "code": "LeftBSDAlarm",
+                        "name": "左侧BSD报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告（初始值）",
+                        "unit": null,
+                        "code": "RightBSDAlarm",
+                        "name": "右侧BSD报警",
+                        "child": null
+                    },
+                    {
+                        "value": 200,
+                        "displayValue": "0.0",
+                        "unit": "m/s2",
+                        "code": "RCTBDecelValue",
+                        "name": "RCTB减速度值（m/s2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告（初始值）",
+                        "unit": null,
+                        "code": "RCWAlarmSignal",
+                        "name": "RCW报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "左雷达和右雷达正常模式（初始值）",
+                        "unit": null,
+                        "code": "FOVModeSwitchRequest",
+                        "name": "FOV模式切换请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求（初始值）",
+                        "unit": null,
+                        "code": "RCTBDecelRequest",
+                        "name": "RCTB减速度请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告（初始值）",
+                        "unit": null,
+                        "code": "LeftRCTAAlarm",
+                        "name": "左侧RCTA报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭（初始值）",
+                        "unit": null,
+                        "code": "DOWSettingFeedback",
+                        "name": "DOW设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未被遮挡（初始值）",
+                        "unit": null,
+                        "code": "RadarObstructionState",
+                        "name": "雷达遮挡状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未失效",
+                        "unit": null,
+                        "code": "radarFaultStatus",
+                        "name": "雷达故障状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "RCW关闭",
+                        "unit": null,
+                        "code": "rcwSettingsFeedback",
+                        "name": "RCW设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告",
+                        "unit": null,
+                        "code": "dowLeftRearDoorAlarmSignal",
+                        "name": "DOW左后门报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告",
+                        "unit": null,
+                        "code": "dowRightRearDoorAlarmSignal",
+                        "name": "DOW右后门报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告",
+                        "unit": null,
+                        "code": "dowLeftFrontDoorAlarmSignal",
+                        "name": "DOW左前门报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告",
+                        "unit": null,
+                        "code": "dowRightSideAlarmSignal",
+                        "name": "DOW右侧报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无警告",
+                        "unit": null,
+                        "code": "dowLeftSideAlarmSignal",
+                        "name": "DOW左侧报警信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "rearLeftRadarObstacleDist",
+                        "name": "倒车雷达后左雷达障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "rearLeftMidRadarObsDist",
+                        "name": "倒车雷达后左中雷达障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "rearRightMidRadarObsDist",
+                        "name": "倒车雷达后右中雷达障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearRightRadarObstacleDist",
+                        "name": "倒车雷达右后雷达障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "rearLeftAreaObstacleDist",
+                        "name": "后左侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearLeftMiddleAreaObstacleDist",
+                        "name": "后左中侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearRightMiddleAreaObstacleDist",
+                        "name": "后右中侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearRightAreaObstacleDist",
+                        "name": "后右侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearLeftFrontObstacleDist",
+                        "name": "倒车雷达左前障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearLeftFrontMiddleObstacleDist",
+                        "name": "倒车雷达前左中障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearRightFrontMiddleObstacleDist",
+                        "name": "倒车雷达前右中障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "RearRightFrontObstacleDist",
+                        "name": "倒车雷达右前障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "FrontLeftAreaObstacleDist",
+                        "name": "前左侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "FrontLeftMiddleAreaObstacleDist",
+                        "name": "前左中侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "FrontRightMiddleAreaObstacleDist",
+                        "name": "前右中侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "frontRightAreaObstacleDist",
+                        "name": "前右侧区域障碍物距离（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无声音报警",
+                        "unit": null,
+                        "code": "RearRadarAudioAlarm",
+                        "name": "倒车雷达声音报警",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "开",
+                        "unit": null,
+                        "code": "SwitchStateFeedbackSignal",
+                        "name": "开关状态反馈信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关机",
+                        "unit": null,
+                        "code": "rearRadarSystemState",
+                        "name": "倒车雷达系统状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "rearAEBWorkingState",
+                        "name": "后向AEB工作状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "rearAEBSettingFeedback",
+                        "name": "后向AEB设置反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无请求",
+                        "unit": null,
+                        "code": "RearAEBActivationRequest",
+                        "name": "后向AEB激活请求",
+                        "child": null
+                    },
+                    {
+                        "value": 320,
+                        "displayValue": "0.0",
+                        "unit": "m/s^2",
+                        "code": "rearAEBDecelValue",
+                        "name": "后向AEB减速度值（m/s^2）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "cm",
+                        "code": "rearCollisionWarningDistAlarm",
+                        "name": "后碰撞预警距离报警（cm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不激活",
+                        "unit": null,
+                        "code": "dynamicBrakingState",
+                        "name": "动态制动状态",
+                        "child": null
+                    },
+                    {
+                        "value": 250,
+                        "displayValue": "0.0",
+                        "unit": "mm",
+                        "code": "brakePedalTravel",
+                        "name": "制动踏板行程（mm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "%",
+                        "code": "brakePedalTravelPct",
+                        "name": "制动踏板行程-百分比（%）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无故障",
+                        "unit": null,
+                        "code": "brakeTravelSensorFault",
+                        "name": "制动行程传感器故障",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "brakeLightOnRequest",
+                        "name": "制动灯点亮请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无故障",
+                        "unit": null,
+                        "code": "brakePedalTravelSensorFault",
+                        "name": "制动踏板行程传感器故障",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "bar",
+                        "code": "turningPointPressureValue",
+                        "name": "拐点压力值（bar）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未踩下制动踏板",
+                        "unit": null,
+                        "code": "driverBrakePedalPressed",
+                        "name": "驾驶员是否踩下制动踏板",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "温度不高",
+                        "unit": null,
+                        "code": "indicateBrakeDiscOverTemp",
+                        "name": "指示制动盘温度是否过高",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": null,
+                        "code": "ehbInputPushRodPercentage",
+                        "name": "EHB输入推杆百分比",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "驻车释放中",
+                        "unit": null,
+                        "code": "rightMocStatus",
+                        "name": "右Moc状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "adaptiveBrakeAssist",
+                        "name": "自适应制动辅助激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "autoWarningBrakeActivation",
+                        "name": "自动警告制动激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "autoEmergencyBrakeActivation",
+                        "name": "自动紧急制动激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未请求",
+                        "unit": null,
+                        "code": "dynamicParkingRequest",
+                        "name": "动态驻车请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "驻车释放中",
+                        "unit": null,
+                        "code": "leftMocStatus",
+                        "name": "左Moc状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "epbFailureLamp",
+                        "name": "EPB故障灯状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未失效",
+                        "unit": null,
+                        "code": "epbFailure",
+                        "name": "EPB故障状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "epbActuatorStatus",
+                        "name": "EPB执行机构统一状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无报警",
+                        "unit": null,
+                        "code": "brakeFluidLevelWarning",
+                        "name": "制动液位报警",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "ehbFailure",
+                        "name": "EHB故障状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "avhLightingRequest",
+                        "name": "AVH点灯请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无",
+                        "unit": null,
+                        "code": "hhcStatus",
+                        "name": "HHC状态",
+                        "child": null
+                    },
+                    {
+                        "value": 1,
+                        "displayValue": "不可用",
+                        "unit": null,
+                        "code": "brakeEnergyRecovery",
+                        "name": "制动能量回收状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "关闭",
+                        "unit": null,
+                        "code": "avhFunction",
+                        "name": "AVH功能状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "EHB外部请未初始化",
+                        "unit": null,
+                        "code": "electronicBoosterAvailability",
+                        "name": "电子助力器外部请求可用状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "electronicBoosterBrakeLamp",
+                        "name": "电子助力器制动灯请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未请求",
+                        "unit": null,
+                        "code": "ehbWarningLamp",
+                        "name": "EHB警告灯请求",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未静止",
+                        "unit": null,
+                        "code": "vehicleStationary",
+                        "name": "车辆静止状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "静止",
+                        "unit": null,
+                        "code": "escLeftFrontWheelDirection",
+                        "name": "ESC左前轮方向",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "KPH",
+                        "code": "escLeftFrontWheelSpeed",
+                        "name": "ESC左前轮速度（KPH）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "静止",
+                        "unit": null,
+                        "code": "escRightFrontWheelDirection",
+                        "name": "ESC右前轮方向",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "KPH",
+                        "code": "escRightFrontWheelSpeed",
+                        "name": "ESC右前轮速度（KPH）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0",
+                        "unit": "bar",
+                        "code": "masterCylinderPressure",
+                        "name": "主缸压力（bar）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "静止",
+                        "unit": null,
+                        "code": "escLeftRearWheelDirection",
+                        "name": "ESC左后轮方向",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "KPH",
+                        "code": "escLeftRearWheelSpeed",
+                        "name": "ESC左后轮速度（KPH）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "静止",
+                        "unit": null,
+                        "code": "escRightRearWheelDirection",
+                        "name": "ESC右后轮方向",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "KPH",
+                        "code": "escRightRearWheelSpeed",
+                        "name": "ESC右后轮速度（KPH）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-36.0",
+                        "unit": "g",
+                        "code": "longitudinalAcceleration",
+                        "name": "纵向加速度值（g）",
+                        "child": null
+                    },
+                    {
+                        "value": 65535,
+                        "displayValue": "无效",
+                        "unit": "g",
+                        "code": "lateralAcceleration",
+                        "name": "横向加速度值（g）",
+                        "child": null
+                    },
+                    {
+                        "value": 7200,
+                        "displayValue": "-228.0",
+                        "unit": "°/s",
+                        "code": "yawRate",
+                        "name": "横摆角速度（°/s）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "驻车释放中",
+                        "unit": null,
+                        "code": "rightMocStatus",
+                        "name": "右Moc状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ESC/TCS功能正常",
+                        "unit": null,
+                        "code": "escTcsFailure",
+                        "name": "ESC/TCS故障",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "absActivation",
+                        "name": "ABS激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "KPH",
+                        "code": "vehicleSpeed",
+                        "name": "车速（KPH）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "EBD功能正常",
+                        "unit": null,
+                        "code": "ebdFailure",
+                        "name": "EBD故障",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ABS功能正常",
+                        "unit": null,
+                        "code": "absFailureNormalCurrent",
+                        "name": "ABS故障/正常电流运行状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "TCS功能未激活",
+                        "unit": null,
+                        "code": "tcsActivation",
+                        "name": "TCS激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ESC 功能未激活",
+                        "unit": null,
+                        "code": "espActivation",
+                        "name": "ESP激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "brakeLightRequest",
+                        "name": "请求点亮刹车灯",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "RMI功能未激活",
+                        "unit": null,
+                        "code": "rmiActivation",
+                        "name": "RMI 激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "cdpActivation",
+                        "name": "CDP激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "essActivation",
+                        "name": "ESS激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未激活",
+                        "unit": null,
+                        "code": "electronicBrakeForceDistribution",
+                        "name": "电子制动力分配激活信号",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "ESC功能可用",
+                        "unit": null,
+                        "code": "escOff",
+                        "name": "ESC关闭状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "-100",
+                        "unit": "%",
+                        "code": "slopeSignal",
+                        "name": "坡度信号（%）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "不可用",
+                        "unit": null,
+                        "code": "hapticResponseAvailability",
+                        "name": "响应触觉请求的可用性",
+                        "child": null
+                    },
+                    {
+                        "value": 100,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "lateralDrivingService",
+                        "name": "横向驾驶服务可用性",
+                        "child": null
+                    },
+                    {
+                        "value": 771,
+                        "displayValue": "-5.06",
+                        "unit": null,
+                        "code": "epsMotorTorque",
+                        "name": "EPS电机的实际转矩输出",
+                        "child": null
+                    },
+                    {
+                        "value": 65535,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "maxAllowedRPCTorque",
+                        "name": "内部允许的最大RPC扭矩(TBT级)",
+                        "child": null
+                    },
+                    {
+                        "value": 65535,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "minAllowedRPCTorque",
+                        "name": "内部允许的最小RPC扭矩(TBT级)",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "hapticWarningService",
+                        "name": "触觉警告服务激活",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "lateralMotionControl",
+                        "name": "横向运动控制转向扭矩服务激活",
+                        "child": null
+                    },
+                    {
+                        "value": 1,
+                        "displayValue": "故障检测",
+                        "unit": null,
+                        "code": "lateralAngleControl",
+                        "name": "横向角度控制可用状态",
+                        "child": null
+                    },
+                    {
+                        "value": 259,
+                        "displayValue": "25.9",
+                        "unit": "°/s",
+                        "code": "maxControlAngleSpeed",
+                        "name": "最大允许控制角速度（°/s）",
+                        "child": null
+                    },
+                    {
+                        "value": 65535,
+                        "displayValue": "无效",
+                        "unit": "°",
+                        "code": "maxControlAngle",
+                        "name": "最大允许控制角度（°）",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "-7.69",
+                        "unit": "Nm",
+                        "code": "epsTorqueSteering",
+                        "name": "EPS转向扭矩（Nm）",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "lateralAngleControlActivation",
+                        "name": "横向角度控制激活状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "lksInterruptionReason",
+                        "name": "LKS中断原因反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 3,
+                        "displayValue": "数据满足精度要求",
+                        "unit": null,
+                        "code": "torqueSensorValidity",
+                        "name": "扭矩传感器测量结果的有效性",
+                        "child": null
+                    },
+                    {
+                        "value": 3843,
+                        "displayValue": "-395.7",
+                        "unit": "Deg",
+                        "code": "steeringWheelAngle",
+                        "name": "方向盘转角（Deg）",
+                        "child": null
+                    },
+                    {
+                        "value": 7800,
+                        "displayValue": "-244.0",
+                        "unit": "Deg/sec",
+                        "code": "steeringWheelAngleSpeed",
+                        "name": "方向盘转角速度（Deg/sec）",
+                        "child": null
+                    },
+                    {
+                        "value": 40,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "steeringWheelCalibration",
+                        "name": "方向盘角度的标定",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "未失效",
+                        "unit": null,
+                        "code": "steeringWheelFailure",
+                        "name": "方向盘转角失效",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "自检",
+                        "unit": null,
+                        "code": "steeringAssist",
+                        "name": "方向盘助力状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "正的",
+                        "unit": null,
+                        "code": "measuredTorqueRod",
+                        "name": "验证所测扭力杆扭矩",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "预留",
+                        "unit": null,
+                        "code": "electricAssistMode",
+                        "name": "电动助力模式状态",
+                        "child": null
+                    },
+                    {
+                        "value": 255,
+                        "displayValue": "无效",
+                        "unit": null,
+                        "code": "epsModeSuppression",
+                        "name": "EPS模式设置抑制反馈",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无故障",
+                        "unit": null,
+                        "code": "basicAssistanceFailure",
+                        "name": "基本助力功能发生故障",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "Nm",
+                        "code": "measuredTorqueRodTorque",
+                        "name": "测量扭力杆扭矩（Nm）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "0.0",
+                        "unit": "Amp",
+                        "code": "epsAssistanceCurrent",
+                        "name": "EPS助力电流信号（Amp）",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "非高级模式",
+                        "unit": null,
+                        "code": "epsAdvancedMode",
+                        "name": "EPS高级模式状态",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "正常",
+                        "unit": null,
+                        "code": "epsFailureLevel",
+                        "name": "EPS故障等级",
+                        "child": null
+                    },
+                    {
+                        "value": 0,
+                        "displayValue": "无指令",
+                        "unit": null,
+                        "code": "driverHandsOffDetection",
+                        "name": "驾驶员脱手探测状态",
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    },
+                    {
+                        "value": null,
+                        "displayValue": "",
+                        "unit": null,
+                        "code": null,
+                        "name": null,
+                        "child": null
+                    }
+                ]
+            }
+        ]
+    },
+    "ok": true
+}

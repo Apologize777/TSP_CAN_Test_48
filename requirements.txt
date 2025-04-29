@@ -1,0 +1,6 @@
+cantools
+pandas
+numpy
+openpyxl
+xlsxwriter
+PyInstaller

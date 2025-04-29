@@ -1,0 +1,11 @@
+CANTest_Project/
+│
+├── CANTest.py              # Your existing CAN test code
+├── DbcParser.py            # DBC parser module
+├── TSMasterController.py   # TSMaster controller module
+├── PaasWeb.py              # Paas web module
+├── CANTest_GUI.py          # The GUI script
+├── setup.py                # PyInstaller spec file
+├── requirements.txt        # Dependencies
+└── dist/                   # Created after building
+    └── CANTest_GUI.exe     # Final executable
