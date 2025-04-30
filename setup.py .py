@@ -7,7 +7,7 @@ datas = collect_data_files('CANTest')
 block_cipher = None
 
 a = Analysis(
-    ['CANTest_GUI.py'],
+    ['TSP_CAN_Test_App.py'],
     pathex=[],
     binaries=[],
     datas=datas,
@@ -30,7 +30,7 @@ exe = EXE(
     a.zipfiles,
     a.datas,
     [],
-    name='CANTest_GUI',
+    name='CANTesTSP_CAN_Test_App',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

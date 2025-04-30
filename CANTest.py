@@ -13,24 +13,118 @@ from collections import namedtuple
 import xlsxwriter
 from openpyxl import load_workbook
 from openpyxl.utils.dataframe import dataframe_to_rows
-class CANTest(DbcParser,TSMasterController,PaasWeb):
-    ROBOT_LIBRARY_SCOPE = 'GLOBAL'
-    
-    def __init__(self):
+import sys
+import traceback
+from datetime import datetime
+import logging
+from logging.handlers import QueueHandler, RotatingFileHandler
+import queue
+
+class CANTest(DbcParser, TSMasterController, PaasWeb):
+    def __init__(self,log_queue=None):
         DbcParser.__init__(self)
         TSMasterController.__init__(self)
         PaasWeb.__init__(self)
+        # Initialize logging
+        self.curpath = os.path.dirname(__file__)
+        self.output_path = os.path.join(self.curpath, 'TSP_CAN_Test_Result')
+        self.log_dir = os.path.join(self.output_path, "test_data")
+        os.makedirs(self.log_dir, exist_ok=True)
+        self.log_file = os.path.join(self.log_dir, "test.log")
+        self.log_queue = log_queue or queue.Queue()
+        self._setup_logging()
         self.test_data_lst = []
         self.df = None
         self.combined_sig_dic={}
-        self.curpath = os.path.dirname(__file__)
-        self.output_path = os.path.join(self.curpath, 'TSP_CAN_Test_Result')
         self.query_lst = []
         self.time_wait_for_server = 19
+        # Add stop event flag
+        self._stop_event = threading.Event()
+        # # Redirect stdout and stderr to our logger
+        # sys.stdout = self.LoggerWriter(self.log_queue, logging.INFO)
+        # sys.stderr = self.LoggerWriter(self.log_queue, logging.ERROR)
+    def stop_test(self):
+        """Signal the test to stop"""
+        self._stop_event.set()
+        self.logger.info("Stop signal received")
+        
+        # Add cleanup operations here
+        self.stop_tsmaster_cyclic_can_message()
+        self.disconnect_tsmaster()
+        self.Close_Paas_connection()
+    
+    def should_continue(self):
+        """Check if test should continue running"""
+        return not self._stop_event.is_set()
+    
+    def reset_stop_flag(self):
+        """Reset the stop flag for new tests"""
+        self._stop_event.clear()
+
+    def _setup_logging(self):
+        """Configure both file and queue logging"""
+        self.logger = logging.getLogger('CANTest')
+        self.logger.setLevel(logging.INFO)
+        
+        # Remove any existing handlers
+        for handler in self.logger.handlers[:]:
+            self.logger.removeHandler(handler)
+        
+        # 1. File Handler (for test.log)
+        file_handler = RotatingFileHandler(
+            self.log_file,
+            maxBytes=5*1024*1024,  # 5MB
+            backupCount=3,
+            encoding='utf-8'
+        )
+        file_handler.setLevel(logging.INFO)
+        file_formatter = logging.Formatter(
+            '[%(asctime)s] %(levelname)s: %(message)s',
+            datefmt='%Y-%m-%d %H:%M:%S'
+        )
+        file_handler.setFormatter(file_formatter)
+        self.logger.addHandler(file_handler)
+        
+        # 2. Queue Handler (for GUI)
+        if self.log_queue:
+            queue_handler = QueueHandler(self.log_queue)
+            queue_handler.setLevel(logging.INFO)
+            self.logger.addHandler(queue_handler)
+        
+        # Redirect stdout/stderr
+        sys.stdout = self.LoggerWriter(self.logger.info)
+        sys.stderr = self.LoggerWriter(self.logger.error)
+        
+        self.logger.info("Logging system initialized")
+        self.logger.info(f"Log file: {self.log_file}")
+    
+    class LoggerWriter:
+        def __init__(self, log_func):
+            self.log_func = log_func
+            self.buffer = ''
+        
+        def write(self, message):
+            if message.strip():
+                self.buffer += message
+                if '\n' in self.buffer:
+                    parts = self.buffer.split('\n')
+                    for part in parts[:-1]:
+                        if part.strip():
+                            self.log_func(part.strip())
+                    self.buffer = parts[-1]
+        
+        def flush(self):
+            if self.buffer.strip():
+                self.log_func(self.buffer.strip())
+                self.buffer = ''
+        
     def read_test_data(self,file):
+        self.logger.info(f"Reading test data from: {file}")
         self.df = pd.read_excel(file, header= 0)
         # self.df = pd.read_excel(os.path.join(self.curpath,"../paas_config/paas_config_data_all_squenced.xlsx"), header= 0)
         self.df = self.df.replace(np.nan, None) #treat nan as None
+        self.logger.info(f"Successfully loaded {len(self.df)} records from test data file")
+    
         
     def set_time_wait_for_server(self, time_in_seconds):
         """
@@ -39,7 +133,7 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         """
         if isinstance(time_in_seconds, (int, float)) and time_in_seconds > 0:
             self.time_wait_for_server = time_in_seconds
-            print(f"Time to wait for server set to {self.time_wait_for_server} seconds.")
+            self.logger.info(f"Time to wait for server set to {self.time_wait_for_server} seconds.")
         else:
             raise ValueError("Time must be a positive number.")
 
@@ -49,7 +143,8 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         generate service msg test data and start to test
         '''
         #read test data
-        # usecols = ["企标名称", "数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID","value_tpye","resolution","min_value","max_value"]		
+        # usecols = ["企标名称", "数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID","value_tpye","resolution","min_value","max_value"]        
+        self.logger.info("Generating test data...")
         type_code_list = list(self.df["数据项类型编码"].unique())
         '''
         query_lst = [
@@ -74,6 +169,7 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
             sig_data_dic = {}
             df_type_code = self.df.query('数据项类型编码 == @type_code')
             if len(df_type_code.index) == 0:
+                self.logger.warning(f"No data found for type code: {type_code}")
                 break
             type_name = df_type_code.at[df_type_code.index[0],"数据项类型名称"]
             sig_data_dic ["type_code"] = type_code
@@ -110,7 +206,9 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
                     elif value_type == 'enum':
                         sig_value_lst = [x for x in range(int(min_value),int(max_value)+1)]
                     else: 
-                        raise ValueError(f'Check signal {sig_name}\'s datatype')
+                        error_msg = f'Check signal {sig_name}\'s datatype'
+                        self.logger.error(error_msg)
+                        raise ValueError(error_msg)
                     sig_data_dic["frame"][frameid][sig_name] = sig_value_lst #used for test group all 
                     
                     #handle combinedsignal
@@ -140,16 +238,19 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
             #     f.write(str(query_list))
             return sig_data_list, query_list
         else:
+            error_msg = "Get Test data failed - no valid data found"
+            self.logger.error(error_msg)
             return None
 
         
-    def run_can_test(self,enum_flag = False):
-
+    def run_can_test(self):
+        self.reset_stop_flag()  # Reset at start
+        self.logger.info("Starting Normal Signal test...")
         self.test_data_lst,self.query_lst = self.get_test_data()
-        with open('query_lst.txt','w',encoding="utf-8") as f:
-            for item in self.query_lst:
-                f.write(str(item))
-                f.writelines('\n')
+        # with open(os.path.join(self.output_path, "test_data",'query_lst.txt'),'w',encoding="utf-8") as f:
+        #     for item in self.query_lst:
+        #         f.write(str(item))
+        #         f.writelines('\n')
         if not self.test_data_lst or not self.query_lst: #dic :frameid: [(signalname, valuelist)]
             raise Exception("Get Test data failed")
         enum_tag = 'enum'
@@ -159,9 +260,12 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         # for int_round in range(3):
         # for int_round in range(2,3):
         for int_round in range(max_round+1):
-            self.set_system_power_on()
+            # self.set_system_power_on()
+            if not self.should_continue():
+                self.logger.info("Test stopped by user during round %d", int_round)
+                break
             test_tag = f'round_{int_round}'
-            print(f'starting test:{test_tag}')
+            self.logger.info(f'starting test:{test_tag}')
             lst_signal_name =[]
             lst_signal_send_value =[]
             send_data_frame_dic ={} ##   {frameid:{signalname1:value1,signalname2:value2,...},...}
@@ -221,12 +325,16 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
             # #debug start        
             # for item in lst_signal_name:
             #     if item not in list(self.df['信号名称']):
-            #         print (item)
+            #         self.logger.info (item)
             # #debug end 
             #wait for 180s after send all msgs
-            print(f'sent all messages of round:{int_round}, wait for the server for {self.time_wait_for_server} seconds')
+            self.logger.info(f'sent all messages of round:{int_round}, wait for the server for {self.time_wait_for_server} seconds')
+            if not self.should_continue():
+                break
             time.sleep(self.time_wait_for_server)
-            print(f'trying to login server to retrive data, round:{int_round}')
+            if not self.should_continue():
+                break
+            self.logger.info(f'trying to login server to retrive data, round:{int_round}')
             self.result = None
             attempt = 0
             while attempt < 3:
@@ -235,17 +343,17 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
                     time.sleep(0.5)
                     self.result = self.query_data(self.query_lst)
                     if self.result:
-                        print (f'qurey data from server succeed at {attempt} attempt')
+                        self.logger.info (f'query data from server succeed at {attempt} attempt')
                         break
                     else:
                         attempt += 1
-                        print (f'server response Exception at {attempt} attempt')
+                        self.logger.info (f'server response Exception at {attempt} attempt')
                         time.sleep(5)
                 except  Exception as e :
-                    print (e)
+                    self.logger.info (e)
                     attempt += 1
             if not self.result:
-                print (f'qurey data from server failed after {attempt} attempts, skip this query: {test_tag}')
+                self.logger.info (f'query data from server failed after {attempt} attempts, skip this query: {test_tag}')
                 self.Close_Paas_connection()
                 self.stop_tsmaster_cyclic_can_message()
                 continue
@@ -256,30 +364,33 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
     def send_message_by_frameid(self,send_data_frame_dic):
         #send can message by frameid:sig_name_value_dic {frameid:{signalname1:value1,signalname2:value2,...}}
         for frameid, sig_name_value_dic in send_data_frame_dic.items():
+            if not self.should_continue():
+                break
             if not sig_name_value_dic: # skip frameid that has no value to send
                 continue
             msgid = int(frameid, 16)
             self.message = self.database.get_message_by_frame_id(msgid)
             data = self.generate_can_message_by_dic(sig_name_value_dic)
-            print (f'trying to send msg id:{frameid},value:{data}, send type: {self.message.send_type}')
+            self.logger.info (f'trying to send msg id:{frameid},value:{data}, send type: {self.message.send_type}')
             if self.message.send_type in ['Cycle','CA','CE'] :
                 try:
                     self.send_tsmaster_can_message_cyclic(msgid=self.message.frame_id,data=data,period=self.message.cycle_time)
                     time.sleep(1)
                 except:
-                    print (f'send msg: {msgid} failed! message send type: {self.message.send_type}')
+                    self.logger.warning (f'send msg: {msgid} failed! message send type: {self.message.send_type}')
                     continue
             else:
                 try:
                     self.send_tsmaster_can_message(msgid=self.message.frame_id,data=data)
                     time.sleep(1)
                 except:
-                    print (f'send msg: {frameid} failed! message send type: {self.message.send_type}')
+                    self.logger.warning (f'send msg: {frameid} failed! message send type: {self.message.send_type}')
                     continue
 
     def run_can_test_combined_signal(self):
+        
         test_tag = 'combined'
-        print(f'starting test:{test_tag}')
+        self.logger.info(f'starting test:{test_tag}')
         #run combined signal unvalid value
         self.test_data_lst,self.query_lst = self.get_test_data()
         if not self.test_data_lst or not self.query_lst: #dic :frameid: [(signalname, valuelist)]
@@ -288,7 +399,7 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         lst_combined_name =[]
         lst_signal_send_value =[]
         send_data_frame_dic ={} ##   {frameid:{signalname1:value1,signalname2:value2,...},...}
-        self.set_system_power_on()
+        # self.set_system_power_on()
         for test_data in self.test_data_lst:  
             '''
             #'0x174': [{
@@ -329,29 +440,37 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
                             break
                         index_sig_name+=1
                     if not invalid_value:  #combined:BCM_LowBeamSta,BCM_LowBeamSta
-                        print (f'skipped signal:{sig_name}')
+                        self.logger.warning (f'skipped signal:{sig_name}')
                         continue
                     if not combinedsignalname:
-                        raise Exception (f'combined signal:{sig_name} data error, please check paas_config_data !')
+                        self.logger.warning (f'combined signal:{sig_name} data error, please check paas_config_data !')
+                        continue
                     send_data_frame_dic[frameid][sig_name] = index #used for send index as invalid value 
                     lst_signal_name.append(combinedsignalname) #used for prase value 
                     lst_signal_send_value.append(int(invalid_value,16))#used for prase value
                     lst_combined_name.append(f'{sig_name}:0x{index}') #used for prase value 
                     # msg_signal_value_pairs.append(sig_name_value_dic)
                     # test_result.append([type_code,type_name,frameid,sig_name,value_lst[j]])
+        if not self.should_continue():
+            self.logger.info("Test stopped by user: %s", test_tag)
+            return 
         self.send_message_by_frameid(send_data_frame_dic)
+        
+        if not self.should_continue():
+            self.logger.info("Test stopped by user: %s", test_tag)
+            return 
         df_value_send = pd.DataFrame({
             '信号名称': lst_signal_name,
             'SendValue': lst_signal_send_value,
             'CombinedSignal:value': lst_combined_name,
         })
-        # print(f'filtered combined signal:{self.combined_sig_dic.keys()}')
-        # print(f'filtered combined target signal:{lst_signal_name}')
+        # self.logger.warning(f'filtered combined signal:{self.combined_sig_dic.keys()}')
+        # self.logger.warning(f'filtered combined target signal:{lst_signal_name}')
 
         #wait for 180s after send all msgs
-        print(f'sent all messages of combined signal, wait for the server for {self.time_wait_for_server} seconds')
+        self.logger.info(f'sent all messages of combined signal, wait for the server for {self.time_wait_for_server} seconds')
         time.sleep(self.time_wait_for_server)
-        print(f'trying to login server to retrive data')
+        self.logger.info(f'trying to login server to retrive data')
         attempt = 0
         self.result = None
         while attempt < 3:
@@ -360,17 +479,17 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
                 time.sleep(0.5)
                 self.result = self.query_data(self.query_lst)
                 if self.result:
-                    print (f'qurey data from server succeed at {attempt} attempt')
+                    self.logger.info (f'qurey data from server succeed at {attempt} attempt')
                     break
                 else:
                     attempt += 1
-                    print (f'server response Exception at {attempt} attempt')
+                    self.logger.warning (f'server response Exception at {attempt} attempt')
                     time.sleep(5)
             except  Exception as e :
-                print (e)
+                self.logger.warning (e)
                 attempt += 1
         if not self.result:
-            print (f'qurey data from server failed after {attempt} attempts, skip this query: {test_tag}')
+            self.logger.warning (f'qurey data from server failed after {attempt} attempts, skip this query: {test_tag}')
             self.Close_Paas_connection()
             self.stop_tsmaster_cyclic_can_message()
         
@@ -521,7 +640,7 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         
         with pd.ExcelWriter(resultfile, mode='a', if_sheet_exists='replace',engine='openpyxl') as writer:
             result_df.to_excel(writer, sheet_name=tag, index=True)
-        print(f'finished test {tag}, saved test result to file: {resultfile}')
+        self.logger.info(f'finished test {tag}, saved test result to file: {resultfile}')
 
     def creat_dic(self, input_str)->dict:
         # 分割键值对
@@ -610,15 +729,21 @@ class CANTest(DbcParser,TSMasterController,PaasWeb):
         file = os.path.join(self.output_path,'TSP_CAN_Test_result_' + time.strftime("%Y_%m_%d_%H%M", time.localtime()) +'.xlsx')
         wb.save(file)
         return file
+    
+    def run_test_all(self):
+        self.run_can_test()
+        self.run_can_test_combined_signal()
+
 if __name__ == "__main__":
-    DbcFilePath = "dbc"
+    DbcFilePath = "./dbc/ME11.dbc"
     test_db = CANTest()
-    test_db.read_test_data("file")
+    test_db.read_test_data("./paas_config/paas_config_data_all_squenced.xlsx")
     test_db.get_test_data()
     test_db.connect_tsmaster()
     test_db.load_dbc(DbcFilePath)
-    test_db.run_can_test()
-    test_db.run_can_test_combined_signal()
+    test_db.run_test_all()
+    # test_db.run_can_test()
+    # test_db.run_can_test_combined_signal()
     test_db.add_summary("./TSP_CAN_Test_Result/test_data/paas_CAN_Test_result_all.xlsx")
     test_db.disconnect_tsmaster()
     

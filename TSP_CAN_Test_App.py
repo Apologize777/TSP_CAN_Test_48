@@ -1,18 +1,27 @@
+from datetime import datetime
 import tkinter as tk
 from tkinter import ttk, filedialog, scrolledtext, messagebox
 import threading
 import os
 import sys
+import subprocess
+import queue
 from CANTest import CANTest
 
 class TSP_CAN_Test_App:
     def __init__(self, root):
         self.root = root
-        self.root.title("TSP CAN Test Application")
-        self.root.geometry("1000x800")
+        self.root.title("TSP CAN Test")
+        self.root.geometry("800x600")
+        self.log_queue = queue.Queue()
+        self.can_test = CANTest(log_queue=self.log_queue)
         
+        # Set up periodic log checking
+        self.log_check_interval = 100  # ms
+        self.after_id = self.root.after(self.log_check_interval, self.process_log_queue)
         # Initialize CAN Test instance
-        self.can_test = CANTest()
+        # self.can_test = CANTest()
+        self.result_file_path = None  # To store the path of the result file
         
         # Variables
         self.time_wait_var = tk.DoubleVar(value=self.can_test.time_wait_for_server)
@@ -20,14 +29,76 @@ class TSP_CAN_Test_App:
         self.test_file_var = tk.StringVar()
         self.test_running = False
         self.test_thread = None
-        
+        self.auto_scroll = True
         # Create widgets
         self.create_widgets()
         
         # Redirect stdout to our text widget
         sys.stdout = TextRedirector(self.output_text, "stdout")
         sys.stderr = TextRedirector(self.output_text, "stderr")
+        # self.root.after(1000, self.check_test_thread)  # Start thread monitoring
+
     
+    def check_test_thread(self):
+        """Monitor test thread status"""
+        if self.test_thread and not self.test_thread.is_alive():
+            self.test_completed()
+        self.root.after(1000, self.check_test_thread)
+
+    def process_log_queue(self):
+        """Process log messages from the queue"""
+        while True:
+            try:
+                record = self.log_queue.get_nowait()
+                self.display_log_record(record)
+            except queue.Empty:
+                break
+        
+        # Schedule next check
+        self.after_id = self.root.after(self.log_check_interval, self.process_log_queue)
+    
+    def display_log_record(self, record):
+        """Display a log record in the GUI with appropriate formatting"""
+        # Create formatted message
+        log_time = datetime.fromtimestamp(record.created).strftime('%H:%M:%S')
+        log_msg = f"[{log_time}] {record.getMessage()}"
+        
+        # Write to GUI with level-appropriate formatting
+        self.output_text.config(state='normal')
+        
+        # Configure tags for different log levels
+        self.output_text.tag_config('INFO', foreground='black')
+        self.output_text.tag_config('DEBUG', foreground='gray')
+        self.output_text.tag_config('WARNING', foreground='orange')
+        self.output_text.tag_config('ERROR', foreground='red')
+        self.output_text.tag_config('CRITICAL', foreground='red', underline=1)
+        
+        self.output_text.insert(tk.END, log_msg + '\n', (record.levelname,))
+        self.output_text.config(state='disabled')
+        
+        # Auto-scroll if enabled
+        if self.auto_scroll:
+            self.output_text.see(tk.END)
+
+    def check_log_queue(self):
+        """Check for new log messages and display them"""
+        while True:
+            try:
+                record = self.log_queue.get_nowait()
+                self.write_output(record.getMessage())
+            except queue.Empty:
+                break
+        
+        # Check again in 100ms
+        self.after_id = self.root.after(100, self.check_log_queue)
+    
+    def write_output(self, message):
+        """Thread-safe output to GUI"""
+        self.output_text.config(state='normal')
+        self.output_text.insert(tk.END, message + "\n")
+        self.output_text.config(state='disabled')
+        self.output_text.see(tk.END)
+
     def create_widgets(self):
         # Main container
         main_frame = ttk.Frame(self.root, padding="10")
@@ -59,17 +130,26 @@ class TSP_CAN_Test_App:
         button_frame = ttk.Frame(main_frame)
         button_frame.pack(fill=tk.X, pady=10)
         
-        self.start_button = ttk.Button(button_frame, text="Start Standard Test", 
-                                     command=self.start_standard_test)
-        self.start_button.pack(side=tk.LEFT, padx=5)
+        # self.start_button = ttk.Button(button_frame, text="Start Standard Test", 
+        #                              command=self.start_standard_test)
+        # self.start_button.pack(side=tk.LEFT, padx=5)
         
-        self.combined_button = ttk.Button(button_frame, text="Start Combined Signal Test", 
-                                        command=self.start_combined_test)
-        self.combined_button.pack(side=tk.LEFT, padx=5)
+        # self.combined_button = ttk.Button(button_frame, text="Start Combined Signal Test", 
+        #                                 command=self.start_combined_test)
+        # self.combined_button.pack(side=tk.LEFT, padx=5)
+        
+        self.test_all_button = ttk.Button(button_frame, text="Start TSP CAN Test", 
+                                        command=self.start_test_all)
+        self.test_all_button.pack(side=tk.LEFT, padx=5)
         
         self.stop_button = ttk.Button(button_frame, text="Stop Test", 
                                     command=self.stop_test, state=tk.DISABLED)
         self.stop_button.pack(side=tk.LEFT, padx=5)
+        
+        # Summary Button (initially disabled)
+        self.summary_button = ttk.Button(button_frame, text="Open Summary", 
+                                       command=self.open_summary, state=tk.DISABLED)
+        self.summary_button.pack(side=tk.LEFT, padx=5)
         
         # Output Frame
         output_frame = ttk.LabelFrame(main_frame, text="Test Output", padding="10")
@@ -101,7 +181,22 @@ class TSP_CAN_Test_App:
             filetypes=(("Excel files", "*.xlsx;*.xls"), ("All files", "*.*")))
         if filename:
             self.test_file_var.set(filename)
+        
+    def open_summary(self):
+        if self.result_file_path and os.path.exists(self.result_file_path):
+            try:
+                if sys.platform == "win32":
+                    os.startfile(self.result_file_path)
+                elif sys.platform == "darwin":
+                    subprocess.run(["open", self.result_file_path])
+                else:
+                    subprocess.run(["xdg-open", self.result_file_path])
+            except Exception as e:
+                messagebox.showerror("Error", f"Could not open summary file: {str(e)}")
+        else:
+            messagebox.showwarning("Warning", "No summary file available or file was moved")
     
+
     def validate_inputs(self):
         if not self.dbc_file_var.get():
             messagebox.showerror("Error", "Please select a DBC file first!")
@@ -155,10 +250,24 @@ class TSP_CAN_Test_App:
         )
         self.test_thread.start()
     
+    def start_test_all(self):
+        if not self.validate_inputs():
+            return
+            
+        self.prepare_for_test()
+        self.can_test.set_time_wait_for_server(float(self.time_wait_var.get()))
+        
+        self.test_thread = threading.Thread(
+            target=self.run_test_all,
+            daemon=True
+        )
+        self.test_thread.start()
+    
     def prepare_for_test(self):
         self.test_running = True
-        self.start_button.config(state=tk.DISABLED)
-        self.combined_button.config(state=tk.DISABLED)
+        # self.start_button.config(state=tk.DISABLED)
+        # self.combined_button.config(state=tk.DISABLED)
+        self.test_all_button.config(state=tk.DISABLED)
         self.stop_button.config(state=tk.NORMAL)
         self.output_text.config(state='normal')
         self.output_text.delete(1.0, tk.END)
@@ -193,17 +302,47 @@ class TSP_CAN_Test_App:
         finally:
             self.test_completed()
     
+    def run_test_all(self):
+        try:
+            self.update_progress("Running TSP CAN test...")
+            self.can_test.reset_stop_flag() 
+            self.can_test.run_test_all()
+            self.update_progress("TSP CAN service test completed successfully")
+        except Exception as e:
+            self.write_output(f"Error during TSP CAN service test: {str(e)}")
+            self.update_progress(f"TSP CAN service test failed: {str(e)}", error=True)
+        finally:
+            self.test_completed()
+    
     def stop_test(self):
         if self.test_running and messagebox.askyesno(
             "Confirm Stop", 
             "Are you sure you want to stop the current test?"
         ):
-            self.test_running = False
-            self.update_progress("Test stopped by user")
-            self.can_test.stop_tsmaster_cyclic_can_message()
-            self.can_test.Close_Paas_connection()
-            self.write_output("Test stopped by user")
-    
+            try:
+                # Signal the test to stop
+                self.can_test.stop_test()
+                # Wait for thread to finish (with timeout)
+                if self.test_thread and self.test_thread.is_alive():
+                    self.test_thread.join(timeout=3.0)
+                    if self.test_thread.is_alive():
+                        self.write_output("Warning: Test thread did not stop cleanly")
+                
+                self.write_output("Test stopped successfully")
+                self.update_progress("Test stopped")
+            except Exception as e:
+                self.write_output(f"Error stopping test: {str(e)}")
+            finally:
+                self.test_running = False
+                # self.update_buttons()
+                self.stop_button.config(state=tk.DISABLED)
+                self.test_all_button.config(state=tk.NORMAL)
+                # self.combined_button.config(state=tk.NORMAL)
+                # self.start_button.config(state=tk.NORMAL)
+                self.summary_button.config(state=tk.NORMAL)
+
+        # self.start_button.config(state=tk.NORMAL)
+        # self.combined_button.config(state=tk.NORMAL)
     def test_completed(self):
         self.test_running = False
         self.root.after(0, self.enable_buttons)
@@ -211,15 +350,25 @@ class TSP_CAN_Test_App:
         # Generate summary if test completed (not stopped)
         if hasattr(self.can_test, 'result'):
             try:
+                self.result_file_path = os.path.join(self.can_test.curpath, "TSP_CAN_Test_Result")
+                if not os.path.exists(self.result_file_path):
+                    os.makedirs(self.result_file_path)
                 result_file = os.path.join(self.can_test.curpath, 'TSP_CAN_Test_Result',"test_data", "TSP_CAN_Test_result_all.xlsx")
                 f = self.can_test.add_summary(result_file)
                 self.write_output(f"Test summary saved to: {f if f else 'N/A'}")
+                # Enable the summary button if we have a valid file
+                if os.path.exists(self.result_file_path):
+                    self.summary_button.config(state=tk.NORMAL)
             except Exception as e:
                 self.write_output(f"Error generating summary: {str(e)}")
-    
+                self.summary_button.config(state=tk.DISABLED)
+        self.can_test.stop_tsmaster_cyclic_can_message()
+        self.can_test.disconnect_tsmaster()
+        self.can_test.Close_Paas_connection()
     def enable_buttons(self):
-        self.start_button.config(state=tk.NORMAL)
-        self.combined_button.config(state=tk.NORMAL)
+        # self.start_button.config(state=tk.NORMAL)
+        # self.combined_button.config(state=tk.NORMAL)
+        self.test_all_button.config(state=tk.NORMAL)
         self.stop_button.config(state=tk.DISABLED)
     
     def write_output(self, message):
