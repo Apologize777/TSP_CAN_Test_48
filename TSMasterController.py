@@ -211,8 +211,9 @@ class TSMasterController:
 ##        else:
 ##            tsapp_delete_cyclic_msg_can(self.message)
 
-        tsapp_delete_cyclic_msgs()
-        
+        ret = tsapp_delete_cyclic_msgs()
+        if ret == 0:
+            print("成功停止发送CAN消息")
         time.sleep(2)
         self.message = None
 

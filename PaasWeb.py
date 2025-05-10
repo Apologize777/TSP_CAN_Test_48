@@ -14,11 +14,10 @@ import pytesseract
 import base64
 from io import BytesIO
 class PaasWeb:
-    ROBOT_LIBRARY_SCOPE = 'GLOBAL'
     
     def __init__(self):
         self.usr = None
-        self.vin = 'ME11ERE19ST011731'
+        # self.vin = 'ME11ERE19ST011731'
         self.login_url = "https://paas-devop.jenhoo.cn/dst-apis/auth/tenant/login2"
         self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/unpackNew"
         self.session = None
@@ -152,38 +151,45 @@ class PaasWeb:
                 new_header['child'].append(new_child)
             data["headers"].append(new_header)
         return json.dumps(data,ensure_ascii=False)
-    def query_data(self,query_lst) -> json:
-        headers = {
-            "Authorization": f"Bearer {self.access_token}",
-            "Content-Type": 'application/json',
-            "accept": 'application/json'
-        }
-        msg = None
-        # localtime = int(time.time())*1000 
-        endtime = int(time.mktime(time.localtime()))*1000
-        # 查询20s内的消息
-        starttime = endtime - 600000 # 查询10mins内的消息
-        # type_code = (keys[0][3]).replace('0x','0x20')
- 
-        query_head = self.build_quary_data(starttime, endtime, self.vin, query_lst) 
-
-        # query_head = self.build_quary_data(by_signal=False,start_time= starttime, end_time=endtime, vin=self.vin, 
-        #                                    type_code=type_code,type_name=type_name)
-        # print (f'query head: {query_head}')
+    def query_data(self, vin, query_lst) -> json:
         try:
-            data_response = self.session.post(self.user_defined_data_request_url, headers=headers,data = query_head)
-        except  Exception as e :
-            print (e)
-        if data_response.status_code != 200:
-            print (f'server response Exception, please check')
+            headers = {
+                "Authorization": f"Bearer {self.access_token}",
+                "Content-Type": 'application/json', 
+                "accept": 'application/json'
+            }
+            
+            endtime = int(time.mktime(time.localtime()))*1000
+            starttime = endtime - 600000
+            
+            query_head = self.build_quary_data(starttime, endtime, vin, query_lst)
+            
+            # Log the query being sent
+            print(f"Sending query for VIN: {self.vin}")
+            print(f"Query time range: {starttime} to {endtime}")
+            
+            data_response = self.session.post(
+                self.user_defined_data_request_url,
+                headers=headers,
+                data=query_head,
+                timeout=30  # Add timeout
+            )
+            
+            if data_response.status_code != 200:
+                print(f"Server returned status: {data_response.status_code}")
+                return None
+                
+            json_data = json.loads(data_response.text)
+            
+            if not json_data.get('data', {}).get('rows', [{}])[0].get("protocolData"):
+                print("No protocolData in response")
+                return None
+                
+            return json_data
+            
+        except Exception as e:
+            print(f"Error in query_data: {str(e)}")
             return None
-        json_data = json.loads(data_response.text)
-        # data = json_data['data']['rows'][0]["protocolData"]
-        # if self.check_queryed_data_duplication(data):
-        #     raise  Warning("duplicate code of queryed data!")
-        if not json_data['data']['rows'][0]["protocolData"]:
-            raise Warning('get result data failed, please check')
-        return json_data
         #     print (f'get result data failed, please check')
         #     return None
         # else:

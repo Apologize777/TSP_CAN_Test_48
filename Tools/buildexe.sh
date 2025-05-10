@@ -1,0 +1,1 @@
+pyinstaller --onefile --windowed --add-data "Creat_Tsp_Data.py;." --add-data "dbc;dbc" --add-data "paas_config;paas_config" Creat_Tsp_Data_GUI.py
