@@ -27,7 +27,8 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
         PaasWeb.__init__(self)
         # Initialize logging
         self.curpath = os.path.dirname(__file__)
-        self.output_path = os.path.join(self.curpath, 'TSP_CAN_Test_Result')
+        # self.output_path = os.path.join(self.curpath, 'TSP_CAN_Test_Result')
+        self.output_path = os.path.join(os.path.expanduser('~'), 'TSP_CAN_Test_Result')
         self.log_dir = os.path.join(self.output_path, "test_data")
         self.test_result_file = None
         if not os.path.exists(self.log_dir):
@@ -473,8 +474,8 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
                 if not self.should_continue():
                     self.logger.info("Test stopped by user during combined signal test")
                     return
-                msgid = int(frameid, 16)
-                self.message = self.database.get_message_by_frame_id(msgid)
+                # msgid = int(frameid, 16)
+                # self.message = self.database.get_message_by_frame_id(msgid)
                 sig_name_value_dic = {}
                 send_data_frame_dic[frameid]={}
                 # msg_signal_value_pairs = []
@@ -488,6 +489,7 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
                     '''
                     lst: [0xFF, signal_name]
                     '''
+
                     #choose unvalid value
                     index = 0
                     index_sig_name = 0
@@ -585,10 +587,10 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
                 value = 0
             msg_data[signal.name] = value
 
-        if self.message.frame_id == 416: # 0x1A0，ME11电源模式
-            if not "BCM_SysPwrMode" in signal_value_dic.keys(): 
-                msg_data["BCM_SysPwrMode"] = 2
-            msg_data["BCM_SysPwrModeV"] = 1
+        # if self.message.frame_id == 416: # 0x1A0，ME11电源模式
+        #     if not "BCM_SysPwrMode" in signal_value_dic.keys(): 
+        #         msg_data["BCM_SysPwrMode"] = 2
+        #     msg_data["BCM_SysPwrModeV"] = 1
 
         if self.message.frame_id == 491: # 0x1EB
             if not "HU_vSetDis" in signal_value_dic.keys():
@@ -689,6 +691,12 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['float']:
+                if signal_name in ["TPMS_PressureValue_FL","TPMS_PressureValue_FR","TPMS_PressureValue_RL","TPMS_PressureValue_RR"]:
+                    test_result_lst.append('Fail' if  RetrievedDisplayValue != '无效' or receivevalue != 255 else 'Pass')
+                    continue
+                if signal_name in ["ESC_VehicleSpeed"] and sendvalue > 220:
+                    test_result_lst.append('Fail' if  RetrievedDisplayValue != '无效' else 'Pass')
+                    continue
                 if re.match('^[\d-].*', RetrievedDisplayValue):
                     test_result_lst.append('Fail' if not math.isclose(sendvalue,float(RetrievedDisplayValue),rel_tol=1e-5) else 'Pass')
                 else:
@@ -698,6 +706,7 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
             else:
                 if enum_dic := self.creat_dic(enum_data):
                     hex_str = f"0x{int(sendvalue):X}"
+                    RetrievedDisplayValue = RetrievedDisplayValue.strip('：')
                     if hex_str in enum_dic.keys():
                         test_result_lst.append('Fail' if int(sendvalue) != receivevalue or enum_dic[hex_str]!=RetrievedDisplayValue else 'Pass')
                     else:
@@ -840,6 +849,5 @@ if __name__ == "__main__":
     test_db.run_test_all()
     # test_db.run_can_test()
     # test_db.run_can_test_combined_signal()
-    test_db.add_summary("./TSP_CAN_Test_Result/test_data/TSP_CAN_Test_result_all.xlsx")
     test_db.disconnect_tsmaster()
     
