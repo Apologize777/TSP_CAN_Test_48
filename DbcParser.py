@@ -222,6 +222,20 @@ class DbcParser:
         temp_df = pd.concat([df, new_df], axis=1)
         temp_df.to_excel("./libraries/paas_config/paas_config_new.xlsx", index=False)  # index=False 表示不写入行索引
         
+    def  get_frame_id_by_signal_name (self, signal_name:str):
+        """
+        通过信号名称获取对应的报文ID
+        
+        :param signal_name: 信号名称
+        
+        :return: 对应的报文ID，如果未找到则返回None
+        """
+        for message in self.database.messages:
+            for signal in message.signals:
+                if signal.name == signal_name:
+                    return message.frame_id
+        return None
+    
     def add_unit (self):
         """add unit tittle
         """

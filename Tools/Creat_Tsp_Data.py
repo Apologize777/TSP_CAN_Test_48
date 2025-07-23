@@ -12,8 +12,11 @@ class Creat_Tsp_Data:
         self.database = None
         self.dbc_file = './dbc/ME11.dbc'
         self.company_xlsx = './paas_config/ME11企标数据协议对照表 - v1.1 - 20250427.xlsx'
+        # self.gb_xlsx = 'D:\ME11\TBOX_web\ME11国标数据协议对照表V1.8_20250226.xlsx'
         self.interface_xlsx = './paas_config/协议配置项导出文档.xls'
+        self.gb_xlsx = './paas_config/TSP_Test_GB_Config_Data_full.xlsx'
         self.tsp_data = './TSP_Test_Config_Data.xlsx'
+        self.tsp_gb_data = './paas_config/TSP_Test_GB_Config_Data.xlsx'
 
         #add for logging
         self.log_queue = log_queue or queue.Queue()
@@ -118,7 +121,7 @@ class Creat_Tsp_Data:
         invalid_value_map = []
         #creat df of each signal
         # usecols = ["企标名称", "数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID"]		
-        df = pd.read_excel(tsp_config_file, header= 0)
+        df = pd.read_excel(tsp_config_file,sheet_name='Sheet1', header= 0)
         # def gen_msg(message):
         #     for msg in message:
         #         yield msg
@@ -126,12 +129,34 @@ class Creat_Tsp_Data:
         pattern = r"'big_endian', False, (.*?), False"  #'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
         for i in df.index:
             flag = False
-            sig_name = df.at[i,"信号名称"].strip() 
-            sig_company_needs = df.at[i,"企标要求"].strip() 
-            sig_company_needs = sig_company_needs.replace("，",",").replace("：",":").replace("；",",").replace("\n","")
-            df.at[i,"企标要求"] = sig_company_needs
-            sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
-            message = self.database.get_message_by_frame_id(sig_frame_id)
+            sig_name = df.at[i,"信号名称"]
+            if not (type(df.at[i,"信号名称"]) is str):
+                unit_lst.append(None)
+                sig_value_tpye_map.append(None)
+                sig_value_resolution_map.append(None)
+                min_value_map.append(None)
+                max_value_map.append(None)
+                sig_data_not_fufilled.append(i)
+                continue
+            sig_name = sig_name.strip() 
+            if not self.is_data_item_one_signal_only(sig_name):  #组合数据项置空
+                unit_lst.append(None)
+                sig_value_tpye_map.append(None)
+                sig_value_resolution_map.append(None)
+                min_value_map.append(None)
+                max_value_map.append(None)
+                sig_data_not_fufilled.append(i)
+                continue
+            # sig_company_needs = df.at[i,"企标要求"].strip() 
+            # sig_company_needs = sig_company_needs.replace("，",",").replace("：",":").replace("；",",").replace("\n","")
+            # df.at[i,"企标要求"] = sig_company_needs
+            # sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
+            # message = self.database.get_message_by_frame_id(sig_frame_id)
+            # message = self.database.get_node_by_name(sig_name)
+            for msg in self.database.messages:
+                if sig_name in msg.signal_tree:
+                    message = msg
+                    break
             if not message:
                 # self.logger.info(f"信号名{signal_name}未找到")
                 raise Exception("信号名未找到")
@@ -174,7 +199,7 @@ class Creat_Tsp_Data:
         if len(sig_data_not_fufilled) > 0:
             with open('./signals_not_fufilled.txt','w', encoding = 'utf-8') as f:
                 for k in sig_data_not_fufilled:
-                    self.logger.info (f'信号名称:{df.at[k,"信号名称"]}, not fullfilled, please check manually')
+                    # self.logger.info (f'信号名称:{df.at[k,"信号名称"]}, not fullfilled, please check manually')
                     f.write(f'信号名称:{df.at[k,"信号名称"]}, not fullfilled please check manually\n')
             self.logger.warning(f'signals that not fullfilled have been saved to file: signals_not_fufilled.txt, please check manually!')
         #creat new df 
@@ -185,7 +210,7 @@ class Creat_Tsp_Data:
         new_df['max_value'] = max_value_map
         new_df['unit'] = unit_lst
         temp_df = pd.concat([df, new_df], axis=1)
-        temp_df.to_excel(self.tsp_data, index=False)  # index=False 表示不写入行索引
+        temp_df.to_excel(self.tsp_gb_data, index=False)  # index=False 表示不写入行索引
         
     def add_unit (self):
         """add unit tittle
@@ -238,10 +263,39 @@ class Creat_Tsp_Data:
         new_df = new_df[(company_usecols + interface_usecols_)]
         new_df.to_excel(self.tsp_data, index=False)  # index=False 表示不写入行索引
         
+         
+    def prase_excel_gb_data(self):
+        """prase 国标数据
+        """
+        gb_usecols = ["数据项名称", "CANID","信号名称","GB要求"]
+        interface_usecols = ["数据项名称","数据项编码","数据项类型名称","数据项类型编码"]
+        # interface_usecols_ = ["数据项编码","数据项类型名称","数据项类型编码"]
+        tsp_data_usecols = ["企标名称","数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID","value_tpye","resolution","min_value","max_value","unit","企标要求"]
+        df = pd.read_excel(self.gb_xlsx,sheet_name="国标数据协议对照表（CAN信号类）2",usecols= gb_usecols, header= 0)
+        # 1. 拆分列（按 '/' 分割，并展开为多行）
+        # df['信号名称'] = df['信号名称'].str.split('/')
+        # 2. 使用 explode() 将列表拆分为多行（保留其他列）
+        # df = df.explode('信号名称').reset_index(drop=True)
+        # df['信号名称'] = df['信号名称'].str.strip()
+        # df["CAN_ID"] = df["CAN_ID"].ffill()
+        df = df.dropna(how='any', subset='数据项名称')
+        df = df.replace(np.nan, None) #treat nan as None
+        df_interface = pd.read_excel(self.interface_xlsx,sheet_name="Sheet1",usecols= interface_usecols, header = 0)
+        df_interface = df_interface.replace(np.nan, None) #treat nan as None
+        new_df = pd.merge(df, df_interface, left_on='数据项名称', right_on='数据项名称',  how='left')
+        # new_df = new_df[(gb_usecols + interface_usecols_)]
+        new_df.to_excel(self.tsp_gb_data, index=False)  # index=False 表示不写入行索引
+     
+    
+    def is_data_item_one_signal_only(self,str):
+        if '\/' in str or '\\' in str or re.match('^[0-9].*', str):
+            return False
+        else :
+            return True
     def main(self):
         self.load_dbc(self.dbc_file)
-        self.prase_excel_company_data()
-        self.generate_can_signal_attr(self.tsp_data)
+        # self.prase_excel_gb_data()
+        self.generate_can_signal_attr(self.gb_xlsx)
 if __name__ == "__main__":
     d = Creat_Tsp_Data()
     d.main()

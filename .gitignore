@@ -21,3 +21,5 @@ creat_test_file/pandas_.py
 TSP_CAN_Test_Result/*
 TSP_CAN_Test_Result/*/*
 Tools/dbc/ME11.dbc
+*.zip
+*.txt

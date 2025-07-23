@@ -698,9 +698,9 @@ class CANTest(DbcParser, TSMasterController, PaasWeb):
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['float']:
-                if signal_name in ["AC_EnvirTemp"] and tag == 'round_0':
-                    test_result_lst.append('Pass')
-                    continue
+                # if signal_name in ["AC_EnvirTemp"] and tag == 'round_0':
+                #     test_result_lst.append('Pass')
+                #     continue
                 if signal_name in ["TPMS_PressureValue_FL","TPMS_PressureValue_FR","TPMS_PressureValue_RL","TPMS_PressureValue_RR"]:
                     test_result_lst.append('Fail' if  RetrievedDisplayValue != '无效' or receivevalue != 255 else 'Pass')
                     continue
