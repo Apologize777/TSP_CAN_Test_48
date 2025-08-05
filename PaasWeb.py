@@ -3,6 +3,7 @@ import os
 import shutil
 import subprocess
 import time
+from urllib.parse import urlencode
 import pandas as pd
 import requests
 import requests
@@ -151,7 +152,62 @@ class PaasWeb:
                 new_header['child'].append(new_child)
             data["headers"].append(new_header)
         return json.dumps(data,ensure_ascii=False)
-    def query_data(self, vin, query_lst) -> json:
+    
+    
+    def build_quary_data_gb(self, start_time:int, end_time:int, vin:str, query_lst):
+        '''
+        dic = {
+            "type_code":type_name,
+            "type_name":type_name,
+            "child":[
+                {
+                    "sig_code":sig_name,
+                    "sig_name":sig_name
+                }
+            ]
+        }
+        '''
+        data = {
+                "page": 0,
+                "size": 1,
+                "start": start_time,
+                "end": end_time,
+                "vin": vin,
+                "cmd": 0,
+                "asc": 'false',
+                # "headers": [
+                #     # {
+                #     #     "code": type_code,
+                #     #     "name": type_name,
+                #     #     "child": [
+                #     #     ]
+                #     # }
+                # ]
+            }
+        # js_data = json.dumps(data)
+        # for item in query_lst:
+        #     # if not item["type_code"] ==type_code:
+        #     #     continue
+        #     new_header =  {
+        #                 "code": item["type_code"],
+        #                 "name": item["type_name"],
+        #                 "child": [
+        #                 ]
+        #             }
+        #     # new_header = json.dumps(new_header)
+        #     for child in item["child"]:
+        #         if not child["sig_code"]:
+        #             print (f'signal {child["sig_name"]}\'s code is: {child["sig_code"]}')
+        #             continue
+        #         new_child = {
+        #             "code": child["sig_code"],
+        #             "name": child["sig_name"]
+        #         }
+        #         new_header['child'].append(new_child)
+        #     data["headers"].append(new_header)
+        return json.dumps(data,ensure_ascii=False)
+    
+    def query_data(self, vin, query_lst, user_defined_data_request_url = '') -> json:
         try:
             headers = {
                 "Authorization": f"Bearer {self.access_token}",
@@ -162,29 +218,59 @@ class PaasWeb:
             endtime = int(time.mktime(time.localtime()))*1000
             starttime = endtime - 600000
             
-            query_head = self.build_quary_data(starttime, endtime, vin, query_lst)
             
             # Log the query being sent
             print(f"Sending query for VIN: {self.vin}")
             print(f"Query time range: {starttime} to {endtime}")
             
-            data_response = self.session.post(
-                self.user_defined_data_request_url,
-                headers=headers,
-                data=query_head,
-                timeout=30  # Add timeout
-            )
-            
+            #for GB request, use the user_defined_data_request_url if provided
+            data_response = None
+            if user_defined_data_request_url:
+                
+                self.user_defined_data_request_url = user_defined_data_request_url
+                params = {
+                    "vin": self.vin,
+                    "cmd": 0,
+                    "start": starttime,
+                    "end": endtime,
+                    "page": 0,
+                    "size": 1,
+                    "token": self.access_token  # 替换为你的实际token
+                }
+                query_string = urlencode(params)
+                url = f"{self.user_defined_data_request_url}?{query_string}"
+                
+                # 发送GET请求
+                data_response = self.session.get(
+                    url,
+                    verify=True,  # 验证SSL证书（生产环境应保持True）
+                    timeout=10    # 设置超时时间（秒）
+                )
+            else:
+                query_head = self.build_quary_data(starttime, endtime, vin, query_lst)
+                data_response = self.session.post(
+                    self.user_defined_data_request_url,
+                    headers=headers,
+                    data=query_head,
+                    timeout=30  # Add timeout
+                )
+            if not data_response:
+                print("No response from server")
+                return None
             if data_response.status_code != 200:
                 print(f"Server returned status: {data_response.status_code}")
                 return None
                 
             json_data = json.loads(data_response.text)
             
-            if not json_data.get('data', {}).get('rows', [{}])[0].get("protocolData"):
-                print("No protocolData in response")
-                return None
-                
+            if user_defined_data_request_url:
+                if not json_data.get('data', {}).get('rows', [{}])[0].get("parseResult").get("subParseRestults"):
+                    print("No parseResult in response")
+                    return None
+            else:
+                if not json_data.get('data', {}).get('rows', [{}])[0].get("protocolData"):
+                    print("No protocolData in response")
+                    return None    
             return json_data
             
         except Exception as e:
@@ -244,14 +330,14 @@ class PaasWeb:
             return False
 if __name__ == "__main__":
     s = PaasWeb()    
-    # s.login_and_scrape()
+    s.login_and_scrape()
 
-    with open('./queryed data.txt','r') as f:
-        json_dic = json.load(f)
-        data = json_dic['data']['rows'][0]["protocolData"]
-        if s.check_queryed_data_duplication(data):
-            raise  Warning("duplicate code of queryed data!")
-    # print(s.query_data(query_lst))
+    # with open('./queryed data.txt','r') as f:
+    #     json_dic = json.load(f)
+    #     data = json_dic['data']['rows'][0]["protocolData"]
+    #     if s.check_queryed_data_duplication(data):
+    #         raise  Warning("duplicate code of queryed data!")
+    print(s.query_data(query_lst))
     # s.cat_sig_data()
     # s.get_sig_paas_keys("FCM_AccMode")
     # s.parse_sig_mapping_keys(52)

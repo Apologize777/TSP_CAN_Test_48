@@ -285,6 +285,23 @@ class Creat_Tsp_Data:
         new_df = pd.merge(df, df_interface, left_on='数据项名称', right_on='数据项名称',  how='left')
         # new_df = new_df[(gb_usecols + interface_usecols_)]
         new_df.to_excel(self.tsp_gb_data, index=False)  # index=False 表示不写入行索引
+        
+    def update_table2_from_table1(self,table1_path, table2_path, output_path):
+        # 读取两个表格
+        df1 = pd.read_excel(table1_path)  # 表1：B,C两列
+        df2 = pd.read_excel(table2_path)  # 表2：B,C,D,E...多列
+        
+        # 创建B列到C列的映射字典（从表1）
+        b_to_c_map = dict(zip(df1['数据项名称'], df1['数据项编码']))
+        
+        # 更新表2的C列
+        df2['数据项编码'] = df2['数据项名称'].map(b_to_c_map).fillna(df2['数据项编码'])
+        
+        # 保存更新后的表2
+        df2.to_excel(output_path, index=False)
+        print(f"更新后的表格已保存到: {output_path}")
+
+    
      
     
     def is_data_item_one_signal_only(self,str):
@@ -297,8 +314,15 @@ class Creat_Tsp_Data:
         # self.prase_excel_gb_data()
         self.generate_can_signal_attr(self.gb_xlsx)
 if __name__ == "__main__":
-    d = Creat_Tsp_Data()
-    d.main()
+    d = Creat_Tsp_Data() 
+    # 替换为你的实际文件路径
+    table1_path = "D:\ME11\TBOX_web\协议解析数据项汇总表.xlsx"
+    table2_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full.xlsx"
+    output_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full_renew.xlsx"
+    d.update_table2_from_table1(table1_path, table2_path, output_path)
+    # 使用示例
+      
+    
     
 
 

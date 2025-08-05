@@ -45,7 +45,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         self.time_wait_for_server = 19
         # Add stop event flag
         self._stop_event = threading.Event()
-        self.vin = "ME11ERE19ST011731"  
+        self.vin = "LXWAERE19TT116586"  
+        self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.result = None  
         # # Redirect stdout and stderr to our logger
         # sys.stdout = self.LoggerWriter(self.log_queue, logging.INFO)
@@ -198,7 +199,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         #     "制动踏板状态": "BCM_BrakePedalSta/EHB_BrkPedlValPercVld/EHB_BrkPedlValPerc:[1,1,0,0],[1,1,29,29],[1,1,77,77],[1,1,100,100]",
         #     "ICCID": "12345678",
         # }
-        type_name_list = list(self.df["数据项类型名称"].unique())
+        type_code_list = list(self.df["数据项类型编码"].unique())
         '''
         query_lst = [
             dict = {
@@ -217,20 +218,20 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         sig_data_list = []
         testdata_combined_signal_dic={} #combined signal (valid,falt,fbsignal,etc.)
         testdata_one_signal_dic ={}
-        for type_name in type_name_list:
+        for type_code in type_code_list:
             sig_query_dic = {}
             sig_data_dic = {}
-            df_type_name = self.df.query('数据项类型名称 == @type_name')
-            if len(df_type_name.index) == 0:
+            df_type_code = self.df.query('数据项类型编码 == @type_code')
+            if len(df_type_code.index) == 0:
                 self.logger.warning(f"No data found for type name: {type_name}")
                 break
-            type_code = df_type_name.at[df_type_name.index[0],"数据项类型编码"]
+            type_name = df_type_code.at[df_type_code.index[0],"数据项类型名称"]
             sig_query_dic ["type_code"] = type_code
             sig_query_dic ["type_name"] = type_name
             sig_query_dic ["child"] = []
             
             # interface_usecols = ["数据项名称","数据项编码","数据项类型名称","数据项类型编码"]
-            for i in df_type_name.index:
+            for i in df_type_code.index:
                 sig_data_name = self.df.at[i,"数据项名称"]
                 sig_data_code = self.df.at[i,"数据项编码"]
                 sig_name = self.df.at[i,"信号名称"]
@@ -241,7 +242,10 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 sig_query_dic ["child"].append(child_dic)
                 
                 if not (type(sig_name) is str):
-                    testdata_combined_signal_dic[sig_data_name] = [dict(expected_value=sig_name)]
+                    testdata_combined_signal_dic[sig_data_name] = {}
+                    testdata_combined_signal_dic[sig_data_name]["type_code"] = type_code  
+                    testdata_combined_signal_dic[sig_data_name]["data_code"] = sig_data_code
+                    testdata_combined_signal_dic[sig_data_name]["value_lst"] =  [dict(expected_value=sig_name)]  
                     continue
                 sig_name = sig_name.strip() 
                 if not self.is_data_item_one_signal_only(sig_name):  #组合数据
@@ -270,7 +274,10 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                         entry_dict = dict(zip(signal_names, signal_values))
                         entry_dict["expected_value"] = values[-1]
                         result.append(entry_dict)
-                    testdata_combined_signal_dic[sig_data_name] =  result  
+                    testdata_combined_signal_dic[sig_data_name] = {}
+                    testdata_combined_signal_dic[sig_data_name]["type_code"] = type_code  
+                    testdata_combined_signal_dic[sig_data_name]["data_code"] = sig_data_code
+                    testdata_combined_signal_dic[sig_data_name]["value_lst"] =  result  
                 else:  #单信号
                     sig_value_lst = []
                     value_type = self.df.at[i,"value_tpye"]
@@ -296,6 +303,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     if sig_data_name not in testdata_one_signal_dic.keys():
                         testdata_one_signal_dic[sig_data_name] = {}
                         testdata_one_signal_dic[sig_data_name]["sig_name"] = sig_name
+                        testdata_one_signal_dic[sig_data_name]["type_code"] = type_code
+                        testdata_one_signal_dic[sig_data_name]["data_code"] = sig_data_code
                         testdata_one_signal_dic[sig_data_name]["value_lst"] = sig_value_lst
                         
             self.query_lst.append(sig_query_dic)  
@@ -325,12 +334,13 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         #get combined signal max round
         combined_maxround =0
         for sig_data_name,sig_data_lst in testdata_combined_signal_dic.items():  
-            if len(sig_data_lst) > combined_maxround:
-                combined_maxround = len(sig_data_lst)
+            for lst  in sig_data_lst["value_lst"]:
+                if len(lst) > combined_maxround:
+                    combined_maxround = len(lst)
         if combined_maxround < 2:
             self.logger.warning("No combined signal found, skip this test")
             return
-        
+        combined_maxround = 1
         # start to send combined signal
         for int_round in range(combined_maxround):
             self.reset_stop_flag()  # Reset at start
@@ -359,9 +369,15 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             lst_sig_data_name = []
             lst_signal_send_value = []
             lst_sig_data_expected = []
-            
+            lst_type_code = []
+            lst_data_code = []
             # build combined signal send data
-            for sig_data_name,sig_data_lst in testdata_combined_signal_dic.items():  
+            for sig_data_name in testdata_combined_signal_dic.keys():  
+                sig_data_lst = testdata_combined_signal_dic[sig_data_name]["value_lst"]
+                type_code = testdata_combined_signal_dic[sig_data_name]["type_code"]
+                data_code = testdata_combined_signal_dic[sig_data_name]["data_code"]
+                lst_type_code.append(type_code)
+                lst_data_code.append(data_code)
                 if not self.should_continue():
                     self.logger.info("Test stopped by user during combined signal test")
                     return
@@ -415,6 +431,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 '数据项名称': lst_sig_data_name,
                 'SendValue': lst_signal_send_value,
                 'ExpectedValue': lst_sig_data_expected,
+                '数据项类型编码': lst_type_code,
+                '数据项编码': lst_data_code,
             })
             df_value_send.to_excel(os.path.join(self.log_dir, f'df_send_{test_tag}.xlsx'),index=False)
             if not self.should_continue():
@@ -422,7 +440,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 return 
             
             #send combined signal
-            self.send_message_by_frameid(send_data_frame_dic)
+            # self.send_message_by_frameid(send_data_frame_dic)
         
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
@@ -431,7 +449,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
 
             #wait for 180s after send all msgs
             self.logger.info(f'sent all messages of {test_tag}, wait for the server for {self.time_wait_for_server} seconds')
-            time.sleep(self.time_wait_for_server)
+            # time.sleep(self.time_wait_for_server)
             self.logger.info(f'trying to login server to retrive data')
             attempt = 0
             self.result = None
@@ -469,9 +487,10 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             raise Exception("Get Test data failed")
         
         #get combined signal max round
+        enum_tag = "enum"
         one_siggnal_maxround =0
-        enum_tag = 'enum'
         one_siggnal_maxround = int(self.df.query('value_tpye == @enum_tag')['max_value'].max())  #31
+        one_siggnal_maxround = 0
         # start to send combined signal
         for int_round in range(one_siggnal_maxround+1):
             self.reset_stop_flag()  # Reset at start
@@ -509,8 +528,12 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             lst_sig_data_name =[]
             lst_signal_send_value =[]
             lst_signal_expected_value =[]
+            lst_type_code = []
+            lst_data_code = []
             parsed_frame_id_lst = []
             for sig_data_name, signal_data in testdata_one_signal_dic.items():
+                signal_name = signal_data["sig_name"]
+                type_code = signal_data["type_code"]
                 signal_name = signal_data["sig_name"]
                 value_lst = signal_data["value_lst"]
                 if int_round >= len(value_lst):
@@ -518,6 +541,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     continue
                 #build send data frame
                 lst_sig_data_name.append(sig_data_name)
+                lst_type_code.append(type_code)
+                lst_data_code.append(signal_data["data_code"])
                 frameid = super().get_frame_id_by_signal_name(signal_name)
                 if not frameid:
                     raise Exception (f"Frame ID not found for signal: {signal_name}, please check TSP_config_data!")
@@ -548,12 +573,14 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 '数据项名称': lst_sig_data_name,
                 'SendValue': lst_signal_send_value,
                 'ExpectedValue': lst_signal_expected_value,
+                '数据项类型编码': lst_type_code,
+                '数据项编码': lst_data_code,
             })
             df_value_send.to_excel(os.path.join(self.log_dir, f'df_send_{test_tag}.xlsx'),index=False)
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
                 return 
-            self.send_message_by_frameid(send_data_frame_dic)
+            # self.send_message_by_frameid(send_data_frame_dic)
             if not self.should_continue():
                 self.logger.info("Test stopped by user during round %d", int_round)
                 return
@@ -566,7 +593,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             self.logger.info(f'sent all messages of round:{int_round}, wait for the server for {self.time_wait_for_server} seconds')
             if not self.should_continue():
                 return
-            time.sleep(self.time_wait_for_server)
+            # time.sleep(self.time_wait_for_server)
             if not self.should_continue():
                 return
             self.logger.info(f'trying to login server to retrive data, round:{int_round}')
@@ -613,7 +640,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             self.logger.info(f"Querying data for VIN: {self.vin}")
             
             # Execute query through PaasWeb
-            result = super().query_data(self.vin,query_lst)
+            result = super().query_data(self.vin,query_lst,self.user_defined_data_request_url)
             
             if not result:
                 error_msg = "Empty response from server"
@@ -665,15 +692,6 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     self.logger.warning (f'send msg: {frameid} failed! message send type: {self.message.send_type}')
                     continue
 
-        
-    def set_system_power_on(self):
-        self.message = self.database.get_message_by_frame_id(416)
-        sig_data = {}
-        sig_data["BCM_SysPwrMode"] = 2
-        sig_data["BCM_SysPwrModeV"] = 1
-        data = self.generate_can_message_by_dic(sig_data)
-        self.send_tsmaster_can_message_cyclic(msgid=416,data=data,period=self.message.cycle_time)
-        
     def generate_can_message_by_dic(self, signal_value_dic):
         msg_data={}
         # 设置信号值
@@ -720,9 +738,9 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             return  None
             
         # Safely access protocolData
-        data = self.result['data']['rows'][0].get("protocolData", [])
+        data = self.result['data']['rows'][0].get("parseResult", []).get("subParseRestults", [])
         if not data:
-            self.logger.warning("No protocolData found in result")
+            self.logger.warning("No subParseRestults found in result")
             return None
         
         if not os.path.exists(self.output_path):
@@ -735,51 +753,79 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         for row in df_send.itertuples():
             # query dic
             sig_data_name = row.数据项名称
-            sig_data_code = self.df_indexed.loc[sig_data_name, "数据项编码"]
+            sig_data_code = row.数据项编码
+            type_code = row.数据项类型编码
             found_flag = False
             # if not sig_data_name in DataItem_lst:
             #     self.logger.info(f"DataItem {sig_data_name} not in this test: {tag}, skip it")
             #     continue
             for item in data:
                 # 在json_list中查找匹配的JSON对象
-                # {
-                #         "value": 0,
-                #         "displayValue": "无效",
-                #         "code": "actualVehicleDrivingMode1",
-                #         "name": "车辆实际驾驶模式1",
-                #     }
-                if item["code"] == sig_data_code:
-                    result_sig_data_name_lst.append(sig_data_name)
-                    result_value_lst.append(item["value"])
-                    result_displayvalue_lst.append(item["displayValue"])
-                    found_flag = True
-                    break
+                #{'hex': None, 'code': '0x01', 'name': '整车数据', 'name_i18n': None, 'bitLength': None, 'header': None, 'parseDetails': [{...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}], 'parseDetailGroups': None, 'subParseRestults': None, 'exceptionFlag': False, 'maySkip': True, 'headerDetails': None, 'arrayFlag': False}
+                if item["code"] == type_code:
+                    
+                    # if type_code == '0x08':  # skip type_code 0x08, which is for combined signal
+                    #     print('skip 0x08')
+                    subitems = item.get("parseDetails", []) if type_code not in ['0x08','0x02','0x09'] else item.get("parseDetailGroups", [])[0]
+                    for subitem in subitems:
+                        if subitem["code"] == sig_data_code:
+                            # print (f"found {sig_data_name} in {tag}")
+                            # result_sig_lst.append(subitem)
+                            sig_data_name = subitem["name"]
+                            if "displayValue" in subitem.keys():
+                                sig_display_value = subitem["displayValue"]
+                            else:
+                                sig_display_value = None
+                            if "value" in subitem.keys():
+                                sig_value = subitem["value"]
+                            else:
+                                sig_value = None
+                            result_sig_data_name_lst.append(sig_data_name)
+                            result_value_lst.append(sig_value)
+                            result_displayvalue_lst.append(sig_display_value)
+                            found_flag = True
+                            break
             if not found_flag:
                 self.logger.warning(f"DataItem {sig_data_name} not found in retrieved data for {tag}")
                 result_sig_data_name_lst.append(sig_data_name)
                 result_value_lst.append(None)
                 result_displayvalue_lst.append(None)
             
-        df_value_result = pd.DataFrame({
-            '数据项名称': result_sig_data_name_lst,
-            'RetrievedValue': result_value_lst,
-            'RetrievedDisplayValue': result_displayvalue_lst
-        }) 
-        
+        # df_value_result = pd.DataFrame({
+        #     '数据项名称': result_sig_data_name_lst,
+        #     'RetrievedValue': result_value_lst,
+        #     'RetrievedDisplayValue': result_displayvalue_lst
+        # }) 
+        df_send['RetrievedValue'] = result_value_lst
+        df_send['RetrievedDisplayValue'] = result_displayvalue_lst
         # df_send.to_excel(os.path.join(self.log_dir, f'df_send_{tag}.xlsx'),index=False)
-        new_df = pd.merge(df_send, df_value_result, on='数据项名称', how='left')
+        # new_df = pd.merge(df_send, df_value_result, on='数据项名称', how='left')
         # new_df.to_excel(os.path.join(self.log_dir, f'new_df_{tag}.xlsx'),index=False)
         # new_df.to_excel(f'newdf_{tag}.xlsx')
-        result_df = pd.merge(new_df, self.df, on='数据项名称', how='left').sort_values(by=["数据项类型编码","数据项类型名称"])
+        result_df = pd.merge(df_send, self.df, on=['数据项名称',"数据项类型编码","数据项编码"], how='inner').sort_values(by=["数据项类型编码","数据项类型名称"])
         result_df = result_df.replace(np.nan, None) #treat nan as None
-        # result_df.to_excel(os.path.join(test_data_path, f'temp_result_df_{tag}.xlsx'))
+        
+        # keep the original order of df_Receive columns and append additional columns from df_send
+        # Get the original column order from df_Receive
+        receive_order = self.df.columns.tolist()
 
+        # Get additional columns from df_send that aren't in df_Receive
+        additional_cols = [col for col in df_send.columns 
+                        if col not in self.df.columns]
+        
+        # Reorder the merged DataFrame:
+        new_order = additional_cols + receive_order 
+        cols = ['数据项名称'] + [col for col in new_order if col != '数据项名称']
+        # Select columns in the new order
+        result_df = result_df[cols]
+        
+        # result_df.to_excel(os.path.join(test_data_path, f'temp_result_df_{tag}.xlsx'))
         # append test result State
         test_result_lst = []
         for row in result_df.itertuples():
             receivevalue = row.RetrievedValue
             RetrievedDisplayValue = row.RetrievedDisplayValue
-            RetrievedDisplayValue = RetrievedDisplayValue.strip() if RetrievedDisplayValue else RetrievedDisplayValue
+            # RetrievedDisplayValue = RetrievedDisplayValue.strip() if RetrievedDisplayValue else RetrievedDisplayValue
             signal_name = row.信号名称
             sig_type_name = row.数据项类型名称
             sig_data_name = row.数据项名称
@@ -797,12 +843,12 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             # else:
             #     sendvalue = row.SendValue
             if  value_tpye in ['int']:
-                if re.match("^-*[0-9]+$",RetrievedDisplayValue):
+                if re.match("^-*[0-9]+$",str(RetrievedDisplayValue)):
                     test_result_lst.append('Fail' if int(expected_value)!=int(RetrievedDisplayValue) else 'Pass') #data frame treat int as float if not specifiy each int value.
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['float']:
-                if re.match('^[\d-].*', RetrievedDisplayValue):
+                if re.match('^[\d-].*', str(RetrievedDisplayValue)):
                     test_result_lst.append('Fail' if not math.isclose(expected_value,float(RetrievedDisplayValue),rel_tol=1e-5) else 'Pass')
                 else:
                     test_result_lst.append('Fail')
@@ -841,7 +887,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         if not input_str:
             return None
         input_str = input_str.rstrip(',')
-        input_str = input_str.replace('，', ',').replace('；',',').replace('：',':') # 替换中文符号
+        input_str = input_str.replace('，', ',').replace('；',',').replace('：',':').replace(';',',') # 替换中文符号
         pairs = input_str.split(',')
 
         result_dict = {}
@@ -973,7 +1019,7 @@ if __name__ == "__main__":
     test_db.connect_tsmaster()
     test_db.read_test_data("./paas_config/TSP_Test_GB_Config_Data_full.xlsx")
     test_db.run_can_test_combined_signal()
-    test_db.run_can_test_one_signal()
+    # test_db.run_can_test_one_signal()
     test_db.add_summary()
     
     # test_db.run_test_all()
