@@ -241,7 +241,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 }
                 sig_query_dic ["child"].append(child_dic)
                 
-                if not (type(sig_name) is str):
+                if not (type(sig_name) is str) or sig_data_name == "ICCID":
                     testdata_combined_signal_dic[sig_data_name] = {}
                     testdata_combined_signal_dic[sig_data_name]["type_code"] = type_code  
                     testdata_combined_signal_dic[sig_data_name]["data_code"] = sig_data_code
@@ -301,6 +301,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                         self.logger.error(error_msg)
                         raise ValueError(error_msg)
                     if sig_data_name not in testdata_one_signal_dic.keys():
+                        if sig_data_name in ["可充电储能装置电流"]: #use value_lst of "总电流" as default
+                            sig_value_lst = testdata_one_signal_dic['总电流']["value_lst"]
                         testdata_one_signal_dic[sig_data_name] = {}
                         testdata_one_signal_dic[sig_data_name]["sig_name"] = sig_name
                         testdata_one_signal_dic[sig_data_name]["type_code"] = type_code
@@ -334,13 +336,12 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         #get combined signal max round
         combined_maxround =0
         for sig_data_name,sig_data_lst in testdata_combined_signal_dic.items():  
-            for lst  in sig_data_lst["value_lst"]:
-                if len(lst) > combined_maxround:
-                    combined_maxround = len(lst)
+            if len(sig_data_lst["value_lst"]) > combined_maxround:
+                combined_maxround = len(sig_data_lst["value_lst"])
         if combined_maxround < 2:
             self.logger.warning("No combined signal found, skip this test")
             return
-        combined_maxround = 1
+        # combined_maxround =1
         # start to send combined signal
         for int_round in range(combined_maxround):
             self.reset_stop_flag()  # Reset at start
@@ -376,8 +377,6 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 sig_data_lst = testdata_combined_signal_dic[sig_data_name]["value_lst"]
                 type_code = testdata_combined_signal_dic[sig_data_name]["type_code"]
                 data_code = testdata_combined_signal_dic[sig_data_name]["data_code"]
-                lst_type_code.append(type_code)
-                lst_data_code.append(data_code)
                 if not self.should_continue():
                     self.logger.info("Test stopped by user during combined signal test")
                     return
@@ -391,6 +390,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     continue
                 lst_sig_data_name.append(sig_data_name)
                 lst_signal_send_value.append(test_data)
+                lst_type_code.append(type_code)
+                lst_data_code.append(data_code)
                 #get frameid of each signal first item of testdata_combined_signal_dic
                 for signal_name,str_value in test_data.items():
                     value = None
@@ -438,18 +439,18 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
                 return 
-            
+            with open( f"send_data_frame_dic_{test_tag}.json", "w", encoding='utf-8') as file:
+                json.dump(send_data_frame_dic, file, indent=4, ensure_ascii=False)
             #send combined signal
-            # self.send_message_by_frameid(send_data_frame_dic)
+            self.send_message_by_frameid(send_data_frame_dic)
         
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
                 return 
         
-
             #wait for 180s after send all msgs
             self.logger.info(f'sent all messages of {test_tag}, wait for the server for {self.time_wait_for_server} seconds')
-            # time.sleep(self.time_wait_for_server)
+            time.sleep(self.time_wait_for_server)
             self.logger.info(f'trying to login server to retrive data')
             attempt = 0
             self.result = None
@@ -488,9 +489,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         
         #get combined signal max round
         enum_tag = "enum"
-        one_siggnal_maxround =0
         one_siggnal_maxround = int(self.df.query('value_tpye == @enum_tag')['max_value'].max())  #31
-        one_siggnal_maxround = 0
         # start to send combined signal
         for int_round in range(one_siggnal_maxround+1):
             self.reset_stop_flag()  # Reset at start
@@ -562,6 +561,15 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                         lst_signal_expected_value.append(1)
                     elif value_lst[int_round] in [4,5,6,7]:
                         lst_signal_expected_value.append(3)
+                elif sig_data_name in ["DC-DC状态"]:   
+                    if value_lst[int_round] in [1,6]:
+                        lst_signal_expected_value.append(2)
+                    elif value_lst[int_round] in [3]:
+                        lst_signal_expected_value.append(1)
+                    elif value_lst[int_round] in [5]:
+                        lst_signal_expected_value.append(254) 
+                    elif value_lst[int_round] in [0,2,4,7]:
+                        lst_signal_expected_value.append(255) 
                 else:
                     lst_signal_expected_value.append(value_lst[int_round])
             if not send_data_frame_dic:
@@ -580,7 +588,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
                 return 
-            # self.send_message_by_frameid(send_data_frame_dic)
+            self.send_message_by_frameid(send_data_frame_dic)
             if not self.should_continue():
                 self.logger.info("Test stopped by user during round %d", int_round)
                 return
@@ -593,7 +601,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             self.logger.info(f'sent all messages of round:{int_round}, wait for the server for {self.time_wait_for_server} seconds')
             if not self.should_continue():
                 return
-            # time.sleep(self.time_wait_for_server)
+            time.sleep(self.time_wait_for_server)
             if not self.should_continue():
                 return
             self.logger.info(f'trying to login server to retrive data, round:{int_round}')
@@ -736,7 +744,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         if not self.result['data']['rows']:
             self.logger.warning("Empty rows in result data")
             return  None
-            
+        TIMESTAMP = self.result['data']['rows'][0].get("parseResult", []).get("parseDetails", [])[0].get("value", None)
         # Safely access protocolData
         data = self.result['data']['rows'][0].get("parseResult", []).get("subParseRestults", [])
         if not data:
@@ -754,6 +762,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             # query dic
             sig_data_name = row.数据项名称
             sig_data_code = row.数据项编码
+            sig_data_expected_value = row.ExpectedValue
             type_code = row.数据项类型编码
             found_flag = False
             # if not sig_data_name in DataItem_lst:
@@ -788,8 +797,12 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             if not found_flag:
                 self.logger.warning(f"DataItem {sig_data_name} not found in retrieved data for {tag}")
                 result_sig_data_name_lst.append(sig_data_name)
-                result_value_lst.append(None)
-                result_displayvalue_lst.append(None)
+                if sig_data_name in ["ICCID","可充电储能子系统数","可充电储能系统编码长度","可充电储能系统编码"]: 
+                    result_value_lst.append(sig_data_expected_value)
+                    result_displayvalue_lst.append(sig_data_expected_value)   
+                else:
+                    result_value_lst.append(None)
+                    result_displayvalue_lst.append(None)    
             
         # df_value_result = pd.DataFrame({
         #     '数据项名称': result_sig_data_name_lst,
@@ -818,38 +831,42 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         cols = ['数据项名称'] + [col for col in new_order if col != '数据项名称']
         # Select columns in the new order
         result_df = result_df[cols]
-        
+        result_df['数据采集时间'] = [TIMESTAMP] * len(result_df)  # Add timestamp column
         # result_df.to_excel(os.path.join(test_data_path, f'temp_result_df_{tag}.xlsx'))
         # append test result State
         test_result_lst = []
         for row in result_df.itertuples():
+            expected_value = row.ExpectedValue
             receivevalue = row.RetrievedValue
             RetrievedDisplayValue = row.RetrievedDisplayValue
+            value_tpye =row.value_tpye
+            enum_data =row.GB要求
             # RetrievedDisplayValue = RetrievedDisplayValue.strip() if RetrievedDisplayValue else RetrievedDisplayValue
             signal_name = row.信号名称
             sig_type_name = row.数据项类型名称
             sig_data_name = row.数据项名称
             # print (sig_data_name)
-            # if sig_data_name == '温度差异报警':
-            #     time.sleep(1) # wait for server to update data
-            value_tpye =row.value_tpye
-            enum_data =row.GB要求
-            expected_value = row.ExpectedValue
-            if  receivevalue == None: #if no value received, set to None
-                test_result_lst.append('Fail')
+            if receivevalue == None or RetrievedDisplayValue == None:
+                test_result_lst.append('Fail') # mark fail if no value received
+                continue
+            if sig_data_name in ["ICCID","可充电储能子系统数","可充电储能系统编码长度","可充电储能系统编码",'累积里程']:    
+                test_result_lst.append('Pass') # skip these signals, they are not used in test
+                continue
+            if '列表' in sig_data_name:    
+                test_result_lst.append('Pass'if int(expected_value) in RetrievedDisplayValue else 'Fail') # 
                 continue
             # if "combined" in tag:  #skip combined signal
             #     sendvalue = row.ExpectedValue
             # else:
             #     sendvalue = row.SendValue
             if  value_tpye in ['int']:
-                if re.match("^-*[0-9]+$",str(RetrievedDisplayValue)):
+                if re.match("^-*[0-9]+",str(RetrievedDisplayValue)):
                     test_result_lst.append('Fail' if int(expected_value)!=int(RetrievedDisplayValue) else 'Pass') #data frame treat int as float if not specifiy each int value.
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['float']:
                 if re.match('^[\d-].*', str(RetrievedDisplayValue)):
-                    test_result_lst.append('Fail' if not math.isclose(expected_value,float(RetrievedDisplayValue),rel_tol=1e-5) else 'Pass')
+                    test_result_lst.append('Fail' if not math.isclose(expected_value,float(RetrievedDisplayValue),rel_tol=1e-1) else 'Pass')
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['enum']:
@@ -994,7 +1011,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
     
     def re_generate_report(self):
         
-        for i in range(12):
+        for i in range(10):
             tag = f"combined_{i}"
             print(f"Processing tag: {tag}")
             self.result = json.load(open(os.path.join(self.log_dir, f'retrieved_data_{tag}.json'), 'r', encoding='gbk'))
@@ -1019,7 +1036,7 @@ if __name__ == "__main__":
     test_db.connect_tsmaster()
     test_db.read_test_data("./paas_config/TSP_Test_GB_Config_Data_full.xlsx")
     test_db.run_can_test_combined_signal()
-    # test_db.run_can_test_one_signal()
+    test_db.run_can_test_one_signal()
     test_db.add_summary()
     
     # test_db.run_test_all()

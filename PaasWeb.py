@@ -226,7 +226,6 @@ class PaasWeb:
             #for GB request, use the user_defined_data_request_url if provided
             data_response = None
             if user_defined_data_request_url:
-                
                 self.user_defined_data_request_url = user_defined_data_request_url
                 params = {
                     "vin": self.vin,
@@ -239,7 +238,7 @@ class PaasWeb:
                 }
                 query_string = urlencode(params)
                 url = f"{self.user_defined_data_request_url}?{query_string}"
-                
+                print(f"Query URL: {url}")
                 # 发送GET请求
                 data_response = self.session.get(
                     url,
@@ -337,7 +336,7 @@ if __name__ == "__main__":
     #     data = json_dic['data']['rows'][0]["protocolData"]
     #     if s.check_queryed_data_duplication(data):
     #         raise  Warning("duplicate code of queryed data!")
-    print(s.query_data(query_lst))
+    print(s.query_data('ME11ZHILIANG12345',[],user_defined_data_request_url="https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"))
     # s.cat_sig_data()
     # s.get_sig_paas_keys("FCM_AccMode")
     # s.parse_sig_mapping_keys(52)
