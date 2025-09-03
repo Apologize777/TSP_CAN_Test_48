@@ -6,7 +6,6 @@ import time
 from urllib.parse import urlencode
 import pandas as pd
 import requests
-import requests
 from bs4 import BeautifulSoup
 from PIL import Image, ImageFilter, ImageEnhance
 import io
@@ -21,12 +20,14 @@ class PaasWeb:
         # self.vin = 'ME11ERE19ST011731'
         self.login_url = "https://paas-devop.jenhoo.cn/dst-apis/auth/tenant/login2"
         self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/unpackNew"
+        self.user_defined_data_request_url_gb = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.session = None
-        self.access_token = None
+        self.access_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2ZWhpY2xlTW9kZWxJZHMiOm51bGwsInVzZXJfbmFtZSI6InRpYW50aWFuIiwicm9sZUlkIjoyLCJhY2NvdW50VHlwZSI6MCwidHlwZSI6bnVsbCwidGVuYW50U3ViSWQiOjg1ODEwNTMsImF1dGhvcml0aWVzIjpbIlJPTEVfVEVOQU5UX0FETUlOIl0sImNsaWVudF9pZCI6IndlYl9hcHAiLCJ1c2FibGUiOnRydWUsInNjb3BlIjpbIm9wZW5pZCJdLCJncmFkZSI6MCwidGVuYW50SWQiOjEsImN1c3RvbWVySWQiOm51bGwsImFjdGl2YXRlIjpudWxsLCJleHAiOjE3NTY4MTE3NTksImlhdCI6MTc1NjgwNDU1OSwianRpIjoiZzFxT3lObF9ZZXZpMFhhVTVpWFdiRlIwa2Z3In0.ktPAtx8kiFVi9cN29VypnqZsQiCtl382SxFmJsomUcvh0d_ideLPhL-z69--kKP-L_3XSMikNHBWilUUQ4wrWYuCnKAykXGxxbdDTJmz5tZzFXoeKDr8vPRuEag_QSRu2p6eyXotyJAZSlKwN0xbnEhbEtvMCi8Tcc3laBqAlC5mOwjwbDE2YhnyTHqZU4_LBYF6y9q_fBHW1-ASpPnfumATmIwNBBSdvLcJg8o1Q8-yGAdFPIvewPb2BVrzYhFwpTGGJWSnxT8BFjApyWsLJnVMF_Ru5fWYgl7uNdB00rTIpy3gBgLAzn6haqxFw47tvi-DKpPz7MKWmponsVMozw"
         self.random_uuid = None
         self.headers = {
             'Content-Type': 'application/json'
         }
+        self.session = requests.Session()
         # self.login_and_scrape()
     def save_base64_image(self,base64_str, filename):
         img_data = base64.b64decode(base64_str)
@@ -102,7 +103,7 @@ class PaasWeb:
         if  login_response.status_code == 200:
             print("登录成功")
 
-    def build_quary_data(self, start_time:int, end_time:int, vin:str, query_lst):
+    def build_query_data(self, start_time:int, end_time:int, vin:str, query_lst):
         '''
         dic = {
             "type_code":type_name,
@@ -154,60 +155,7 @@ class PaasWeb:
         return json.dumps(data,ensure_ascii=False)
     
     
-    def build_quary_data_gb(self, start_time:int, end_time:int, vin:str, query_lst):
-        '''
-        dic = {
-            "type_code":type_name,
-            "type_name":type_name,
-            "child":[
-                {
-                    "sig_code":sig_name,
-                    "sig_name":sig_name
-                }
-            ]
-        }
-        '''
-        data = {
-                "page": 0,
-                "size": 1,
-                "start": start_time,
-                "end": end_time,
-                "vin": vin,
-                "cmd": 0,
-                "asc": 'false',
-                # "headers": [
-                #     # {
-                #     #     "code": type_code,
-                #     #     "name": type_name,
-                #     #     "child": [
-                #     #     ]
-                #     # }
-                # ]
-            }
-        # js_data = json.dumps(data)
-        # for item in query_lst:
-        #     # if not item["type_code"] ==type_code:
-        #     #     continue
-        #     new_header =  {
-        #                 "code": item["type_code"],
-        #                 "name": item["type_name"],
-        #                 "child": [
-        #                 ]
-        #             }
-        #     # new_header = json.dumps(new_header)
-        #     for child in item["child"]:
-        #         if not child["sig_code"]:
-        #             print (f'signal {child["sig_name"]}\'s code is: {child["sig_code"]}')
-        #             continue
-        #         new_child = {
-        #             "code": child["sig_code"],
-        #             "name": child["sig_name"]
-        #         }
-        #         new_header['child'].append(new_child)
-        #     data["headers"].append(new_header)
-        return json.dumps(data,ensure_ascii=False)
-    
-    def query_data(self, vin, query_lst, user_defined_data_request_url = '') -> json:
+    def query_data(self, vin, query_lst, gb_data = False) -> json:
         try:
             headers = {
                 "Authorization": f"Bearer {self.access_token}",
@@ -220,33 +168,33 @@ class PaasWeb:
             
             
             # Log the query being sent
-            print(f"Sending query for VIN: {self.vin}")
+            print(f"Sending query for VIN: {vin}")
             print(f"Query time range: {starttime} to {endtime}")
             
-            #for GB request, use the user_defined_data_request_url if provided
             data_response = None
-            if user_defined_data_request_url:
-                self.user_defined_data_request_url = user_defined_data_request_url
+            if gb_data:
                 params = {
-                    "vin": self.vin,
+                    "vin": vin,
                     "cmd": 0,
                     "start": starttime,
                     "end": endtime,
                     "page": 0,
                     "size": 1,
-                    "token": self.access_token  # 替换为你的实际token
+                    # "asc": "false"
+                    # "token": self.access_token  # 替换为你的实际token
                 }
                 query_string = urlencode(params)
-                url = f"{self.user_defined_data_request_url}?{query_string}"
+                url = f"{self.user_defined_data_request_url_gb}?{query_string}"
                 print(f"Query URL: {url}")
                 # 发送GET请求
                 data_response = self.session.get(
                     url,
+                    headers=headers,
                     verify=True,  # 验证SSL证书（生产环境应保持True）
                     timeout=10    # 设置超时时间（秒）
                 )
             else:
-                query_head = self.build_quary_data(starttime, endtime, vin, query_lst)
+                query_head = self.build_query_data(starttime, endtime, vin, query_lst)
                 data_response = self.session.post(
                     self.user_defined_data_request_url,
                     headers=headers,
@@ -262,7 +210,7 @@ class PaasWeb:
                 
             json_data = json.loads(data_response.text)
             
-            if user_defined_data_request_url:
+            if gb_data:
                 if not json_data.get('data', {}).get('rows', [{}])[0].get("parseResult").get("subParseRestults"):
                     print("No parseResult in response")
                     return None
@@ -329,14 +277,14 @@ class PaasWeb:
             return False
 if __name__ == "__main__":
     s = PaasWeb()    
-    s.login_and_scrape()
+    # s.login_and_scrape()
 
     # with open('./queryed data.txt','r') as f:
     #     json_dic = json.load(f)
     #     data = json_dic['data']['rows'][0]["protocolData"]
     #     if s.check_queryed_data_duplication(data):
     #         raise  Warning("duplicate code of queryed data!")
-    print(s.query_data('ME11ZHILIANG12345',[],user_defined_data_request_url="https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"))
+    print(s.query_data('LXWAERE19TT116607',[],gb_data=True))
     # s.cat_sig_data()
     # s.get_sig_paas_keys("FCM_AccMode")
     # s.parse_sig_mapping_keys(52)

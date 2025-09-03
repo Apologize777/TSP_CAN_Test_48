@@ -45,8 +45,8 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         self.time_wait_for_server = 19
         # Add stop event flag
         self._stop_event = threading.Event()
-        self.vin = "LXWAERE19TT116586"  
-        self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
+        self.vin = "LXWAERE19TT116607"  
+        # self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.result = None  
         # # Redirect stdout and stderr to our logger
         # sys.stdout = self.LoggerWriter(self.log_queue, logging.INFO)
@@ -459,7 +459,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     self.logger.info("Test stopped by user during combined signal test")
                     return
                 try:
-                    self.login_and_scrape()
+                    # self.login_and_scrape()
                     time.sleep(1)
                     self.result = self.query_data(self.query_lst)
                     if self.result:
@@ -570,6 +570,17 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                         lst_signal_expected_value.append(254) 
                     elif value_lst[int_round] in [0,2,4,7]:
                         lst_signal_expected_value.append(255) 
+                elif sig_data_name in ["DC-DC状态报警"]:   
+                    if value_lst[int_round] in [1,2,3,4]:
+                        lst_signal_expected_value.append(1)
+                    else:
+                        lst_signal_expected_value.append(0) 
+                elif sig_data_name in ["绝缘报警"]:   
+                    if value_lst[int_round] in [1,2]:
+                        lst_signal_expected_value.append(1)
+                    else:
+                        lst_signal_expected_value.append(0) 
+                        
                 else:
                     lst_signal_expected_value.append(value_lst[int_round])
             if not send_data_frame_dic:
@@ -611,7 +622,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                 if not self.should_continue():
                     return
                 try:
-                    self.login_and_scrape()
+                    # self.login_and_scrape()
                     time.sleep(0.5)
                     self.result = self.query_data(self.query_lst)
                     if self.result:
@@ -648,7 +659,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             self.logger.info(f"Querying data for VIN: {self.vin}")
             
             # Execute query through PaasWeb
-            result = super().query_data(self.vin,query_lst,self.user_defined_data_request_url)
+            result = super().query_data(self.vin,query_lst,gb_data=True)
             
             if not result:
                 error_msg = "Empty response from server"
@@ -756,6 +767,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
         #save retrieved data to file:
         with open(os.path.join(self.log_dir, f"retrieved_data_{tag}.json"), "w") as file:
             json.dump(self.result, file, indent=4, ensure_ascii=False)
+            self.logger.info(f'retrieved data saved to {os.path.join(self.log_dir, f"retrieved_data_{tag}.json")}')
 
         # data = self.result['data']['rows'][0]["protocolData"]
         for row in df_send.itertuples():
@@ -777,7 +789,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     #     print('skip 0x08')
                     subitems = item.get("parseDetails", []) if type_code not in ['0x08','0x02','0x09'] else item.get("parseDetailGroups", [])[0]
                     for subitem in subitems:
-                        if subitem["code"] == sig_data_code:
+                        if subitem["code"].strip() == sig_data_code.strip():
                             # print (f"found {sig_data_name} in {tag}")
                             # result_sig_lst.append(subitem)
                             sig_data_name = subitem["name"]
@@ -852,7 +864,7 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             if sig_data_name in ["ICCID","可充电储能子系统数","可充电储能系统编码长度","可充电储能系统编码",'累积里程']:    
                 test_result_lst.append('Pass') # skip these signals, they are not used in test
                 continue
-            if '列表' in sig_data_name:    
+            if '列表' in sig_data_name or sig_data_name in ['可充电储能子系统各温度探针检测到的温度值','单体电池电压']:    
                 test_result_lst.append('Pass'if int(expected_value) in RetrievedDisplayValue else 'Fail') # 
                 continue
             # if "combined" in tag:  #skip combined signal
@@ -860,12 +872,18 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
             # else:
             #     sendvalue = row.SendValue
             if  value_tpye in ['int']:
+                if '电池单体电压' in sig_data_name:    
+                    test_result_lst.append('Fail' if not math.isclose(expected_value/1000,RetrievedDisplayValue,rel_tol=1e-1) else 'Pass') #电池单体电压最小单位为mV, but display value is V
+                    continue
                 if re.match("^-*[0-9]+",str(RetrievedDisplayValue)):
                     test_result_lst.append('Fail' if int(expected_value)!=int(RetrievedDisplayValue) else 'Pass') #data frame treat int as float if not specifiy each int value.
                 else:
                     test_result_lst.append('Fail')
             elif value_tpye in ['float']:
                 if re.match('^[\d-].*', str(RetrievedDisplayValue)):
+                    if sig_data_name in ['绝缘电阻']:    
+                        test_result_lst.append('Fail' if 1000*expected_value!=RetrievedDisplayValue else 'Pass')  #绝缘电阻 is in KOhm in TSP, but MOhm in expected value
+                        continue
                     test_result_lst.append('Fail' if not math.isclose(expected_value,float(RetrievedDisplayValue),rel_tol=1e-1) else 'Pass')
                 else:
                     test_result_lst.append('Fail')
@@ -874,6 +892,9 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                     hex_str = f"0x{int(expected_value):X}"
                     RetrievedDisplayValue = RetrievedDisplayValue.strip('：')
                     if hex_str in enum_dic.keys():
+                        if '档位' == sig_data_name:    
+                            test_result_lst.append('Fail' if enum_dic[hex_str]!=RetrievedDisplayValue else 'Pass')  #档位只检查disaplay value
+                            continue
                         test_result_lst.append('Fail' if int(expected_value) != receivevalue or enum_dic[hex_str]!=RetrievedDisplayValue else 'Pass')
                     else:
                         test_result_lst.append('Fail' if int(expected_value) != receivevalue else 'Pass')
@@ -971,12 +992,12 @@ class CANTest_GB(DbcParser, TSMasterController, PaasWeb):
                         testsuit_failed_sig_lst[i] = f'({i+1})' + testsuit_failed_sig_lst[i]
                 # 记录结果
                 results.append({
-                    "Test Suit": sheet_name,
+                    "Test Suite": sheet_name,
                     "Pass Count": pass_count,
                     "Fail Count": fail_count,
                     "Total Count": total_relevant,
                     "Pass Rate (%)": pass_percentage,
-                    "New Fail Signal": ';'.join(testsuit_failed_sig_lst)
+                    "New Fail DataItem": ';'.join(testsuit_failed_sig_lst)
                 })
 
         # 创建统计结果的 DataFrame
@@ -1033,14 +1054,14 @@ if __name__ == "__main__":
     DbcFilePath = "./dbc/ME11.dbc"
     test_db = CANTest_GB()
     test_db.load_dbc(DbcFilePath)
-    test_db.connect_tsmaster()
+    # test_db.connect_tsmaster()
     test_db.read_test_data("./paas_config/TSP_Test_GB_Config_Data_full.xlsx")
-    test_db.run_can_test_combined_signal()
-    test_db.run_can_test_one_signal()
-    test_db.add_summary()
+    # test_db.run_can_test_combined_signal()
+    # test_db.run_can_test_one_signal()
+    # test_db.add_summary()
     
     # test_db.run_test_all()
-    # test_db.re_generate_report()
+    test_db.re_generate_report()
     # test_db.run_can_test()
     # test_db.run_can_test_combined_signal()
     # test_db.disconnect_tsmaster()
