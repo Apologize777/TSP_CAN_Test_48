@@ -10,13 +10,14 @@ import queue
 class Creat_Tsp_Data:
     def __init__(self, log_queue=None):
         self.database = None
-        self.dbc_file = './dbc/ME11.dbc'
+        self.dbc_file1 = 'dbc\E99项目整车网络通信协议-V6.7-EVCAN_CCM.dbc'
+        self.dbc_file2 = 'dbc\E99项目整车网络通信协议-V6.7-BodyCAN_CCM.dbc'
         self.company_xlsx = './paas_config/ME11企标数据协议对照表 - v1.1 - 20250427.xlsx'
         # self.gb_xlsx = 'D:\ME11\TBOX_web\ME11国标数据协议对照表V1.8_20250226.xlsx'
-        self.interface_xlsx = './paas_config/协议配置项导出文档.xls'
-        self.gb_xlsx = './paas_config/TSP_Test_GB_Config_Data_full.xlsx'
-        self.tsp_data = './TSP_Test_Config_Data.xlsx'
-        self.tsp_gb_data = './paas_config/TSP_Test_GB_Config_Data.xlsx'
+        self.interface_xlsx = 'D:\ME11\TBOX_web\协议解析数据项汇总表.xlsx'
+        self.gb_xlsx = 'D:\EV48\T-BOX\E99-国标数据协议对照表V1.7 _20250807_3568版本_modified.xlsx'
+        self.tsp_data = './paas_config/TSP_Test_Config_Data_EV48.xlsx'
+        self.tsp_data_with_attr = './paas_config/TSP_Test_Config_Data_EV48_with_attr.xlsx'
 
         #add for logging
         self.log_queue = log_queue or queue.Queue()
@@ -62,13 +63,14 @@ class Creat_Tsp_Data:
                 self.log_func(self.buffer.strip())
                 self.buffer = ''
     # 加载DBC文件
-    def load_dbc(self, dbc_file):
+    def load_dbc(self):
         """
         加载DBC文件
         
         :param dbc_file: 待加载的DBC文件的完整路径
         """
-        self.database = cantools.db.load_file(dbc_file, encoding='gbk')
+        self.database1 = cantools.db.load_file(self.dbc_file1, encoding='gbk')
+        self.database2 = cantools.db.load_file(self.dbc_file2, encoding='gbk')
 
     def generate_can_message_boundary_value(self, msg_id:int, *args):
         """
@@ -153,13 +155,18 @@ class Creat_Tsp_Data:
             # sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
             # message = self.database.get_message_by_frame_id(sig_frame_id)
             # message = self.database.get_node_by_name(sig_name)
-            for msg in self.database.messages:
+            for msg in self.database1.messages:
                 if sig_name in msg.signal_tree:
                     message = msg
                     break
             if not message:
-                # self.logger.info(f"信号名{signal_name}未找到")
-                raise Exception("信号名未找到")
+                for msg in self.database2.messages:
+                    if sig_name in msg.signal_tree:
+                        message = msg
+                        break
+            if not message:
+                raise Exception(f"信号名{sig_name}未找到对应的dbc文件，请检查")
+           
             for signal in message.signals:
                 if not signal.name == sig_name:
                     continue
@@ -210,36 +217,9 @@ class Creat_Tsp_Data:
         new_df['max_value'] = max_value_map
         new_df['unit'] = unit_lst
         temp_df = pd.concat([df, new_df], axis=1)
-        temp_df.to_excel(self.tsp_gb_data, index=False)  # index=False 表示不写入行索引
+        temp_df.to_excel(self.tsp_data_with_attr, index=False)  # index=False 表示不写入行索引
         
-    def add_unit (self):
-        """add unit tittle
-        """
-        df = pd.read_excel("../paas_config/paas_config_data_enmu_prased.xlsx",header= 0)
-        df = df.replace(np.nan, None) #treat nan as None
-
-        prased_lst = []
-        unit_lst = []
-        for row in df.itertuples():
-            flag = False
-            enum_data = row.企标要求
-            sig_name = row.信号名称
-            value_tpye = row.value_tpye
-            value_code = row.数据项编码
-            CAN_ID = row.CAN_ID
-            sig_frame_id = int(CAN_ID,16) # STR'0xAB' to INT 0xAB
-            message = self.database.get_message_by_frame_id(sig_frame_id)
-            for signal in message.signals:
-                if signal.name == sig_name:
-                    unit_lst.append(signal.unit)
-                    flag = True
-                else:
-                    continue
-            if not flag:
-                unit_lst.append(None)
-        loc =  10
-        df.insert(loc = loc, column='unit', value=unit_lst)
-        df.to_excel("../paas_config/paas_config_data_all.xlsx", index=False)  # index=False 表示不写入行索引
+    
         
     def prase_excel_company_data(self):
         """prase 企标数据
@@ -267,11 +247,11 @@ class Creat_Tsp_Data:
     def prase_excel_gb_data(self):
         """prase 国标数据
         """
-        gb_usecols = ["数据项名称", "CANID","信号名称","GB要求"]
+        gb_usecols = ["数据项名称", "数据项类型名称","信号名称","GB要求"]
         interface_usecols = ["数据项名称","数据项编码","数据项类型名称","数据项类型编码"]
         # interface_usecols_ = ["数据项编码","数据项类型名称","数据项类型编码"]
         tsp_data_usecols = ["企标名称","数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID","value_tpye","resolution","min_value","max_value","unit","企标要求"]
-        df = pd.read_excel(self.gb_xlsx,sheet_name="国标数据协议对照表（CAN信号类）2",usecols= gb_usecols, header= 0)
+        df = pd.read_excel(self.gb_xlsx,sheet_name="国标数据协议对照表（CAN信号类）",usecols= gb_usecols, header= 0)
         # 1. 拆分列（按 '/' 分割，并展开为多行）
         # df['信号名称'] = df['信号名称'].str.split('/')
         # 2. 使用 explode() 将列表拆分为多行（保留其他列）
@@ -282,9 +262,11 @@ class Creat_Tsp_Data:
         df = df.replace(np.nan, None) #treat nan as None
         df_interface = pd.read_excel(self.interface_xlsx,sheet_name="Sheet1",usecols= interface_usecols, header = 0)
         df_interface = df_interface.replace(np.nan, None) #treat nan as None
-        new_df = pd.merge(df, df_interface, left_on='数据项名称', right_on='数据项名称',  how='left')
+        df_interface['数据项名称'] = df_interface['数据项名称'].str.strip()
+        df_interface['数据项类型名称'] = df_interface['数据项类型名称'].str.strip()
+        new_df = pd.merge(df, df_interface, left_on=['数据项名称','数据项类型名称'], right_on=['数据项名称','数据项类型名称'],  how='left')
         # new_df = new_df[(gb_usecols + interface_usecols_)]
-        new_df.to_excel(self.tsp_gb_data, index=False)  # index=False 表示不写入行索引
+        new_df.to_excel(self.tsp_data, index=False)  # index=False 表示不写入行索引
         
     def update_table2_from_table1(self,table1_path, table2_path, output_path):
         # 读取两个表格
@@ -310,16 +292,19 @@ class Creat_Tsp_Data:
         else :
             return True
     def main(self):
-        self.load_dbc(self.dbc_file)
+        self.load_dbc()
         # self.prase_excel_gb_data()
-        self.generate_can_signal_attr(self.gb_xlsx)
+        self.generate_can_signal_attr(self.tsp_data)
 if __name__ == "__main__":
     d = Creat_Tsp_Data() 
+    d.main()
     # 替换为你的实际文件路径
-    table1_path = "D:\ME11\TBOX_web\协议解析数据项汇总表.xlsx"
-    table2_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full.xlsx"
-    output_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full_renew.xlsx"
-    d.update_table2_from_table1(table1_path, table2_path, output_path)
+    # table1_path = "D:\ME11\TBOX_web\协议解析数据项汇总表.xlsx"
+    # table2_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full.xlsx"
+    # output_path = "D:\git_src\TSP_CAN_Test\paas_config\TSP_Test_GB_Config_Data_full_renew.xlsx"
+    # d.update_table2_from_table1(table1_path, table2_path, output_path)
+    # d.prase_excel_gb_data()
+    # d.generate_can_signal_attr(d.tsp_data)
     # 使用示例
       
     

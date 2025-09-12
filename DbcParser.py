@@ -1,24 +1,33 @@
+import logging
 import os
 import re
+import time
 import cantools
 import numpy as np
-import pandas as pd 
+import pandas as pd
+from TSMasterController import TSMasterController
 
-class DbcParser:
-    
-    ROBOT_LIBRARY_SCOPE = 'GLOBAL'
-    
+class DbcParser(TSMasterController):
     def __init__(self):
-        self.database = None
-
+        super().__init__()
+        self.logger = logging.getLogger(self.__class__.__name__)
+        self.logger.info(f"Initialized {self.__class__.__name__}")
+        # self.message = None
+        self.can_channel_id = 0 # default channel id
+        self.database1 = None
+        self.database2 = None
+        self.database3 = None
+        
     # 加载DBC文件
-    def load_dbc(self, dbc_file):
+    def load_dbc(self, dbc_file, dbc_file2):
         """
         加载DBC文件
         
         :param dbc_file: 待加载的DBC文件的完整路径
         """
-        self.database = cantools.db.load_file(dbc_file, encoding='gbk')
+        self.database1 = cantools.db.load_file(dbc_file, encoding='gbk')
+        self.database2 = cantools.db.load_file(dbc_file2, encoding='gbk')
+        # self.database3 = cantools.db.load_file(dbc_file3, encoding='gbk')
 
     def verify_signal_value_from_received_message(self, can_id:str, can_datas:list, signal_name:str, expected_signal_value:int):
         """
@@ -56,7 +65,7 @@ class DbcParser:
         else:
             return False
 
-    def generate_can_message_by_signal_name(self, *args):
+    def generate_can_message_by_signal_name(self,  *args, **kwargs):
         """
         通过信号名和信号值来生成待发送的报文。
 
@@ -67,17 +76,33 @@ class DbcParser:
         :param args: 信号名称和值的键值对，例如：'signal1', value1, 'signal2', value2, ...
         信号要发送的物理值，必需是十进制数
         
+        :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
+        
         :return: 封装后的消息id, 数据，周期值
         """
         msg_data = {}
         message = None
-        
+        channel_id = 0 # default channel id
         # 遍历所有报文，查找包含该信号的报文
         for msg in self.database.messages:
             if args[0] in msg.signal_tree:
                 message = msg
+                channel_id = 0
                 break
-        
+        if not message:
+            print(f'{args[0]} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
         if not message:
             # print(f"信号名{signal_name}未找到")
             raise Exception("信号名未找到")
@@ -100,10 +125,12 @@ class DbcParser:
                 value = 0
              
             msg_data[signal.name] = value
-
+        powermode = True
+        if 'SysPwrMode' in kwargs.keys():
+            powermode = kwargs['SysPwrMode']
         if message.frame_id == 416: # 0x1A0，ME11电源模式
-            if not "BCM_SysPwrMode" in args[::2]: 
-                msg_data["BCM_SysPwrMode"] = 1
+            if not "BCM_SysPwrMode" in args[::2]  and powermode: 
+                msg_data["BCM_SysPwrMode"] = 2
             msg_data["BCM_SysPwrModeV"] = 1
         if message.frame_id == 491: # 0x1EB
             if not "HU_vSetDis" in args[::2]:
@@ -117,7 +144,7 @@ class DbcParser:
         encoded_data = message.encode(msg_data)
 ##        print(f"Message Data: {encoded_data}")
 
-        return message.frame_id, encoded_data, message.cycle_time
+        return message.frame_id, encoded_data, message.cycle_time, channel_id
 
     def generate_can_message_boundary_value(self, msg_id:int, *args):
         """
@@ -230,10 +257,27 @@ class DbcParser:
         
         :return: 对应的报文ID，如果未找到则返回None
         """
-        for message in self.database.messages:
+        for message in self.database1.messages:
             for signal in message.signals:
                 if signal.name == signal_name:
                     return message.frame_id
+        if not message:
+            print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if signal_name in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
+        if not message:
+            # print(f"信号名{signal_name}未找到")
+            raise Exception("信号名未找到")
         return None
     
     def add_unit (self):
@@ -264,6 +308,76 @@ class DbcParser:
         loc =  10
         df.insert(loc = loc, column='unit', value=unit_lst)
         df.to_excel("../paas_config/paas_config_data_all.xlsx", index=False)  # index=False 表示不写入行索引
+        
+    def send_message_by_frameid(self,send_data_frame_dic):
+        #send can message by frameid:sig_name_value_dic {frameid:{signalname1:value1,signalname2:value2,...}}
+        for frameid, sig_name_value_dic in send_data_frame_dic.items():
+            # if not self.should_continue():
+            #     self.logger.info("Test stopped by user during send message")
+            #     return
+            if not sig_name_value_dic: # skip frameid that has no value to send
+                continue
+            # msgid = int(frameid, 16)
+            msgid = frameid
+            self.message = None
+            self.message = self.database1.get_message_by_frame_id(msgid)
+            if not self.message:
+                self.logger.warning (f'CAN message not found in database1 for frame ID: {frameid}, trying to find it in database2!')
+                self.message = self.database2.get_message_by_frame_id(msgid)
+                self.can_channel_id = 1
+            else:
+                self.logger.info (f'CAN message found in database1 for frame ID: {frameid}.')
+                self.can_channel_id = 0
+            if not self.message:
+                raise Exception (f'CAN message not found in database2 for frame ID: {frameid}, please check!')
+            data = self.generate_can_message_by_dic(sig_name_value_dic)
+            self.logger.info (f'trying to send msg id:{frameid},value:{data}, send type: {self.message.send_type}')
+            if self.message.send_type in ['Cycle','CA','CE'] :
+                try:
+                    super().send_tsmaster_can_message_cyclic(msgid=self.message.frame_id,data=data,period=self.message.cycle_time, channel_id=self.can_channel_id)
+                    time.sleep(1)
+                except:
+                    self.logger.warning (f'send msg: {msgid} failed! message send type: {self.message.send_type}')
+                    continue
+            else:
+                try:
+                    super().send_tsmaster_can_message(msgid=self.message.frame_id,data=data, channel_id=self.can_channel_id)
+                    time.sleep(1)
+                except:
+                    self.logger.warning (f'send msg: {frameid} failed! message send type: {self.message.send_type}')
+                    continue
+                    
+    def generate_can_message_by_dic(self, signal_value_dic):
+        msg_data={}
+        # 设置信号值
+        for signal in self.message.signals:
+            if signal.name in signal_value_dic.keys():
+                raw_value = signal_value_dic[signal.name]
+                if "." in str(raw_value):
+                    value = float(raw_value)
+                else:
+                    value = int(raw_value)
+            else:
+                value = 0
+            msg_data[signal.name] = value
+
+        # if self.message.frame_id == 416: # 0x1A0，ME11电源模式
+        #     if not "BCM_SysPwrMode" in signal_value_dic.keys(): 
+        #         msg_data["BCM_SysPwrMode"] = 2
+        #     msg_data["BCM_SysPwrModeV"] = 1
+
+        # if self.message.frame_id == 491: # 0x1EB
+        #     if not "HU_vSetDis" in signal_value_dic.keys():
+        #         msg_data["HU_vSetDis"] = 30 # 该信号的最小值为30
+
+        # 编码报文
+        encoded_data = self.message.encode(msg_data)
+        return encoded_data
+    
+    
+    def stop_tsmaster_cyclic_can_message(self):
+        super().stop_tsmaster_cyclic_can_message()
+        self.logger.info("Stopped all cyclic CAN messages.")
 if __name__ == "__main__":
     DbcFilePath = "D:\git_src\Gecko\AutomationTest\ME11_Full\dbc\ME11.dbc"
     dbparser = DbcParser()
