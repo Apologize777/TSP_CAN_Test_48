@@ -10,15 +10,18 @@ class DbcParser:
     
     def __init__(self):
         self.database = None
-
+        self.database2 = None
+        self.database3 = None
     # 加载DBC文件
-    def load_dbc(self, dbc_file):
+    def load_dbc(self, dbc_file, dbc_file2):
         """
         加载DBC文件
         
         :param dbc_file: 待加载的DBC文件的完整路径
         """
         self.database = cantools.db.load_file(dbc_file, encoding='gbk')
+        self.database2 = cantools.db.load_file(dbc_file2, encoding='gbk')
+        # self.database3 = cantools.db.load_file(dbc_file3, encoding='gbk')
 
     def verify_signal_value_from_received_message(self, can_id:str, can_datas:list, signal_name:str, expected_signal_value:int):
         """
@@ -56,7 +59,7 @@ class DbcParser:
         else:
             return False
 
-    def generate_can_message_by_signal_name(self, *args):
+    def generate_can_message_by_signal_name(self,  *args, **kwargs):
         """
         通过信号名和信号值来生成待发送的报文。
 
@@ -67,17 +70,33 @@ class DbcParser:
         :param args: 信号名称和值的键值对，例如：'signal1', value1, 'signal2', value2, ...
         信号要发送的物理值，必需是十进制数
         
+        :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
+        
         :return: 封装后的消息id, 数据，周期值
         """
         msg_data = {}
         message = None
-        
+        channel_id = 0 # default channel id
         # 遍历所有报文，查找包含该信号的报文
         for msg in self.database.messages:
             if args[0] in msg.signal_tree:
                 message = msg
+                channel_id = 0
                 break
-        
+        if not message:
+            print(f'{args[0]} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
         if not message:
             # print(f"信号名{signal_name}未找到")
             raise Exception("信号名未找到")
@@ -100,10 +119,12 @@ class DbcParser:
                 value = 0
              
             msg_data[signal.name] = value
-
+        powermode = True
+        if 'SysPwrMode' in kwargs.keys():
+            powermode = kwargs['SysPwrMode']
         if message.frame_id == 416: # 0x1A0，ME11电源模式
-            if not "BCM_SysPwrMode" in args[::2]: 
-                msg_data["BCM_SysPwrMode"] = 1
+            if not "BCM_SysPwrMode" in args[::2]  and powermode: 
+                msg_data["BCM_SysPwrMode"] = 2
             msg_data["BCM_SysPwrModeV"] = 1
         if message.frame_id == 491: # 0x1EB
             if not "HU_vSetDis" in args[::2]:
@@ -117,7 +138,7 @@ class DbcParser:
         encoded_data = message.encode(msg_data)
 ##        print(f"Message Data: {encoded_data}")
 
-        return message.frame_id, encoded_data, message.cycle_time
+        return message.frame_id, encoded_data, message.cycle_time, channel_id
 
     def generate_can_message_boundary_value(self, msg_id:int, *args):
         """
@@ -234,6 +255,23 @@ class DbcParser:
             for signal in message.signals:
                 if signal.name == signal_name:
                     return message.frame_id
+        if not message:
+            print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if signal_name in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
+        if not message:
+            # print(f"信号名{signal_name}未找到")
+            raise Exception("信号名未找到")
         return None
     
     def add_unit (self):

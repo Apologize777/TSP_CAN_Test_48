@@ -20,7 +20,7 @@ class TSMasterController:
         r = tsapp_enumerate_hw_devices(ACount)
         return r, ACount
 
-    def connect_tsmaster(self, canfd: bool=True, can_channel_count: int = 1):
+    def connect_tsmaster(self, canfd: bool=False, can_channel_count: int = 2):
         """
         连接TSmaster CAN控制器
         在TSMaster管理界面配置好，代码中不做配置
@@ -63,18 +63,22 @@ class TSMasterController:
 ##                print("2通道映射失败")
 ##
 ##
-##            if canfd:
+            if canfd:
 ##                # 设置canfd波特率
-##                if 0 == tsapp_configure_baudrate_canfd(0, 500.0, 2000.0, 1, 0, True):
-##                    print("1通道canfd波特率成功")
-##                else:
-##                    print("1通道canfd波特率失败")
-##            else:
-##                # 设置can波特率，一个4个参数，第一个是应用程序通道编号
-##                if 0 == tsapp_configure_baudrate_can(0, 500.0, False, True):
-##                    print("1通道can波特率成功")
-##                else:
-##                    print("1通道can波特率失败")
+               if 0 == tsapp_configure_baudrate_canfd(0, 500.0, 2000.0, 1, 0, True):
+                   print("1通道canfd波特率成功")
+               else:
+                   print("1通道canfd波特率失败")
+            else:
+                for i in range(0, can_channel_count):
+                    if 0 == tsapp_set_mapping_verbose(self.appname, 0, i, "TC1014".encode("UTF8"), 3, 8, 0, i, True):
+                        print(f"通道{i+1}映射成功")
+                    else:
+                        raise(f"通道{i+1}映射失败")
+                    if 0 == tsapp_configure_baudrate_can(i, 500.0, False, False):
+                        print(f"通道{i+1}can波特率成功")
+                    else:
+                        print(f"通道{i+1}can波特率失败")
         
             # 连接设备
             if 0 == tsapp_connect():
@@ -162,7 +166,7 @@ class TSMasterController:
         else:
             print(ret)
 
-    def send_tsmaster_can_message_cyclic(self, msgid: int, data: list, period: int, canchn: int=0, canfd: bool=True):
+    def send_tsmaster_can_message_cyclic(self, msgid: int, data: list, period: int, canchn: int=0, canfd: bool=False):
         """
         TSMaster循环发送CAN消息，默认都是标准帧
         
@@ -186,7 +190,7 @@ class TSMasterController:
             ret = tsapp_add_cyclic_msg_can(msg, period)
 
         if ret == 0:
-            print("发送成功")
+            print(f"成功发送CAN消息至通道{canchn}")
         else:
             print(ret)
 
@@ -210,12 +214,31 @@ class TSMasterController:
 ##            tsapp_delete_cyclic_msg_canfd(self.message)
 ##        else:
 ##            tsapp_delete_cyclic_msg_can(self.message)
+        for i in range(3):
+            ret= tsapp_delete_cyclic_msgs()
+            if ret ==0:
+                print("delete_cyclic_msgs Succeed!")
+                self.message = None
+                break
+            else:
+                if i ==2:
+                    print(f"delete_cyclic_msgs Failed {i+1} times, giving up!")
+                print(f"delete_cyclic_msgs Failed {i+1} times, retrying...")
+                time.sleep(1)
 
-        ret = tsapp_delete_cyclic_msgs()
+    def delete_last_cyclic_can_message(self):
+        """
+        停止TSMaster循环发送的CAN消息
+        parameter: args, singnalname 
+        """
+        if self.message.FIdentifier == 416:
+            print(f"Delete systempower frame is not allowed:{hex(self.message.FIdentifier)}!")
+            return 0
+        ret = tsapp_delete_cyclic_msg_can(self.message)
         if ret == 0:
-            print("成功停止发送CAN消息")
-        time.sleep(2)
-        self.message = None
+            print(f'delete message:{hex(self.message.FIdentifier)} succeed!')
+        else:
+            print(f'delete message:{hex(self.message.FIdentifier)} failed!')
 
     def receive_tsmaster_can_message(self, canchn: int=0, canfd: bool=True):
         """
@@ -229,7 +252,7 @@ class TSMasterController:
         """
         if canfd:
             tsfifo_clear_canfd_receive_buffers(canchn)
-            time.sleep(1.2) # 先等1.2s更新一下通道中的消息
+            time.sleep(1.4) # 先等1.2s更新一下通道中的消息
             
             listcanfdmsg = (TLIBCANFD * 500)()
             canfdsize = c_int32(500)

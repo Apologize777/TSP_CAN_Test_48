@@ -1,0 +1,2843 @@
+VERSION ""
+
+
+NS_ : 
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: CCM VCU BMS IPU ICM MCU TBOX EVCC
+
+
+BO_ 256 VCU_0X100: 8 VCU
+ SG_ VCU_PtSt : 2|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_DCdischrgPerm : 3|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_Hvpower : 9|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_Charallow : 18|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_DCDCworkenable : 20|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_SubHvilStatus : 21|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_RearAxleCoastDownReqTorq : 31|16@0+ (0.5,-16000) [-16000|16000] "Nm" CCM
+ SG_ VCU_Sleepindicationsignal : 48|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_Igon : 51|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_OBC_Sleepindicationsignal : 52|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_Checksum_0x100 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x100 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 273 VCU_MCU_111: 8 VCU
+ SG_ VCU_Tqreq : 39|16@0+ (0.1,-500) [-500|6053.5] "Nm" CCM
+
+BO_ 288 BMS_0X120: 8 BMS
+ SG_ BMS_Heatrelaystatus : 4|3@0+ (1,0) [0|7] "" CCM
+ SG_ BMS_Mainrelaynega_status : 7|3@0+ (1,0) [0|7] "" CCM
+ SG_ BMS_Initstatus : 9|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_HVBattSt : 34|3@0+ (1,0) [0|7] "" CCM
+ SG_ BMS_Batteryfaultstatus : 55|5@0+ (1,0) [0|31] "" CCM
+ SG_ BMS_Checksum_0x120 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x120 : 61|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_CC2status : 63|1@0+ (1,0) [0|1] "" CCM
+
+BO_ 293 BMS_0X125: 8 BMS
+ SG_ BMS_Batinsulatresistance : 7|10@0+ (5,0) [0|5115] "kΩ" CCM
+ SG_ BMS_Batterycurrent : 23|14@0+ (0.1,-500) [-500|1138.3] "A" CCM
+ SG_ BMS_Packvoltage : 41|10@0+ (1,0) [0|1023] "V" CCM
+ SG_ BMS_Checksum_0x125 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x125 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 304 BMS_0X130: 8 BMS
+ SG_ BMS_Realtimealowdischapower : 11|12@0+ (0.1,0) [0|409.5] "Kw" CCM
+
+BO_ 309 BMS_0X135: 8 BMS
+ SG_ BMS_SOE : 7|10@0+ (0.1,0) [0|102.3] "kWh" CCM
+ SG_ BMS_Remainingchargetime : 23|16@0+ (1,0) [0|65535] "min" CCM
+ SG_ BMS_Batterysoc : 39|10@0+ (0.1,0) [0|102.3] "%" CCM
+ SG_ BMS_Checksum_0x135 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x135 : 61|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Batterysoh : 55|10@0+ (0.1,0) [0|102.3] "%" CCM
+
+BO_ 352 IPU_0X160: 8 IPU
+ SG_ IPU_Mainrelayposistatus : 10|3@0+ (1,0) [0|7] "" CCM
+ SG_ IPU_Workstatus : 20|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 369 GW_ABS_171: 8 CCM
+ SG_ ABS_EBDFailStatus : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ABS_ABSFailStatus : 3|1@0+ (1,0) [0|1] "" ICM
+ SG_ ABS_NOEVflag : 4|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ABS_ABSActiveStatus : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_EBDActive : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_ESCStatus : 1|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ iEHB_ESCFail : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_TCSStatus : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ iEHB_BTCActive : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_ETCActive : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_TCSFail : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_ESSActive : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_ESSFail : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_HDCStatus : 39|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ iEHB_HDCFail : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_HDCClusterDispMSG : 18|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ iEHB_HHCActive : 19|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_HHCFail : 20|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_BrakeWarninglampReq : 23|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ iEHB_HDClampReq : 25|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ iEHB_ESCOFFlampReq : 26|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_SystemFaultLevel : 29|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ iEHB_BrkLightReq : 48|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_EBAActive : 49|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_AWBActive : 50|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_BrakeFluidWarning : 31|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ iEHB_BBFActive : 62|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ iEHB_BBFFail : 63|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ABS_VehicSpeedvalid : 37|1@0+ (1,0) [0|1] "" IPU
+ SG_ ABS_VehiclSpeed : 36|13@0+ (0.05625,0) [0|460.74375] "km/h" IPU
+ SG_ ABS_Checksum_0x171 : 59|4@0+ (1,0) [0|15] "" ICM
+ SG_ ABS_Llivecounter_0x171 : 61|2@0+ (1,0) [0|3] "" ICM
+
+BO_ 512 MCU_STATUS_1_200: 8 MCU
+ SG_ MCU_Motortorque : 3|12@0+ (0.5,-500) [-500|1547.5] "Nm" CCM
+ SG_ MCU_Maxavltq : 23|12@0+ (0.5,0) [0|2047.5] "Nm" CCM
+ SG_ MCU_Minavltq : 27|12@0+ (0.5,-500) [-500|1547.5] "Nm" CCM
+ SG_ MCU_Motorspd : 47|16@0+ (1,-15000) [-15000|50535] "rpm" CCM
+ SG_ MCU_Checksum_0x200 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Llivecounter_0x200 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 513 MCU_STATUS_2_201: 8 MCU
+ SG_ MCU_Buscurrent : 3|12@0+ (1,-500) [-500|3595] "A" CCM
+ SG_ MCU_Busvolt : 19|12@0+ (1,0) [0|4095] "V" CCM
+ SG_ MCU_Checksum_0x201 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Llivecounter_0x201 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 514 MCU_STATUS_3_202: 8 MCU
+ SG_ MCU_ERR_Code : 7|16@0+ (1,0) [0|65535] "" CCM
+ SG_ MCU_Motortemp : 23|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ MCU_Motoropermode : 35|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Igbttemp : 27|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ MCU_Checksum_0x202 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Llivecounter_0x202 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 515 MCU_STATUS_4_203: 8 MCU
+ SG_ MCU_MotorFaultTotalNum : 39|8@0+ (1,0) [0|255] "" CCM
+ SG_ MCU_MotorState : 46|2@0+ (1,0) [0|3] "" CCM
+ SG_ MCU_Motor_overheat_warning : 51|1@0+ (1,0) [0|1] "" CCM
+ SG_ MCU_IGBT_overheat_warning : 52|1@0+ (1,0) [0|1] "" CCM
+ SG_ MCU_Checksum_0x203 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Llivecounter_0x203 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 517 MCU_STATUS_6_205: 8 MCU
+ SG_ MCU_Hardwareversion : 15|24@0+ (1,0) [0|16777215] "" CCM
+ SG_ MCU_Softwareversion : 39|24@0+ (1,0) [0|16777215] "" CCM
+ SG_ MCU_Checksum_0x205 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ MCU_Llivecounter_0x205 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 805 GW_VCU_0X325: 8 VCU
+ SG_ VCU_BatInWatTemp : 7|8@0+ (1,-40) [-40|213] "℃" CCM
+ SG_ VCU_BatInWatTempSenFlt : 34|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_BatPumpRly_PinSts : 8|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_BatPumpPWM : 15|7@0+ (1,0) [0|127] "%" CCM
+ SG_ VCU_BatPumpFltPWM : 23|7@0+ (1,0) [0|127] "%" CCM
+ SG_ VCU_BatPumpFltSts : 47|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_AllowACToEnableWPTC : 16|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_AllowACToUseMaxPower : 31|8@0+ (0.1,0) [0|22.5] "kw" CCM
+ SG_ VCU_WPTC_ResetRequest : 37|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_WPTC_EmergencyStop : 35|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_WPTC_DiachargeRequest : 39|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_Checksum_0x325 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Llivecounter_0x325 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 870 VCU_0X366: 8 VCU
+ SG_ VCU_WghtEstValue : 7|16@0+ (1,0) [0|65532] "Kg" CCM
+ SG_ VCU_WghtEstValueValid : 23|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_WghtEstSts : 22|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Checksum_0x366 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Llivecounter_0x366 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1104 IPU_0X450: 8 IPU
+ SG_ IPU_SmartDCSt : 7|2@0+ (1,0) [0|3] "" CCM
+ SG_ IPU_Checksum_0x450 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ IPU_Livecounter_0x450 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1136 IPU_0X470: 8 IPU
+ SG_ IPU_IPUHVILSta : 3|1@0+ (1,0) [0|1] "" CCM
+ SG_ IPU_OBC_output_voltage : 23|16@0+ (0.1,0) [0|6553.5] "V" CCM
+ SG_ IPU_OBC_output_current : 39|16@0+ (0.1,0) [0|6553.5] "A" CCM
+ SG_ IPU_CCresistancevalue : 51|3@0+ (1,0) [0|7] "" CCM
+ SG_ IPU_Checksum_0x470 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ IPU_Livecounter_0x470 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1137 IPU_0X471: 8 IPU
+ SG_ IPU_CPdutycycle : 7|8@0+ (1,0) [0|255] "" CCM
+ SG_ IPU_OBCinputvoltage : 31|16@0+ (0.1,0) [0|6553.5] "V" CCM
+
+BO_ 1138 IPU_0X472: 8 IPU
+ SG_ IPU_OBCinputcurrent : 15|16@0+ (0.1,0) [0|6553.5] "A" CCM
+
+BO_ 1168 IPU_0X490: 8 IPU
+ SG_ IPU_DCDCoperatingmode : 10|3@0+ (1,0) [0|7] "" CCM
+ SG_ IPU_DCDCrealtimeopcurr : 7|12@0+ (0.1,0) [0|409.5] "A" CCM
+ SG_ IPU_DCDCrealtimeopvolt : 23|12@0+ (0.1,0) [0|409.5] "V" CCM
+ SG_ IPU_DCDCbodytemp : 43|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ IPU_Checksum_0x490 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ IPU_Livecounter_0x490 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1169 IPU_0X491: 8 IPU
+ SG_ IPU_DCDC_over_temp : 7|1@0+ (1,0) [0|1] "" CCM
+
+BO_ 1280 IPU_0X500: 8 IPU
+ SG_ IPU_Sofeware_num : 7|16@0+ (1,0) [0|65535] "" CCM
+ SG_ IPU_Hardware_num : 23|16@0+ (1,0) [0|65535] "" CCM
+
+BO_ 1296 BMS_0X510: 8 BMS
+ SG_ BMS_Power_rly_volt : 7|8@0+ (0.1,0) [0|25.5] "V" CCM
+ SG_ BMS_Battery_pack_average_temp : 23|8@0+ (0.5,-40) [-40|87.5] "℃" CCM
+ SG_ BMS_Packtotalcellnum : 31|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Packtotaltempnum : 39|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Maxvoltcellpacknum : 55|5@0+ (1,0) [0|31] "" CCM
+ SG_ BMS_Checksum_0x510 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x510 : 61|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Minvoltcellpacknum : 50|5@0+ (1,0) [0|31] "" CCM
+
+BO_ 1297 BMS_0X511: 8 BMS
+ SG_ BMS_DEG_DCcharsockettemp1 : 7|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ BMS_DEG_DCcharsockettemp2 : 15|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ BMS_Mintempmonomercell : 23|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Maxtempmonomercell : 31|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Maxtempcell : 39|8@0+ (0.5,-40) [-40|87.5] "℃" CCM
+ SG_ BMS_Mintempcell : 47|8@0+ (0.5,-40) [-40|87.5] "℃" CCM
+ SG_ BMS_Maxtempcellpacknum : 55|5@0+ (1,0) [0|31] "" CCM
+ SG_ BMS_Checksum_0x511 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter0x511 : 61|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Mintempcellpacknum : 50|5@0+ (1,0) [0|31] "" CCM
+
+BO_ 1298 BMS_0X512: 8 BMS
+ SG_ BMS_Minvoltmonomercell : 15|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Maxvoltmonomercell : 23|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Maxvoltcell : 31|16@0+ (0.001,0) [0|65.535] "V" CCM
+ SG_ BMS_Minvoltcell : 47|16@0+ (0.001,0) [0|65.535] "V" CCM
+ SG_ BMS_Checksum_0x512 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x512 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1312 BMS_0X520: 8 BMS
+ SG_ BMS_Packratecap : 7|16@0+ (0.1,0) [0|6553.5] "Ah" CCM
+ SG_ BMS_PackRateVolt : 23|16@0+ (0.1,0) [0|6553.5] "V" CCM
+ SG_ BMS_Packrateenergy : 39|16@0+ (0.1,0) [0|6553.5] "kwh" CCM
+ SG_ BMS_Battcooltype : 53|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_BattType : 54|1@0+ (1,0) [0|1] "" CCM
+ SG_ BMS_Checksum_0x520 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x520 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1314 BMS_0X522: 8 BMS
+ SG_ BMS_Deltatemp : 1|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Overtemp : 3|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packovervolt : 5|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packudvolt : 7|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packlowsoc : 9|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Cellovervolt : 11|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Celludvolt : 13|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Lowinsres : 15|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Ucellincon : 17|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packovercharge : 19|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packhighsoc : 21|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Packfastchgsoc : 23|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Batsysnotmtc : 25|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_HVilfault : 27|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_Thermalrunawayalarm : 29|2@0+ (1,0) [0|3] "" CCM
+ SG_ BMS_FaultCode : 39|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_BattFaultTotalNum : 47|8@0+ (1,0) [0|255] "" CCM
+ SG_ BMS_Checksum_0x522 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x522 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 848 GW_VCU_0X350: 8 VCU
+ SG_ VCU_ActualGear : 2|3@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_ShiftPosition : 5|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_ShifFault : 6|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_HazardLightCmd : 7|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_SwitchGearWarn : 10|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_ParkState : 12|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_ParkFault : 13|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_BPStatus : 15|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_APStatus : 22|7@0+ (1,0) [0|127] "" CCM
+ SG_ VCU_DelayMonMode : 23|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_SinglePedSts : 25|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_CreepSts : 27|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_LockVehWarn : 29|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_BrkLampCtrCmd : 30|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_APFault : 41|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_BPFault : 40|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_CompExhPresSenFlt : 45|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_CompExhPres : 39|10@0+ (0.01,0) [0|10.23] "MpaA" CCM
+ SG_ VCU_BrkPdlPos : 55|8@0+ (0.4,0) [0|102] "" CCM
+ SG_ VCU_Checksum_0x350 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x350 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 849 GW_VCU_0X351: 8 VCU
+ SG_ VCU_PtRdy : 0|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_ChrgCnctrSts : 3|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_ChrgSts : 7|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_ChrgSocTarSp : 15|8@0+ (1,0) [0|255] "" CCM
+ SG_ VCU_SmartDCReq : 16|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_Braking_Remind : 17|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DcChrgRlyAuxilCntacSts : 18|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_AVERAGE_ENERGY_CONSUM_VD : 19|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DcChrgRlySts : 21|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_DisChrgSts : 23|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_AcsConsptPwr : 31|8@0+ (0.1,0) [0|25.5] "kw" CCM
+ SG_ VCU_AVERAGE_ENERGY_CONSUMPTION : 39|10@0+ (0.1,0) [0|102.3] "kWh/100km" CCM
+ SG_ VCU_INSTANT_ENERGY_CONSUM_VD : 50|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_INSTANT_ENERGY_CONSUMPTION : 45|11@0+ (0.1,-102.3) [-102.3|102.4] "kWh/100km" CCM
+ SG_ VCU_ChragingModeSp : 49|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_Checksum_0x351 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x351 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 851 CCM_0X353: 8 CCM
+ SG_ CCM_VehTarSoc : 7|8@0+ (1,0) [0|255] "" VCU
+ SG_ CCM_DriveModeReq : 9|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_DriverBuckleStatus : 11|2@0+ (1,0) [0|3] "" TBOX,ICM
+ SG_ CCM_RechrgnLvReq : 13|2@0+ (1,0) [0|3] "" VCU
+ SG_ OTA_Model : 14|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_BattMaintainCtrCmd : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_ChargingConditions : 17|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_SpeedLimitLevel : 19|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_Version : 21|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_OperatLicence : 23|2@0+ (1,0) [0|3] "" VCU
+ SG_ TotalOdometer : 31|22@0+ (1,0) [0|4194303] "" IPU,TBOX,ICM
+ SG_ CCM_BCM_OpenDoorWarnSet : 48|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_StopPwrCmd : 49|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_targetChrgCurr : 41|8@0+ (1,0) [0|255] "A" VCU,BMS
+ SG_ CCM_Checksum_0x353 : 59|4@0+ (1,0) [0|15] "" VCU,BMS,TBOX,ICM
+ SG_ CCM_Livecounter_0x353 : 61|2@0+ (1,0) [0|3] "" VCU,BMS,TBOX,ICM
+ SG_ CCM_BattMaintainSts : 63|2@0+ (1,0) [0|3] "" Vector__XXX
+
+BO_ 852 CCM_0X354: 8 CCM
+ SG_ CCM_ChragingMode : 1|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_ChargingRequest : 3|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_RemtCtrlFlag : 5|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_TPMSLearningValid : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_VCVForbidSts : 7|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_EnergyRecovLevelCmd : 15|8@0+ (0.4,0) [0|102] "" VCU
+ SG_ CCM_SinglePedCtrCmd : 16|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_CreepCtrCmd : 17|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_RemaRangeDisp : 31|13@0+ (1,0) [0|800] "" ICM
+ SG_ CCM_RemaRangeDispVd : 34|1@0+ (1,0) [0|1] "" ICM
+ SG_ CCM_Checksum_0x354 : 59|4@0+ (1,0) [0|15] "" VCU,ICM
+ SG_ CCM_Livecounter_0x354 : 61|2@0+ (1,0) [0|3] "" VCU,ICM
+
+BO_ 850 GW_VCU_0X352: 8 VCU
+ SG_ VCU_EASInsSta : 0|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_CANTimeout_Fault : 1|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_LowSocWarn : 3|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_VCVForbidStsFb : 4|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DriveMode : 6|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_StopPwrCmdFd : 7|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_VehUnableDriWarn : 8|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_BrakSysWarn : 9|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_12VChargingFailWarn : 10|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_ACChargingFailWarn : 11|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DCChargingFailWarn : 12|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DCDischargingFailWarn : 13|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_FAULTLEVEL : 15|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_MotWaterPumpStatus : 19|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_VacumPumpFault : 20|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_BrkLiquidLevel_Low : 21|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_FaultCode : 31|8@0+ (1,0) [0|255] "" CCM
+ SG_ VCU_HVBattErr : 32|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_MCUErr : 33|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DrivePwrLim : 34|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_FaultTreatLevel : 38|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_StopPwrStaFd : 39|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_ChargingConditions : 41|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_SpeedLimitLevel : 43|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_Version : 45|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_OperatLicence : 47|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_HvacSoleVal_PinSts : 48|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_HvacSoleValFlt : 51|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_ChillerSoleVal_PinSts : 52|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_ChillerSoleValFlt : 55|3@0+ (1,0) [0|7] "" CCM
+ SG_ VCU_Checksum_0x352 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x352 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 533 GW_VCU_0X215: 8 VCU
+ SG_ VCU_CompPosRelSta : 3|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_CompNegRelSta : 7|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_AC_HVSysERR : 8|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_LVElecSysErr : 9|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_CoolingFailWarn : 10|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_IPUErr : 11|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_VacuupPumpControlRelay : 13|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_PTC1RelSta : 19|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_PTC2RelSta : 23|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_HighpowerVoltage : 31|8@0+ (0.1,0) [0|25.5] "V" CCM
+ SG_ VCU_AcChrgAwake_PinSts : 32|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_DcChrgAwake_PinSts : 33|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_MainRelay_PinSts : 34|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_AwakeMcu_PinSts : 35|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_AwakeBms_PinSts : 36|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_AwakeObc_PinSts : 37|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_WaterPumpRelay_PinSts : 38|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_FanRelay_PinSts : 39|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_WaterPumpPwm : 46|7@0+ (1,0) [0|127] "%" CCM
+ SG_ VCU_PowerSupplyVoltag : 55|8@0+ (0.1,0) [0|25.5] "V" CCM
+ SG_ VCU_Checksum_0x215 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x215 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 307 GW_ACU_133: 8 CCM
+ SG_ ACU_CrashOutpSts : 0|1@0+ (1,0) [0|1] "" VCU,BMS
+ SG_ ACU_AirbWarnLampSt : 2|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ ACU_SystemSts : 5|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ ACU_GsensorFault : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ ACU_Checksum_0x133 : 59|4@0+ (1,0) [0|15] "" VCU,BMS
+ SG_ ACU_Livecounter_0x133 : 61|2@0+ (1,0) [0|3] "" VCU,BMS
+
+BO_ 545 GW_EAS_221: 8 CCM
+ SG_ EAS_Motspd : 7|16@0+ (0.25,0) [0|16383.75] "rpm" VCU
+ SG_ EAS_Crtsts : 17|2@0+ (1,0) [0|3] "" VCU
+ SG_ EAS_EASHVILSta : 19|1@0+ (1,0) [0|1] "" VCU
+ SG_ EAS_IPMtemp : 31|8@0+ (1,-40) [-40|215] "℃" VCU
+ SG_ EAS_Ctrlrsts : 39|8@0+ (1,0) [0|255] "" VCU
+ SG_ EAS_Crtpwr : 47|8@0+ (0.1,0) [0|25.5] "Kw" VCU
+ SG_ EAS_Ctrlrcrt : 55|8@0+ (0.1,0) [0|25.5] "A" VCU
+ SG_ EAS_Ctrlrvolt : 63|8@0+ (4,0) [0|1020] "V" VCU
+
+BO_ 592 GW_VCU_250: 8 VCU
+ SG_ VCU_PumpState : 6|7@0+ (1,0) [0|127] "" CCM
+ SG_ VCU_accmenable : 8|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_EmergencyBrake : 9|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_enable_EPS : 10|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_PTCenable : 12|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_CLTCRemaRangeVd : 13|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_ActualRemaRangeVd : 14|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_MidDoorAjarStatus : 15|1@0+ (1,0) [0|1] "" CCM
+ SG_ VCU_VehicleSpd : 23|16@0+ (0.01,0) [0|655.35] "km/h" CCM
+ SG_ VCU_ActualRemaRange : 39|13@0+ (0.1,0) [0|819.1] "" CCM
+ SG_ VCU_CLTCRemaRange : 42|13@0+ (0.1,0) [0|819.1] "" CCM
+ SG_ VCU_Checksum_0x250 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x250 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 563 GW_AC_233: 8 CCM
+ SG_ AC_BlowerFailure : 1|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_UnderVoltage_Protection : 3|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_OverVoltage_Protection : 5|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_EvaporatortempFailure : 7|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_PTCtempFailure : 9|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_PTC_OverHeat : 11|2@0+ (1,0) [0|3] "" VCU
+ SG_ AC_FaultStatus : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AC_ChillerValCmd : 13|1@0+ (1,0) [0|1] "" VCU
+ SG_ AC_AIRdistributionModeFailure : 15|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_EAS_SpeedREQ : 23|14@0+ (1,0) [0|16383] "rpm" VCU
+ SG_ TMS_DrvModBatColFlg : 32|1@0+ (1,0) [0|1] "" VCU
+ SG_ TMS_ChgModBatColFlg : 33|1@0+ (1,0) [0|1] "" VCU
+ SG_ TMS_DrvModBatHeatFlg : 34|1@0+ (1,0) [0|1] "" VCU
+ SG_ TMS_ChgModBatHeatFlg : 35|1@0+ (1,0) [0|1] "" VCU
+ SG_ AC_PressSwtichState : 36|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AC_PTCP_PowerREQ : 39|3@0+ (1,0) [0|7] "" VCU
+ SG_ AC_WPTC_Power_Request : 47|8@0+ (1,0) [0|100] "%" VCU
+ SG_ AC_WPTC_Enable : 25|2@0+ (1,0) [0|3] "" VCU
+ SG_ AC_HVACValCmd : 48|1@0+ (1,0) [0|1] "" VCU
+ SG_ AC_BatPumpSpdCmd : 55|7@0+ (1,0) [0|100] "%" VCU,BMS
+ SG_ TMS_AccmEnable : 62|1@0+ (1,0) [0|1] "" VCU
+ SG_ AC_Checksum_0x233 : 59|4@0+ (1,0) [0|15] "" VCU,BMS
+ SG_ AC_Livecounter_0x233 : 61|2@0+ (1,0) [0|3] "" VCU,BMS
+
+BO_ 1290 WPTC_0X50A: 8 CCM
+ SG_ WPTC_HV_Voltage : 7|8@0+ (3,0) [0|762] "V" VCU
+ SG_ WPTC_HV_Current : 15|8@0+ (0.25,0) [0|63.5] "A" VCU
+ SG_ WPTC_WaterTemp : 23|8@0+ (1,-50) [-50|204] "°C" VCU
+ SG_ WPTC_PCB_Temp : 31|8@0+ (1,-50) [-50|204] "°C" VCU
+ SG_ WPTC_PTB_Dutyratio : 39|8@0+ (1,0) [0|100] "" VCU
+ SG_ WPTC_WorkState : 44|3@0+ (1,0) [0|7] "" VCU
+ SG_ WPTC_Bit_Defect_A : 45|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Bit_Defect_B : 46|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Bit_Defect_C : 47|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Checksum_0x50A : 59|4@0+ (1,0) [0|15] "" VCU
+ SG_ WPTC_Livecounter_0x50A : 61|2@0+ (1,0) [0|3] "" VCU
+
+BO_ 1322 WPTC_0X52A: 8 CCM
+ SG_ WPTC_FaultStatus : 1|2@0+ (1,0) [0|3] "" VCU
+ SG_ WPTC_Temp_Sensor_Error : 8|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Overtemp_Protect : 2|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_HV_Indicate : 9|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_External_Battery_Fault : 10|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Shortcircuit_Test : 11|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Current_Sensor_Fault : 7|5@0+ (1,0) [0|31] "" VCU
+ SG_ WPTC_Can_Error_Indicate : 12|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Can_response_Test : 13|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_OverCurrent_Protect : 14|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Unintended_Heating_Fault : 15|1@0+ (1,0) [0|1] "" VCU
+ SG_ WPTC_Checksum_0x52A : 59|4@0+ (1,0) [0|15] "" VCU
+ SG_ WPTC_Livecounter_0x52A : 61|2@0+ (1,0) [0|3] "" VCU
+
+BO_ 1552 VCU_610: 8 VCU
+ SG_ VCU_Sofeware_num : 7|16@0+ (1,0) [0|65535] "" CCM
+ SG_ VCU_Hardware_num : 23|16@0+ (1,0) [0|65535] "" CCM
+ SG_ VCU_Year : 39|8@0+ (1,0) [0|255] "" CCM
+ SG_ VCU_Month : 43|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Day : 52|5@0+ (1,0) [0|31] "" CCM
+
+BO_ 562 GW_AC_232: 8 CCM
+ SG_ AC_FrontDefrostState : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AC_FreshReciState : 2|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_FanReq : 3|1@0+ (1,0) [0|1] "" VCU
+ SG_ AC_BlowerLevel : 7|4@0+ (1,0) [0|15] "" VCU
+ SG_ AC_ACstate : 9|2@0+ (1,0) [0|3] "" VCU
+ SG_ AC_AIRdistributionMode : 12|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ AC_HAVCState : 14|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ AC_HeatState : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ AC_LeftSetTemperature : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+ SG_ AC_Fan_PWM : 31|8@0+ (1,0) [0|255] "" VCU
+ SG_ AC_Fan_FeedBackVoltage : 39|8@0+ (0.1,0) [0|25.5] "" VCU
+ SG_ AC_EvaporatorTemp : 47|8@0+ (0.5,-40) [-40|87.5] "" Vector__XXX
+ SG_ AC_PTCtemp : 55|11@0+ (0.5,-40) [-40|983.5] "" VCU
+
+BO_ 816 GW_BCM_330: 8 CCM
+ SG_ BCM_HazardLightStatus : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_TurnIndcrLe : 2|2@0+ (1,0) [0|3] "" ICM
+ SG_ BCM_TurnIndcrRi : 4|2@0+ (1,0) [0|3] "" ICM
+ SG_ BCM_LowBeamStatus : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_HighBeamStatus : 6|1@0+ (1,0) [0|1] "" ICM
+ SG_ BCM_PositionLightStatus : 7|1@0+ (1,0) [0|1] "" ICM
+ SG_ BCM_RearFogLightStatus : 8|1@0+ (1,0) [0|1] "" ICM
+ SG_ BCM_FLDoorAjarStatus : 9|1@0+ (1,0) [0|1] "" VCU,TBOX,ICM
+ SG_ BCM_FRDoorAjarStatus : 10|1@0+ (1,0) [0|1] "" VCU,TBOX,ICM
+ SG_ BCM_RRDoorAjarStatus : 11|1@0+ (1,0) [0|1] "" VCU,TBOX,ICM
+ SG_ BCM_RLDoorAjarStatus : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_AjarSta_Trunk : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_HazardWarningLightSwSig : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_PositionLightWarning : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DTCFaultStatus : 16|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_CCM_OpenDoorWarnFeed : 17|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_PowerSts : 19|2@0+ (1,0) [0|3] "" TBOX
+ SG_ BCM_TrClsSt : 22|1@0+ (1,0) [0|1] "" TBOX,ICM
+ SG_ BCM_AutoLightSetReq : 23|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_InteriorlightSt : 26|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_BrakelightSt : 27|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_ReversinglightSt : 28|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_DrivelockSt : 29|1@0+ (1,0) [0|1] "" VCU
+ SG_ BCM_VehAlrmSysSt : 31|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCM_AutoUnlockAck : 32|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_AutoLockAck : 33|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_ParkUnLockAck : 34|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_LeftMirrorSet_Ack : 37|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ BCM_RightMirrorSet_Ack : 24|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ BCM_RemoteCarSearchSt : 21|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCM_WiperStopPosSta : 41|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_BassHornReq : 45|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_FrntWshrSwSig : 46|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_LightIntensity : 47|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_TurnngLiSwSig : 49|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCM_LightSwSig : 51|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCM_HighBeamSwSig : 53|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ BCM_AlrmHornreq : 54|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_FrontWashSts : 55|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ BCM_Checksum_0x330 : 59|4@0+ (1,0) [0|15] "" VCU,TBOX,ICM
+ SG_ BCM_Livecounter_0x330 : 61|2@0+ (1,0) [0|3] "" VCU,TBOX,ICM
+
+BO_ 784 CCM_310: 8 CCM
+ SG_ CCM_ACkey : 1|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_FrontDefrostKey : 5|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CCM_FreshReciKey : 7|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CCM_AC_HAVCState : 9|2@0+ (1,0) [0|3] "" VCU
+ SG_ CCM_BlowerLevel : 13|4@0+ (1,0) [0|15] "" Vector__XXX
+ SG_ CCM_ESCoffReq : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_HDCReq : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_AIRDistributionModeReq : 18|3@0+ (1,0) [0|7] "" Vector__XXX
+ SG_ CCM_LeftSetTemp : 29|6@0+ (1,0) [0|63] "" Vector__XXX
+ SG_ CCM_HeatKey : 31|2@0+ (1,0) [0|3] "" Vector__XXX
+ SG_ CCM_AVASSET : 32|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_VehicleSpd_Dsp : 55|8@0+ (1,0) [0|255] "km/h" ICM
+ SG_ CCM_Checksum_0x310 : 59|4@0+ (1,0) [0|15] "" VCU,ICM
+ SG_ CCM_Livecounter_0x310 : 61|2@0+ (1,0) [0|3] "" VCU,ICM
+
+BO_ 1568 BMS_620: 8 BMS
+ SG_ BMS_Hardwareversion : 7|24@0+ (1,0) [0|16777215] "" CCM
+ SG_ BMS_Softwareversion : 31|24@0+ (1,0) [0|16777215] "" CCM
+
+BO_ 1392 BMS_570: 8 BMS
+ SG_ B2V_V_FrameNo : 7|16@0+ (1,0) [0|65535] "" CCM
+ SG_ B2V_V_Cell_VoltN1 : 23|16@0+ (0.001,0) [0|65.535] "V" CCM
+ SG_ B2V_V_Cell_VoltN2 : 39|16@0+ (0.001,0) [0|65.535] "V" CCM
+ SG_ B2V_V_Cell_VoltN3 : 55|16@0+ (0.001,0) [0|65.535] "V" CCM
+
+BO_ 1408 BMS_580: 8 BMS
+ SG_ B2V_T_FrameNo : 7|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_T_Cell_TempN1 : 15|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN2 : 23|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN3 : 31|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN4 : 39|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN5 : 47|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN6 : 55|8@0+ (1,-40) [-40|215] "℃" CCM
+ SG_ B2V_T_Cell_TempN7 : 63|8@0+ (1,-40) [-40|215] "℃" CCM
+
+BO_ 1424 BMS_590: 8 BMS
+ SG_ B2V_GBSN_FrameNo : 7|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCodeLength : 15|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_1_7_13_19 : 23|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_2_8_14_20 : 31|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_3_9_15_21 : 39|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_4_10_16_22 : 47|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_5_11_17_23 : 55|8@0+ (1,0) [0|255] "" CCM
+ SG_ B2V_GBSN_SysCode_6_12_18_24 : 63|8@0+ (1,0) [0|255] "" CCM
+
+BO_ 1633 VCU_661: 8 VCU
+ SG_ VCU_Work_Req : 55|2@0+ (1,0) [0|3] "" CCM
+ SG_ VCU_Checksum_0x661 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ VCU_Livecounter_0x661 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 1644 CCM_66C: 8 CCM
+ SG_ STR_Work_Req : 55|2@0+ (1,0) [0|3] "" VCU,EVCC
+ SG_ CCM_NM_bit : 49|2@0+ (1,0) [0|3] "" VCU,EVCC
+ SG_ CCM_Checksum_0x66C : 59|4@0+ (1,0) [0|15] "" VCU,EVCC
+ SG_ CCM_Livecounter_0x66C : 61|2@0+ (1,0) [0|3] "" VCU,EVCC
+
+BO_ 1584 CCM_630: 8 CCM
+ SG_ Tbox_Time_Status : 0|1@0+ (1,0) [0|1] "" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Year : 15|8@0+ (1,2000) [2000|2255] "year" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Month : 23|4@0+ (1,0) [0|15] "month" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Day : 19|5@0+ (1,0) [0|31] "day" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Hour : 30|5@0+ (1,0) [0|31] "hour" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Minute : 25|6@0+ (1,0) [0|63] "minute" VCU,BMS,MCU,IPU,EVCC
+ SG_ Tbox_Second : 35|6@0+ (1,0) [0|63] "second" VCU,BMS,MCU,IPU,EVCC
+
+BO_ 1368 CCM_558: 8 CCM
+ SG_ CCM_SOC_Sofeware_num : 7|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ CCM_SOC_Hardware_num : 23|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ CCM_MCU_Sofeware_num : 39|16@0+ (1,0) [0|65535] "" Vector__XXX
+ SG_ CCM_MCU_Hardware_num : 55|16@0+ (1,0) [0|65535] "" Vector__XXX
+
+BO_ 787 BMS_313: 8 BMS
+ SG_ BMS_Batterysoc_Virtual : 7|10@0+ (0.1,0) [0|102.3] "%" CCM
+ SG_ BMS_SingleChrgEnergy : 23|16@0+ (0.1,0) [0|6553.5] "kwh" CCM
+ SG_ BMS_Checksum_0x513 : 59|4@0+ (1,0) [0|15] "" CCM
+ SG_ BMS_Livecounter_0x513 : 61|2@0+ (1,0) [0|3] "" CCM
+
+BO_ 788 BMS_314: 8 BMS
+ SG_ BMS_BattInfo4_DCChargReqCurr : 7|16@0+ (0.1,0) [0|6553.5] "A" CCM
+ SG_ BMS_BattInfo4_DCChargReqVol : 23|16@0+ (0.1,0) [0|6553.5] "V" CCM
+ SG_ BMS_BattInfo4_MachPutCurr : 39|16@0+ (0.1,0) [0|6553.5] "A" CCM
+ SG_ BMS_BattInfo4_MachPutVolt : 55|16@0+ (0.1,0) [0|6553.5] "V" CCM
+
+BO_ 801 CCM_321: 8 CCM
+ SG_ WIFI_DEVICE_LOST : 0|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ SIM_CARD_NOT_PRESENT : 1|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ MAIN_POWER_SUPPLY_VOLTAHE_HIGH : 2|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ MAIN_POWER_SUPPLY_VOLTAHE_LOW : 3|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCB_TEMPERATURE_HIGH : 4|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PCB_TEMPERATURE_LOW : 5|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ TBOX_CPU_TEMPERATURE_HIGH : 6|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ TBOX_CPU_TEMPERATURE_LOW : 7|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ DETECT_BACKUP_BATTERY_LOST : 8|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PRIVATE_CAN1_BUS_OFF : 9|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PRIVATE_CAN2_BUS_OFF : 10|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ PRIVATE_CAN3_BUS_OFF : 11|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_VCU_NODE_LOSS : 12|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_IPU_NODE_LOSS : 13|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_BMS_NODE_LOSS : 14|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_EAS_NODE_LOSS : 15|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_AC_NODE_LOSS : 16|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_BCM_NODE_LOSS : 17|1@0+ (1,0) [0|1] "" Vector__XXX
+ SG_ CCM_DETECTS_ACU_NODE_LOSS : 18|1@0+ (1,0) [0|1] "" VCU
+ SG_ CCM_OTATime : 39|8@0+ (1,0) [0|255] "min" Vector__XXX
+
+
+CM_ SG_ 256 VCU_PtSt "current operating state of the powertrain (e.g. Sleep, Standby, HV ready, Drive, HV charging)";
+CM_ SG_ 256 VCU_DCdischrgPerm "DC discharge permission";
+CM_ SG_ 256 VCU_Hvpower "高压指令";
+CM_ SG_ 256 VCU_Charallow "充电允许";
+CM_ SG_ 256 VCU_DCDCworkenable "DCDC工作使能";
+CM_ SG_ 256 VCU_SubHvilStatus "次要互锁状态-仅VCU检测次要互锁时使用";
+CM_ SG_ 256 VCU_RearAxleCoastDownReqTorq "后轴滑行回收扭矩";
+CM_ SG_ 256 VCU_Sleepindicationsignal "睡眠指令";
+CM_ SG_ 256 VCU_Igon "IGON";
+CM_ SG_ 256 VCU_OBC_Sleepindicationsignal "OBC睡眠指令";
+CM_ SG_ 256 VCU_Checksum_0x100 "";
+CM_ SG_ 256 VCU_Livecounter_0x100 "";
+CM_ SG_ 273 VCU_Tqreq "电机扭矩请求";
+CM_ SG_ 288 BMS_Heatrelaystatus "加热继电器状态";
+CM_ SG_ 288 BMS_Mainrelaynega_status "主负继电器状态";
+CM_ SG_ 288 BMS_Initstatus "BMS初始化状态";
+CM_ SG_ 288 BMS_HVBattSt "HV battery state";
+CM_ SG_ 288 BMS_Batteryfaultstatus "电池故障状态";
+CM_ SG_ 288 BMS_Checksum_0x120 "";
+CM_ SG_ 288 BMS_Livecounter_0x120 "";
+CM_ SG_ 288 BMS_CC2status "CC2状态信号";
+CM_ SG_ 293 BMS_Batinsulatresistance "动力电池绝缘电阻";
+CM_ SG_ 293 BMS_Batterycurrent "动力电池电流";
+CM_ SG_ 293 BMS_Packvoltage "PACK电压";
+CM_ SG_ 293 BMS_Checksum_0x125 "";
+CM_ SG_ 293 BMS_Livecounter_0x125 "";
+CM_ SG_ 304 BMS_Realtimealowdischapower "实时许用放电功率";
+CM_ SG_ 309 BMS_SOE "剩余能量";
+CM_ SG_ 309 BMS_Remainingchargetime "剩余充电时间";
+CM_ SG_ 309 BMS_Batterysoc "动力电池剩余电量SOC";
+CM_ SG_ 309 BMS_Checksum_0x135 "";
+CM_ SG_ 309 BMS_Livecounter_0x135 "";
+CM_ SG_ 309 BMS_Batterysoh "动力电池健康状态SOH";
+CM_ SG_ 352 IPU_Mainrelayposistatus "主正继电器状态";
+CM_ SG_ 352 IPU_Workstatus "IPU工作模式";
+CM_ SG_ 369 ABS_EBDFailStatus "EBD故障
+同驭：iEHB_EBDFail";
+CM_ SG_ 369 ABS_ABSFailStatus "ABS故障
+同驭：iEHB_ABSFail";
+CM_ SG_ 369 ABS_NOEVflag "ABS退出能量回收功能";
+CM_ SG_ 369 ABS_ABSActiveStatus "ABS工作状态
+同驭：iEHB_ABSActive";
+CM_ SG_ 369 iEHB_EBDActive "EBD激活状态";
+CM_ SG_ 369 iEHB_ESCStatus "ESC状态";
+CM_ SG_ 369 iEHB_ESCFail "ESC故障状态";
+CM_ SG_ 369 iEHB_TCSStatus "TCS状态";
+CM_ SG_ 369 iEHB_BTCActive "BTC制动牵引力激活状态";
+CM_ SG_ 369 iEHB_ETCActive "ETC扭矩牵引力激活状态";
+CM_ SG_ 369 iEHB_TCSFail "TCS故障状态";
+CM_ SG_ 369 iEHB_ESSActive "ESS激活状态";
+CM_ SG_ 369 iEHB_ESSFail "ESS故障状态";
+CM_ SG_ 369 iEHB_HDCStatus "HDC状态";
+CM_ SG_ 369 iEHB_HDCFail "HDC故障状态";
+CM_ SG_ 369 iEHB_HDCClusterDispMSG "HDC文字提示";
+CM_ SG_ 369 iEHB_HHCActive "HHC激活状态";
+CM_ SG_ 369 iEHB_HHCFail "HHC故障状态";
+CM_ SG_ 369 iEHB_BrakeWarninglampReq "制动灯系统故障灯点亮请求";
+CM_ SG_ 369 iEHB_HDClampReq "此信号是否启用与HMI规范有关，若主机厂需要单独点灯信号则启用此信号，若主机厂HMI可根据功能状态点灯则不需要此信号
+HDC仪表灯请求";
+CM_ SG_ 369 iEHB_ESCOFFlampReq "此信号是否启用与HMI规范有关，若主机厂需要单独点灯信号则启用此信号，若主机厂HMI可根据功能状态点灯则不需要此信号
+ESCoff灯请求";
+CM_ SG_ 369 iEHB_SystemFaultLevel "iEHB故障等级";
+CM_ SG_ 369 iEHB_BrkLightReq "制动尾灯点亮请求";
+CM_ SG_ 369 iEHB_EBAActive "EBA激活状态";
+CM_ SG_ 369 iEHB_AWBActive "AWB(点刹)激活状态";
+CM_ SG_ 369 iEHB_BrakeFluidWarning "制动液位报警";
+CM_ SG_ 369 iEHB_BBFActive "BBF激活状态";
+CM_ SG_ 369 iEHB_BBFFail "BBF故障状态";
+CM_ SG_ 369 ABS_VehicSpeedvalid "车速有效
+同驭：iEHB_VehicleSpeedValid";
+CM_ SG_ 369 ABS_VehiclSpeed "车速信号
+同驭：iEHB_VehicleSpeed";
+CM_ SG_ 369 ABS_Checksum_0x171 "CheckSum校验和";
+CM_ SG_ 369 ABS_Llivecounter_0x171 "循环计数器";
+CM_ SG_ 512 MCU_Motortorque "电机扭矩";
+CM_ SG_ 512 MCU_Maxavltq "最大可用扭矩";
+CM_ SG_ 512 MCU_Minavltq "最大可回收扭矩";
+CM_ SG_ 512 MCU_Motorspd "电机转速";
+CM_ SG_ 512 MCU_Checksum_0x200 "";
+CM_ SG_ 512 MCU_Llivecounter_0x200 "";
+CM_ SG_ 513 MCU_Buscurrent "MCU母线电流";
+CM_ SG_ 513 MCU_Busvolt "MCU母线电压";
+CM_ SG_ 513 MCU_Checksum_0x201 "";
+CM_ SG_ 513 MCU_Llivecounter_0x201 "";
+CM_ SG_ 514 MCU_ERR_Code "MCU故障码";
+CM_ SG_ 514 MCU_Motortemp "电机温度";
+CM_ SG_ 514 MCU_Motoropermode "MCU工作模式";
+CM_ SG_ 514 MCU_Igbttemp "IGBT温度";
+CM_ SG_ 514 MCU_Checksum_0x202 "";
+CM_ SG_ 514 MCU_Llivecounter_0x202 "";
+CM_ SG_ 515 MCU_MotorFaultTotalNum "驱动电机故障总数";
+CM_ SG_ 515 MCU_MotorState "驱动电机当前状态";
+CM_ SG_ 515 MCU_Motor_overheat_warning "电机温度报警";
+CM_ SG_ 515 MCU_IGBT_overheat_warning "控制器温度报警";
+CM_ SG_ 515 MCU_Checksum_0x203 "校验和";
+CM_ SG_ 515 MCU_Llivecounter_0x203 "计数";
+CM_ SG_ 517 MCU_Hardwareversion "硬件版本";
+CM_ SG_ 517 MCU_Softwareversion "软件版本";
+CM_ SG_ 517 MCU_Checksum_0x205 "校验和";
+CM_ SG_ 517 MCU_Llivecounter_0x205 "计数";
+CM_ SG_ 805 VCU_BatInWatTemp "电池进水口温度";
+CM_ SG_ 805 VCU_BatInWatTempSenFlt "电池进水口温度传感器故障";
+CM_ SG_ 805 VCU_BatPumpRly_PinSts "电池水泵继电器驱动状态";
+CM_ SG_ 805 VCU_BatPumpPWM "电池水泵调速PWM";
+CM_ SG_ 805 VCU_BatPumpFltPWM "电池水泵故障PWM反馈";
+CM_ SG_ 805 VCU_BatPumpFltSts "电池水泵故障类别";
+CM_ SG_ 805 VCU_AllowACToEnableWPTC "允许AC使能WPTC";
+CM_ SG_ 805 VCU_AllowACToUseMaxPower "允许AC使用的最大功率";
+CM_ SG_ 805 VCU_WPTC_ResetRequest "复位请求";
+CM_ SG_ 805 VCU_WPTC_EmergencyStop "紧急停机";
+CM_ SG_ 805 VCU_WPTC_DiachargeRequest "强制放电";
+CM_ SG_ 805 VCU_Checksum_0x325 "校验和";
+CM_ SG_ 805 VCU_Llivecounter_0x325 "计数";
+CM_ SG_ 870 VCU_WghtEstValue "载重估算值";
+CM_ SG_ 870 VCU_WghtEstValueValid "载重估算值有效性";
+CM_ SG_ 870 VCU_WghtEstSts "载重估算状态";
+CM_ SG_ 870 VCU_Checksum_0x366 "校验和";
+CM_ SG_ 870 VCU_Llivecounter_0x366 "计数";
+CM_ SG_ 1104 IPU_SmartDCSt "Smart DC status";
+CM_ SG_ 1104 IPU_Checksum_0x450 "";
+CM_ SG_ 1104 IPU_Livecounter_0x450 "";
+CM_ SG_ 1136 IPU_IPUHVILSta "IPU互锁故障";
+CM_ SG_ 1136 IPU_OBC_output_voltage "OBC输出电压";
+CM_ SG_ 1136 IPU_OBC_output_current "OBC输出电流";
+CM_ SG_ 1136 IPU_CCresistancevalue "CC电阻值";
+CM_ SG_ 1136 IPU_Checksum_0x470 "";
+CM_ SG_ 1136 IPU_Livecounter_0x470 "";
+CM_ SG_ 1137 IPU_CPdutycycle "CP占空比";
+CM_ SG_ 1137 IPU_OBCinputvoltage "OBC输入电压";
+CM_ SG_ 1138 IPU_OBCinputcurrent "OBC输入电流";
+CM_ SG_ 1168 IPU_DCDCoperatingmode "DCDC工作模式";
+CM_ SG_ 1168 IPU_DCDCrealtimeopcurr "DCDC实时输出电流";
+CM_ SG_ 1168 IPU_DCDCrealtimeopvolt "DCDC实时输出电压";
+CM_ SG_ 1168 IPU_DCDCbodytemp "DCDC本体温度";
+CM_ SG_ 1168 IPU_Checksum_0x490 "";
+CM_ SG_ 1168 IPU_Livecounter_0x490 "";
+CM_ SG_ 1169 IPU_DCDC_over_temp "DCDC过温";
+CM_ SG_ 1280 IPU_Sofeware_num "IPU软件版本号";
+CM_ SG_ 1280 IPU_Hardware_num "IPU硬件版本号";
+CM_ SG_ 1296 BMS_Power_rly_volt "继电器供电电压的值";
+CM_ SG_ 1296 BMS_Battery_pack_average_temp "电池包平均温度";
+CM_ SG_ 1296 BMS_Packtotalcellnum "单体电芯总数";
+CM_ SG_ 1296 BMS_Packtotaltempnum "电芯温度点总数";
+CM_ SG_ 1296 BMS_Maxvoltcellpacknum "最高电压单体所在电池包模组号";
+CM_ SG_ 1296 BMS_Checksum_0x510 "";
+CM_ SG_ 1296 BMS_Livecounter_0x510 "";
+CM_ SG_ 1296 BMS_Minvoltcellpacknum "最低电压单体所在电池包模组号";
+CM_ SG_ 1297 BMS_DEG_DCcharsockettemp1 "直流插座温度1";
+CM_ SG_ 1297 BMS_DEG_DCcharsockettemp2 "直流插座温度2";
+CM_ SG_ 1297 BMS_Mintempmonomercell "单体温度最低值编号";
+CM_ SG_ 1297 BMS_Maxtempmonomercell "单体温度最大值编号";
+CM_ SG_ 1297 BMS_Maxtempcell "单体电芯最高温度";
+CM_ SG_ 1297 BMS_Mintempcell "单体电芯最低温度";
+CM_ SG_ 1297 BMS_Maxtempcellpacknum "最高温度单体所在电池包模组号";
+CM_ SG_ 1297 BMS_Checksum_0x511 "";
+CM_ SG_ 1297 BMS_Livecounter0x511 "";
+CM_ SG_ 1297 BMS_Mintempcellpacknum "最低温度单体所在电池包模组号";
+CM_ SG_ 1298 BMS_Minvoltmonomercell "单体电压最低值编号";
+CM_ SG_ 1298 BMS_Maxvoltmonomercell "单体电压最高值编号";
+CM_ SG_ 1298 BMS_Maxvoltcell "单体电芯电压最大值";
+CM_ SG_ 1298 BMS_Minvoltcell "单体电芯电压最低值";
+CM_ SG_ 1298 BMS_Checksum_0x512 "";
+CM_ SG_ 1298 BMS_Livecounter_0x512 "";
+CM_ SG_ 1312 BMS_Packratecap "电池额定容量";
+CM_ SG_ 1312 BMS_PackRateVolt "动力电池额定电压";
+CM_ SG_ 1312 BMS_Packrateenergy "电池额定总能量";
+CM_ SG_ 1312 BMS_Battcooltype "电池冷却方式";
+CM_ SG_ 1312 BMS_BattType "动力电池类型";
+CM_ SG_ 1312 BMS_Checksum_0x520 "";
+CM_ SG_ 1312 BMS_Livecounter_0x520 "";
+CM_ SG_ 1314 BMS_Deltatemp "电池温差异常报警";
+CM_ SG_ 1314 BMS_Overtemp "电池温度过高报警";
+CM_ SG_ 1314 BMS_Packovervolt "Pack过压报警";
+CM_ SG_ 1314 BMS_Packudvolt "Pack欠压报警";
+CM_ SG_ 1314 BMS_Packlowsoc "SOC过低报警";
+CM_ SG_ 1314 BMS_Cellovervolt "单体电压过高报警";
+CM_ SG_ 1314 BMS_Celludvolt "单体电压欠压报警";
+CM_ SG_ 1314 BMS_Lowinsres "绝缘阻值过低报警";
+CM_ SG_ 1314 BMS_Ucellincon "电池一致性差报警";
+CM_ SG_ 1314 BMS_Packovercharge "车载储能装置过充报警";
+CM_ SG_ 1314 BMS_Packhighsoc "SOC过高报警";
+CM_ SG_ 1314 BMS_Packfastchgsoc "SOC跳变报警";
+CM_ SG_ 1314 BMS_Batsysnotmtc "可充电储能系统不匹配报警";
+CM_ SG_ 1314 BMS_HVilfault "高压互锁报警";
+CM_ SG_ 1314 BMS_Thermalrunawayalarm "热失控报警";
+CM_ SG_ 1314 BMS_FaultCode "BMS故障码";
+CM_ SG_ 1314 BMS_BattFaultTotalNum "动力电池故障总数";
+CM_ SG_ 1314 BMS_Checksum_0x522 "";
+CM_ SG_ 1314 BMS_Livecounter_0x522 "";
+CM_ SG_ 848 VCU_ActualGear "实际档位";
+CM_ SG_ 848 VCU_ShiftPosition "换挡器位置状态";
+CM_ SG_ 848 VCU_ShifFault "换挡器故障状态";
+CM_ SG_ 848 VCU_HazardLightCmd "VCU请求点亮双闪指令";
+CM_ SG_ 848 VCU_SwitchGearWarn "档位切换异常提醒";
+CM_ SG_ 848 VCU_ParkState "驻车状态";
+CM_ SG_ 848 VCU_ParkFault "驻车故障状态";
+CM_ SG_ 848 VCU_BPStatus "制动踏板状态";
+CM_ SG_ 848 VCU_APStatus "加速踏板开度";
+CM_ SG_ 848 VCU_DelayMonMode "延时监控模式";
+CM_ SG_ 848 VCU_SinglePedSts "单踏板模式状态";
+CM_ SG_ 848 VCU_CreepSts "蠕行状态";
+CM_ SG_ 848 VCU_LockVehWarn "车辆锁止提示";
+CM_ SG_ 848 VCU_BrkLampCtrCmd "制动灯点亮指令";
+CM_ SG_ 848 VCU_APFault "加速踏板故障信息";
+CM_ SG_ 848 VCU_BPFault "制动踏板故障信息";
+CM_ SG_ 848 VCU_CompExhPresSenFlt "压缩机排气压力传感器故障";
+CM_ SG_ 848 VCU_CompExhPres "压缩机排气压力
+Compressor exhaust pressure";
+CM_ SG_ 848 VCU_BrkPdlPos "制动踏板开度";
+CM_ SG_ 848 VCU_Checksum_0x350 "";
+CM_ SG_ 848 VCU_Livecounter_0x350 "";
+CM_ SG_ 849 VCU_PtRdy "Flag to show if powertrain is ready to drive.";
+CM_ SG_ 849 VCU_ChrgCnctrSts "充/放电枪连接状态";
+CM_ SG_ 849 VCU_ChrgSts "Charging status combined";
+CM_ SG_ 849 VCU_ChrgSocTarSp "Charging system output reports actual target SOC used for charging";
+CM_ SG_ 849 VCU_SmartDCReq "Smart DC request";
+CM_ SG_ 849 VCU_Braking_Remind "停车制动提醒";
+CM_ SG_ 849 VCU_DcChrgRlyAuxilCntacSts "快充继电器辅助触点状态";
+CM_ SG_ 849 VCU_AVERAGE_ENERGY_CONSUM_VD "平均电耗有效位";
+CM_ SG_ 849 VCU_DcChrgRlySts "快充继电器状态";
+CM_ SG_ 849 VCU_DisChrgSts "直流V2V放电状态";
+CM_ SG_ 849 VCU_AcsConsptPwr "附件功率消耗";
+CM_ SG_ 849 VCU_AVERAGE_ENERGY_CONSUMPTION "平均电耗";
+CM_ SG_ 849 VCU_INSTANT_ENERGY_CONSUM_VD "瞬时电耗有效位";
+CM_ SG_ 849 VCU_INSTANT_ENERGY_CONSUMPTION "瞬时电耗";
+CM_ SG_ 849 VCU_ChragingModeSp "预约充电状态";
+CM_ SG_ 849 VCU_Checksum_0x351 "";
+CM_ SG_ 849 VCU_Livecounter_0x351 "";
+CM_ SG_ 851 CCM_VehTarSoc "Charging system output reports actual target SOC used for charging";
+CM_ SG_ 851 CCM_DriveModeReq "驾驶模式请求";
+CM_ SG_ 851 CCM_DriverBuckleStatus "主驾安全带未系指示";
+CM_ SG_ 851 CCM_RechrgnLvReq "Recharge LV battery ruquest";
+CM_ SG_ 851 OTA_Model "OTA模式指令";
+CM_ SG_ 851 CCM_BattMaintainCtrCmd "动力电池维护指令";
+CM_ SG_ 851 CCM_ChargingConditions "充电条件标识";
+CM_ SG_ 851 CCM_SpeedLimitLevel "限速等级";
+CM_ SG_ 851 CCM_Version "锁车程序版本转换标识";
+CM_ SG_ 851 CCM_OperatLicence "锁车指令许可";
+CM_ SG_ 851 TotalOdometer "总里程";
+CM_ SG_ 851 CCM_BCM_OpenDoorWarnSet "开车门双闪警示设置";
+CM_ SG_ 851 CCM_StopPwrCmd "动力阻断指令";
+CM_ SG_ 851 CCM_targetChrgCurr "远程充电电流限制";
+CM_ SG_ 851 CCM_Checksum_0x353 "";
+CM_ SG_ 851 CCM_Livecounter_0x353 "";
+CM_ SG_ 851 CCM_BattMaintainSts "动力电池维护状态";
+CM_ SG_ 852 CCM_ChragingMode "充电模式请求";
+CM_ SG_ 852 CCM_ChargingRequest "开始充电/结束充电请求";
+CM_ SG_ 852 CCM_RemtCtrlFlag "远程上电标志位";
+CM_ SG_ 852 CCM_TPMSLearningValid "The Signal to ask TPMS to learn Transducer 传感器学习请求";
+CM_ SG_ 852 CCM_VCVForbidSts "VCV功能禁止指令";
+CM_ SG_ 852 CCM_EnergyRecovLevelCmd "能量回收等级设定";
+CM_ SG_ 852 CCM_SinglePedCtrCmd "单踏板模式控制指令";
+CM_ SG_ 852 CCM_CreepCtrCmd "蠕行控制指令";
+CM_ SG_ 852 CCM_RemaRangeDisp "表显续驶里程";
+CM_ SG_ 852 CCM_RemaRangeDispVd "表显续驶里程有效位";
+CM_ SG_ 852 CCM_Checksum_0x354 "";
+CM_ SG_ 852 CCM_Livecounter_0x354 "";
+CM_ SG_ 850 VCU_EASInsSta "压缩机绝缘故障";
+CM_ SG_ 850 VCU_CANTimeout_Fault "通讯故障位";
+CM_ SG_ 850 VCU_LowSocWarn "电池电量低提示";
+CM_ SG_ 850 VCU_VCVForbidStsFb "VCV功能禁止状态反馈";
+CM_ SG_ 850 VCU_DriveMode "驾驶模式";
+CM_ SG_ 850 VCU_StopPwrCmdFd "动力阻断指令接收反馈";
+CM_ SG_ 850 VCU_VehUnableDriWarn "整车系统无法行驶故障提示";
+CM_ SG_ 850 VCU_BrakSysWarn "制动系统报警提示";
+CM_ SG_ 850 VCU_12VChargingFailWarn "12V充电系统故障提示";
+CM_ SG_ 850 VCU_ACChargingFailWarn "AC充电故障提示";
+CM_ SG_ 850 VCU_DCChargingFailWarn "DC充电故障提示";
+CM_ SG_ 850 VCU_DCDischargingFailWarn "DC放电系统故障提示";
+CM_ SG_ 850 VCU_FAULTLEVEL "VCU故障等级";
+CM_ SG_ 850 VCU_MotWaterPumpStatus "水泵故障提示";
+CM_ SG_ 850 VCU_VacumPumpFault "真空泵系统故障提示";
+CM_ SG_ 850 VCU_BrkLiquidLevel_Low "制动液位过低";
+CM_ SG_ 850 VCU_FaultCode "VCU故障码";
+CM_ SG_ 850 VCU_HVBattErr "HV battery error";
+CM_ SG_ 850 VCU_MCUErr "MCU error";
+CM_ SG_ 850 VCU_DrivePwrLim "Drive power limit";
+CM_ SG_ 850 VCU_FaultTreatLevel "VCU故障处理等级";
+CM_ SG_ 850 VCU_StopPwrStaFd "动力阻断执行状态反馈";
+CM_ SG_ 850 VCU_ChargingConditions "充电条件标识";
+CM_ SG_ 850 VCU_SpeedLimitLevel "限速等级";
+CM_ SG_ 850 VCU_Version "当前程序版本";
+CM_ SG_ 850 VCU_OperatLicence "锁车指令许可";
+CM_ SG_ 850 VCU_HvacSoleVal_PinSts "HVAC电磁阀驱动状态
+HVAC solenoid valve stauts";
+CM_ SG_ 850 VCU_HvacSoleValFlt "HVAC电磁阀驱动故障";
+CM_ SG_ 850 VCU_ChillerSoleVal_PinSts "Chiller电磁阀驱动状态";
+CM_ SG_ 850 VCU_ChillerSoleValFlt "Chiller电磁阀驱动故障";
+CM_ SG_ 850 VCU_Checksum_0x352 "";
+CM_ SG_ 850 VCU_Livecounter_0x352 "";
+CM_ SG_ 533 VCU_CompPosRelSta "压缩机正极继电器状态";
+CM_ SG_ 533 VCU_CompNegRelSta "压缩机负极继电器状态";
+CM_ SG_ 533 VCU_AC_HVSysERR "VCU检空调高压系统故障";
+CM_ SG_ 533 VCU_LVElecSysErr "VCU检低压电器系统故障";
+CM_ SG_ 533 VCU_CoolingFailWarn "VCU检冷却系统故障";
+CM_ SG_ 533 VCU_IPUErr "三合一系统故障";
+CM_ SG_ 533 VCU_VacuupPumpControlRelay "真空泵继电器控制状态";
+CM_ SG_ 533 VCU_PTC1RelSta "PTC1继电器状态";
+CM_ SG_ 533 VCU_PTC2RelSta "PTC2继电器状态";
+CM_ SG_ 533 VCU_HighpowerVoltage "Highpwoer电压";
+CM_ SG_ 533 VCU_AcChrgAwake_PinSts "慢充唤醒脚状态";
+CM_ SG_ 533 VCU_DcChrgAwake_PinSts "快充唤醒脚状态";
+CM_ SG_ 533 VCU_MainRelay_PinSts "主继电器驱动状态";
+CM_ SG_ 533 VCU_AwakeMcu_PinSts "唤醒输出1状态 （MCU和DC）";
+CM_ SG_ 533 VCU_AwakeBms_PinSts "唤醒输出2状态 （ BMS）";
+CM_ SG_ 533 VCU_AwakeObc_PinSts "慢充唤醒反馈脚给OBC";
+CM_ SG_ 533 VCU_WaterPumpRelay_PinSts "水泵继电器驱动状态";
+CM_ SG_ 533 VCU_FanRelay_PinSts "风扇继电器驱动状态";
+CM_ SG_ 533 VCU_WaterPumpPwm "水泵调速PWM输出脚占空比状态";
+CM_ SG_ 533 VCU_PowerSupplyVoltag "KL30电源电压";
+CM_ SG_ 533 VCU_Checksum_0x215 "";
+CM_ SG_ 533 VCU_Livecounter_0x215 "";
+CM_ SG_ 307 ACU_CrashOutpSts "碰撞信号";
+CM_ SG_ 307 ACU_AirbWarnLampSt "气囊故障指示灯";
+CM_ SG_ 307 ACU_SystemSts "ACU系统工作状态";
+CM_ SG_ 307 ACU_GsensorFault "ACU内部传感器故障";
+CM_ SG_ 307 ACU_Checksum_0x133 "";
+CM_ SG_ 307 ACU_Livecounter_0x133 "";
+CM_ SG_ 545 EAS_Motspd "压缩机电机转速";
+CM_ SG_ 545 EAS_Crtsts "EAS当前状态";
+CM_ SG_ 545 EAS_EASHVILSta "压缩机互锁故障";
+CM_ SG_ 545 EAS_IPMtemp "压缩机IPM温度";
+CM_ SG_ 545 EAS_Ctrlrsts "EAS工作状态";
+CM_ SG_ 545 EAS_Crtpwr "压缩机当前功率";
+CM_ SG_ 545 EAS_Ctrlrcrt "压缩机控制器母线电流";
+CM_ SG_ 545 EAS_Ctrlrvolt "压缩机控制器母线电压";
+CM_ SG_ 592 VCU_PumpState "水泵PWM状态";
+CM_ SG_ 592 VCU_accmenable "压缩机使能";
+CM_ SG_ 592 VCU_EmergencyBrake "紧急制动信号";
+CM_ SG_ 592 VCU_enable_EPS "EPS使能";
+CM_ SG_ 592 VCU_PTCenable "PTC 使能";
+CM_ SG_ 592 VCU_CLTCRemaRangeVd "CLTC工况续驶里程有效位";
+CM_ SG_ 592 VCU_ActualRemaRangeVd "动态续驶里程有效位";
+CM_ SG_ 592 VCU_MidDoorAjarStatus "滑动隔板门状态";
+CM_ SG_ 592 VCU_VehicleSpd "车速";
+CM_ SG_ 592 VCU_ActualRemaRange "动态续驶里程";
+CM_ SG_ 592 VCU_CLTCRemaRange "CLTC工况续驶里程";
+CM_ SG_ 592 VCU_Checksum_0x250 "";
+CM_ SG_ 592 VCU_Livecounter_0x250 "";
+CM_ SG_ 563 AC_BlowerFailure "鼓风机故障";
+CM_ SG_ 563 AC_UnderVoltage_Protection "AC控制器欠压保护";
+CM_ SG_ 563 AC_OverVoltage_Protection "AC控制器过压保护";
+CM_ SG_ 563 AC_EvaporatortempFailure "蒸发温度传感器故障状态";
+CM_ SG_ 563 AC_PTCtempFailure "PTC温度传感器故障状态";
+CM_ SG_ 563 AC_PTC_OverHeat "PTC温度过高故障";
+CM_ SG_ 563 AC_FaultStatus "空调控制器故障状态";
+CM_ SG_ 563 AC_ChillerValCmd "Chiler电磁阀命令";
+CM_ SG_ 563 AC_AIRdistributionModeFailure "模式风门执行器故障状态";
+CM_ SG_ 563 AC_EAS_SpeedREQ "压缩机请求转速";
+CM_ SG_ 563 TMS_DrvModBatColFlg "电池行车制冷标志位";
+CM_ SG_ 563 TMS_ChgModBatColFlg "电池充电制冷标志位";
+CM_ SG_ 563 TMS_DrvModBatHeatFlg "电池行车加热标志位";
+CM_ SG_ 563 TMS_ChgModBatHeatFlg "电池充电加热标志位";
+CM_ SG_ 563 AC_PressSwtichState "空调压力开关状态";
+CM_ SG_ 563 AC_PTCP_PowerREQ "PTC请求功率";
+CM_ SG_ 563 AC_WPTC_Power_Request "加热功率控制";
+CM_ SG_ 563 AC_WPTC_Enable "WPTC电加热器使能控制";
+CM_ SG_ 563 AC_HVACValCmd "HVAC电磁阀命令";
+CM_ SG_ 563 AC_BatPumpSpdCmd "电池水泵转速命令";
+CM_ SG_ 563 TMS_AccmEnable "压缩机使能请求";
+CM_ SG_ 563 AC_Checksum_0x233 "";
+CM_ SG_ 563 AC_Livecounter_0x233 "";
+CM_ SG_ 1290 WPTC_HV_Voltage "高压测量";
+CM_ SG_ 1290 WPTC_HV_Current "电流测量";
+CM_ SG_ 1290 WPTC_WaterTemp "冷却液温度";
+CM_ SG_ 1290 WPTC_PCB_Temp "PCB 温度";
+CM_ SG_ 1290 WPTC_PTB_Dutyratio "WPTC 电加热器功率";
+CM_ SG_ 1290 WPTC_WorkState "WPTC电加热器状态反馈";
+CM_ SG_ 1290 WPTC_Bit_Defect_A "加热支路A状态反馈";
+CM_ SG_ 1290 WPTC_Bit_Defect_B "加热支路B状态反馈";
+CM_ SG_ 1290 WPTC_Bit_Defect_C "加热支路C状态反馈";
+CM_ SG_ 1290 WPTC_Checksum_0x50A "";
+CM_ SG_ 1290 WPTC_Livecounter_0x50A "";
+CM_ SG_ 1322 WPTC_FaultStatus "WPTC 故障状态";
+CM_ SG_ 1322 WPTC_Temp_Sensor_Error "温度传感器故障";
+CM_ SG_ 1322 WPTC_Overtemp_Protect "超温故障";
+CM_ SG_ 1322 WPTC_HV_Indicate "高压供电故障";
+CM_ SG_ 1322 WPTC_External_Battery_Fault "外部电源故障";
+CM_ SG_ 1322 WPTC_Shortcircuit_Test "短路故障";
+CM_ SG_ 1322 WPTC_Current_Sensor_Fault "电流传感器故障";
+CM_ SG_ 1322 WPTC_Can_Error_Indicate "can通信故障";
+CM_ SG_ 1322 WPTC_Can_response_Test "can响应超时故障";
+CM_ SG_ 1322 WPTC_OverCurrent_Protect "过流故障";
+CM_ SG_ 1322 WPTC_Unintended_Heating_Fault "igbt短路故障";
+CM_ SG_ 1322 WPTC_Checksum_0x52A "";
+CM_ SG_ 1322 WPTC_Livecounter_0x52A "";
+CM_ SG_ 1552 VCU_Sofeware_num "VCU软件版本号";
+CM_ SG_ 1552 VCU_Hardware_num "VCU硬件版本号";
+CM_ SG_ 1552 VCU_Year "年";
+CM_ SG_ 1552 VCU_Month "月";
+CM_ SG_ 1552 VCU_Day "日";
+CM_ SG_ 562 AC_FrontDefrostState "除霜工作状态";
+CM_ SG_ 562 AC_FreshReciState "内外循环进气";
+CM_ SG_ 562 AC_FanReq "风扇开启请求";
+CM_ SG_ 562 AC_BlowerLevel "吹风档位";
+CM_ SG_ 562 AC_ACstate "AC制冷状态";
+CM_ SG_ 562 AC_AIRdistributionMode "吹风模式";
+CM_ SG_ 562 AC_HAVCState "空调快速开闭(ON/OFF）";
+CM_ SG_ 562 AC_HeatState "PTC加热状态";
+CM_ SG_ 562 AC_LeftSetTemperature "设定温度";
+CM_ SG_ 562 AC_Fan_PWM "鼓风机PWM值";
+CM_ SG_ 562 AC_Fan_FeedBackVoltage "鼓风机反馈电压值";
+CM_ SG_ 562 AC_EvaporatorTemp "蒸发温度传感器实际值";
+CM_ SG_ 562 AC_PTCtemp "PTC温度传感器实际值";
+CM_ SG_ 816 BCM_HazardLightStatus "危险报警灯";
+CM_ SG_ 816 BCM_TurnIndcrLe "左转向";
+CM_ SG_ 816 BCM_TurnIndcrRi "右转向";
+CM_ SG_ 816 BCM_LowBeamStatus "近光灯";
+CM_ SG_ 816 BCM_HighBeamStatus "远光灯";
+CM_ SG_ 816 BCM_PositionLightStatus "左/右位置灯";
+CM_ SG_ 816 BCM_RearFogLightStatus "后雾灯";
+CM_ SG_ 816 BCM_FLDoorAjarStatus "左前门碰开关";
+CM_ SG_ 816 BCM_FRDoorAjarStatus "右前门碰开关";
+CM_ SG_ 816 BCM_RRDoorAjarStatus "右后门碰开关";
+CM_ SG_ 816 BCM_RLDoorAjarStatus "左后门触开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_AjarSta_Trunk "左尾箱门状态(B点BCM,观测量)";
+CM_ SG_ 816 BCM_HazardWarningLightSwSig "危险报警开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_PositionLightWarning "位置灯未关报警";
+CM_ SG_ 816 BCM_DTCFaultStatus "车身控制系统DTC故障状态";
+CM_ SG_ 816 BCM_CCM_OpenDoorWarnFeed "开车门双闪警示反馈";
+CM_ SG_ 816 BCM_PowerSts "电源模式信号";
+CM_ SG_ 816 BCM_TrClsSt "后背门开关信号";
+CM_ SG_ 816 BCM_AutoLightSetReq "自动灯光状态反馈";
+CM_ SG_ 816 BCM_InteriorlightSt "室内灯状态";
+CM_ SG_ 816 BCM_BrakelightSt "制动灯状态";
+CM_ SG_ 816 BCM_ReversinglightSt "倒车灯状态";
+CM_ SG_ 816 BCM_DrivelockSt "主驾门锁状态";
+CM_ SG_ 816 BCM_VehAlrmSysSt "车辆防盗状态";
+CM_ SG_ 816 BCM_AutoUnlockAck "自动解锁使能反馈";
+CM_ SG_ 816 BCM_AutoLockAck "自动上锁使能反馈";
+CM_ SG_ 816 BCM_ParkUnLockAck "自动驻车解锁使能反馈";
+CM_ SG_ 816 BCM_LeftMirrorSet_Ack "左外后视镜方向调节反馈";
+CM_ SG_ 816 BCM_RightMirrorSet_Ack "右外后视镜方向调节反馈";
+CM_ SG_ 816 BCM_RemoteCarSearchSt "远程寻车反馈";
+CM_ SG_ 816 BCM_WiperStopPosSta "雨刮回位状态(B点BCM,观测量)";
+CM_ SG_ 816 BCM_BassHornReq "喇叭开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_FrntWshrSwSig "洗涤开关输入(B点BCM,观测量)";
+CM_ SG_ 816 BCM_LightIntensity "光线传感器输入(B点BCM,观测量)";
+CM_ SG_ 816 BCM_TurnngLiSwSig "转向灯开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_LightSwSig "位置灯/大灯开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_HighBeamSwSig "远光灯/超车灯开关(B点BCM,观测量)";
+CM_ SG_ 816 BCM_AlrmHornreq "喇叭输出(B点BCM,观测量)";
+CM_ SG_ 816 BCM_FrontWashSts "前洗涤状态(B点BCM,观测量)";
+CM_ SG_ 816 BCM_Checksum_0x330 "";
+CM_ SG_ 816 BCM_Livecounter_0x330 "";
+CM_ SG_ 784 CCM_ACkey "空调AC制冷控制命令";
+CM_ SG_ 784 CCM_FrontDefrostKey "一键除雾控制命令";
+CM_ SG_ 784 CCM_FreshReciKey "内外循环切换命令";
+CM_ SG_ 784 CCM_AC_HAVCState "空调快速开闭(ON/OFF）";
+CM_ SG_ 784 CCM_BlowerLevel "前鼓风机风速档位命令";
+CM_ SG_ 784 CCM_ESCoffReq "ESC Off开关信号";
+CM_ SG_ 784 CCM_HDCReq "HDC开关信号";
+CM_ SG_ 784 CCM_AIRDistributionModeReq "吹风模式请求命令";
+CM_ SG_ 784 CCM_LeftSetTemp "设定温度";
+CM_ SG_ 784 CCM_HeatKey "PTC加热请求";
+CM_ SG_ 784 CCM_AVASSET "AVAS state Set";
+CM_ SG_ 784 CCM_VehicleSpd_Dsp "表显车速";
+CM_ SG_ 784 CCM_Checksum_0x310 "";
+CM_ SG_ 784 CCM_Livecounter_0x310 "";
+CM_ SG_ 1568 BMS_Hardwareversion "硬件版本";
+CM_ SG_ 1568 BMS_Softwareversion "软件版本";
+CM_ SG_ 1392 B2V_V_FrameNo "电池电压序号，序号编号顺序为1,4,7……";
+CM_ SG_ 1392 B2V_V_Cell_VoltN1 "第1号电池电压（最后一帧发不满，则发送0xFFFF）";
+CM_ SG_ 1392 B2V_V_Cell_VoltN2 "第2号电池电压（最后一帧发不满，则发送0xFFFF）";
+CM_ SG_ 1392 B2V_V_Cell_VoltN3 "第3号电池电压（最后一帧发不满，则发送0xFFFF）";
+CM_ SG_ 1408 B2V_T_FrameNo "电池温度序号，序号编号顺序为1,8,15……";
+CM_ SG_ 1408 B2V_T_Cell_TempN1 "第1号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN2 "第2号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN3 "第3号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN4 "第4号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN5 "第5号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN6 "第6号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1408 B2V_T_Cell_TempN7 "第7号电池温度（最后一帧发不满，则发送0xFF）";
+CM_ SG_ 1424 B2V_GBSN_FrameNo "电池编码信息帧序号，序号编号顺序为1,2,3,4……";
+CM_ SG_ 1424 B2V_GBSN_SysCodeLength "电池编码长度";
+CM_ SG_ 1424 B2V_GBSN_SysCode_1_7_13_19 "电池编码(SN)字符1,7,13,19(ASCII)";
+CM_ SG_ 1424 B2V_GBSN_SysCode_2_8_14_20 "电池编码(SN)字符2,8,14,20(ASCII)";
+CM_ SG_ 1424 B2V_GBSN_SysCode_3_9_15_21 "电池编码(SN)字符3,9,15,21(ASCII)";
+CM_ SG_ 1424 B2V_GBSN_SysCode_4_10_16_22 "电池编码(SN)字符4,10,16,22(ASCII)";
+CM_ SG_ 1424 B2V_GBSN_SysCode_5_11_17_23 "电池编码(SN)字符5,11,17,23(ASCII)";
+CM_ SG_ 1424 B2V_GBSN_SysCode_6_12_18_24 "电池编码(SN)字符6,12,18,24(ASCII)";
+CM_ SG_ 1633 VCU_Work_Req "VCU工作需求标志位";
+CM_ SG_ 1633 VCU_Checksum_0x661 "";
+CM_ SG_ 1633 VCU_Livecounter_0x661 "";
+CM_ SG_ 1644 STR_Work_Req "T-BOX工作需求标志位";
+CM_ SG_ 1644 CCM_NM_bit "CCM睡眠唤醒管理位";
+CM_ SG_ 1644 CCM_Checksum_0x66C "";
+CM_ SG_ 1644 CCM_Livecounter_0x66C "";
+CM_ SG_ 1584 Tbox_Time_Status "Tbox授时标志位";
+CM_ SG_ 1584 Tbox_Year "年";
+CM_ SG_ 1584 Tbox_Month "月";
+CM_ SG_ 1584 Tbox_Day "日";
+CM_ SG_ 1584 Tbox_Hour "时";
+CM_ SG_ 1584 Tbox_Minute "分";
+CM_ SG_ 1584 Tbox_Second "秒";
+CM_ SG_ 1368 CCM_SOC_Sofeware_num "CCM_SOC软件版本号";
+CM_ SG_ 1368 CCM_SOC_Hardware_num "CCM_SOC硬件版本号";
+CM_ SG_ 1368 CCM_MCU_Sofeware_num "CCM_MCU软件版本号";
+CM_ SG_ 1368 CCM_MCU_Hardware_num "CCM_MCU硬件版本号";
+CM_ SG_ 787 BMS_Batterysoc_Virtual "动力电池虚拟SOC";
+CM_ SG_ 787 BMS_SingleChrgEnergy "单次充电电量(充电机在线时)";
+CM_ SG_ 787 BMS_Checksum_0x513 "";
+CM_ SG_ 787 BMS_Livecounter_0x513 "";
+CM_ SG_ 788 BMS_BattInfo4_DCChargReqCurr "直流充电请求电流";
+CM_ SG_ 788 BMS_BattInfo4_DCChargReqVol "直流充电请求电压";
+CM_ SG_ 788 BMS_BattInfo4_MachPutCurr "直流桩输出电流";
+CM_ SG_ 788 BMS_BattInfo4_MachPutVolt "直流桩输出电压";
+CM_ SG_ 801 WIFI_DEVICE_LOST "WIFI 设备丢失";
+CM_ SG_ 801 SIM_CARD_NOT_PRESENT "找不到SIM卡";
+CM_ SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_HIGH "主供电过压";
+CM_ SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_LOW "主供电欠压";
+CM_ SG_ 801 PCB_TEMPERATURE_HIGH "PCB温度过高";
+CM_ SG_ 801 PCB_TEMPERATURE_LOW "PCB温度过低";
+CM_ SG_ 801 TBOX_CPU_TEMPERATURE_HIGH "TBox CPU内部温度过高 (85度）";
+CM_ SG_ 801 TBOX_CPU_TEMPERATURE_LOW "TBox CPU内部温度过低 （-40度））";
+CM_ SG_ 801 DETECT_BACKUP_BATTERY_LOST "备用电池丢失";
+CM_ SG_ 801 PRIVATE_CAN1_BUS_OFF "私有CAN1总线丢失";
+CM_ SG_ 801 PRIVATE_CAN2_BUS_OFF "私有CAN2总线丢失";
+CM_ SG_ 801 PRIVATE_CAN3_BUS_OFF "私有CAN3总线丢失";
+CM_ SG_ 801 CCM_DETECTS_VCU_NODE_LOSS "CCM检测VCU节点丢失";
+CM_ SG_ 801 CCM_DETECTS_IPU_NODE_LOSS "CCM检测IPU节点丢失";
+CM_ SG_ 801 CCM_DETECTS_BMS_NODE_LOSS "CCM检测BMS节点丢失";
+CM_ SG_ 801 CCM_DETECTS_EAS_NODE_LOSS "CCM检测EAS节点丢失";
+CM_ SG_ 801 CCM_DETECTS_AC_NODE_LOSS "CCM检测AC节点丢失";
+CM_ SG_ 801 CCM_DETECTS_BCM_NODE_LOSS "CCM检测BCM节点丢失";
+CM_ SG_ 801 CCM_DETECTS_ACU_NODE_LOSS "CCM检测ACU节点丢失";
+CM_ SG_ 801 CCM_OTATime "OTA预估升级时间分钟";
+
+BA_DEF_ "NmType" STRING ;
+BA_DEF_ "VersionYear" INT 2010 2999;
+BA_DEF_ "VersionNumber" INT 0 99;
+BA_DEF_ "VersionMonth" INT 0 12;
+BA_DEF_ "VersionDay" INT 0 31;
+BA_DEF_ "ProtocolType" STRING ;
+BA_DEF_ "NmMessageCount" INT 0 255;
+BA_DEF_ "NmBaseAddress" HEX 0 2047;
+BA_DEF_ "Manufacturer" STRING ;
+BA_DEF_ "ILTxTimeout" INT 0 100;
+BA_DEF_ "DBName" STRING ;
+BA_DEF_ "BusType" STRING ;
+BA_DEF_ "Baudrate" INT 0 1000000;
+BA_DEF_ BO_ "StartDelay" INT 0 0;
+BA_DEF_ BO_ "GenMsgStartDelayTime" INT 0 0;
+BA_DEF_ BO_ "GenMsgSendType" ENUM "Cycle","NoMsgSendType","IfActive","Event","CA","CE";
+BA_DEF_ BO_ "GenMsgNrOfRepetition" INT 0 0;
+BA_DEF_ BO_ "GenMsgILSupport" ENUM "No","Yes";
+BA_DEF_ BO_ "GenMsgDelayTime" INT 0 0;
+BA_DEF_ BO_ "GenMsgCycleTimeFast" INT 0 0;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 0;
+BA_DEF_ BO_ "DiagState" ENUM "No","Yes";
+BA_DEF_ BO_ "DiagResponse" ENUM "No","Yes";
+BA_DEF_ BO_ "DiagRequest" ENUM "No","Yes";
+BA_DEF_ BO_ "NmMessage" ENUM "No","Yes";
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN","StandardCAN_FD","ExtendedCAN_FD","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";
+BA_DEF_ BU_ "TerminalNode" ENUM "No","Yes";
+BA_DEF_ BU_ "NodeLayerModules" STRING ;
+BA_DEF_ BU_ "NmStationAddress" HEX 0 241;
+BA_DEF_ BU_ "NmNode" ENUM "Yes","No";
+BA_DEF_ BU_ "NmCAN" INT 1 2;
+BA_DEF_ BU_ "ILUsed" ENUM "No","Yes";
+BA_DEF_ BU_ "CANoeStartDelay" INT 0 10;
+BA_DEF_ BU_ "CANoeJitterMin" INT 0 0;
+BA_DEF_ BU_ "CANoeJitterMax" INT 0 0;
+BA_DEF_ BU_ "CANoeDrift" INT 0 0;
+BA_DEF_ BU_ "CANFD_CANFD_Gateway" ENUM "Yes","No";
+BA_DEF_ BU_ "CAN_CANFD_Gateway" ENUM "Yes","No";
+BA_DEF_ BU_ "CANFD_LIN_Gateway" ENUM "Yes","No";
+BA_DEF_ BU_ "ECUDisplayName" STRING ;
+BA_DEF_ BU_ "CAN_LIN_Gateway" ENUM "Yes","No";
+BA_DEF_ BU_ "CAN_CAN_Gateway" ENUM "Yes","No";
+BA_DEF_ BU_ "BootloaderNode" ENUM "No","Yes";
+BA_DEF_ SG_ "GenSigInvalidValue" HEX 0 0;
+BA_DEF_ SG_ "GenSigStartValue" HEX 0 0;
+BA_DEF_ SG_ "GenSigInactiveValue" HEX 0 0;
+BA_DEF_ SG_ "GenSigRoutingTimeoutValue" HEX 0 0;
+BA_DEF_ SG_ "GenSigSendType" ENUM "Cycle","OnWrite","OnWriteWithRepetition","OnChange","OnChangeWithRepetition","IfActive","IfActiveWithRepetition","NoSigSendType","vector_leerstring";
+BA_DEF_ SG_ "SPN" INT 0 0;
+BA_DEF_ SG_ "E2EProfile" STRING ;
+BA_DEF_ SG_ "GenSigDataID" STRING ;
+BA_DEF_DEF_ "NmType" "OSEK";
+BA_DEF_DEF_ "VersionYear" 2019;
+BA_DEF_DEF_ "VersionNumber" 0;
+BA_DEF_DEF_ "VersionMonth" 0;
+BA_DEF_DEF_ "VersionDay" 0;
+BA_DEF_DEF_ "ProtocolType" "CAN";
+BA_DEF_DEF_ "NmMessageCount" 128;
+BA_DEF_DEF_ "NmBaseAddress" 1024;
+BA_DEF_DEF_ "Manufacturer" "";
+BA_DEF_DEF_ "ILTxTimeout" 0;
+BA_DEF_DEF_ "DBName" "";
+BA_DEF_DEF_ "BusType" "";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "StartDelay" 0;
+BA_DEF_DEF_ "GenMsgStartDelayTime" 0;
+BA_DEF_DEF_ "GenMsgSendType" "Cycle";
+BA_DEF_DEF_ "GenMsgNrOfRepetition" 0;
+BA_DEF_DEF_ "GenMsgILSupport" "Yes";
+BA_DEF_DEF_ "GenMsgDelayTime" 0;
+BA_DEF_DEF_ "GenMsgCycleTimeFast" 0;
+BA_DEF_DEF_ "GenMsgCycleTime" 100;
+BA_DEF_DEF_ "DiagState" "No";
+BA_DEF_DEF_ "DiagResponse" "No";
+BA_DEF_DEF_ "DiagRequest" "No";
+BA_DEF_DEF_ "NmMessage" "No";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "TerminalNode" "No";
+BA_DEF_DEF_ "NodeLayerModules" "OSEKNM01.dll,CANoeILNLVector.dll";
+BA_DEF_DEF_ "NmStationAddress" 0;
+BA_DEF_DEF_ "NmNode" "No";
+BA_DEF_DEF_ "NmCAN" 2;
+BA_DEF_DEF_ "ILUsed" "Yes";
+BA_DEF_DEF_ "CANoeStartDelay" 0;
+BA_DEF_DEF_ "CANoeJitterMin" 0;
+BA_DEF_DEF_ "CANoeJitterMax" 0;
+BA_DEF_DEF_ "CANoeDrift" 0;
+BA_DEF_DEF_ "CANFD_CANFD_Gateway" "No";
+BA_DEF_DEF_ "CAN_CANFD_Gateway" "No";
+BA_DEF_DEF_ "CANFD_LIN_Gateway" "No";
+BA_DEF_DEF_ "ECUDisplayName" "";
+BA_DEF_DEF_ "CAN_LIN_Gateway" "No";
+BA_DEF_DEF_ "CAN_CAN_Gateway" "No";
+BA_DEF_DEF_ "BootloaderNode" "No";
+BA_DEF_DEF_ "GenSigInvalidValue" 0;
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_DEF_DEF_ "GenSigInactiveValue" 0;
+BA_DEF_DEF_ "GenSigRoutingTimeoutValue" 0;
+BA_DEF_DEF_ "GenSigSendType" "Cycle";
+BA_DEF_DEF_ "SPN" 0;
+BA_DEF_DEF_ "E2EProfile" "";
+BA_DEF_DEF_ "GenSigDataID" "";
+BA_ "BusType" "CAN";
+BA_ "ProtocolType" "CAN";
+BA_ "DBName" "EVCAN";
+BA_ "Baudrate" 500000;
+BA_ "CAN_CAN_Gateway" BU_ CCM 0;
+BA_ "GenMsgCycleTime" BO_ 256 10;
+BA_ "GenMsgSendType" BO_ 256 0;
+BA_ "VFrameFormat" BO_ 256 0;
+BA_ "GenMsgCycleTime" BO_ 273 10;
+BA_ "GenMsgSendType" BO_ 273 0;
+BA_ "VFrameFormat" BO_ 273 0;
+BA_ "GenMsgCycleTime" BO_ 288 10;
+BA_ "GenMsgSendType" BO_ 288 0;
+BA_ "VFrameFormat" BO_ 288 0;
+BA_ "GenMsgCycleTime" BO_ 293 10;
+BA_ "GenMsgSendType" BO_ 293 0;
+BA_ "VFrameFormat" BO_ 293 0;
+BA_ "GenMsgCycleTime" BO_ 304 10;
+BA_ "GenMsgSendType" BO_ 304 0;
+BA_ "VFrameFormat" BO_ 304 0;
+BA_ "GenMsgCycleTime" BO_ 309 500;
+BA_ "GenMsgSendType" BO_ 309 0;
+BA_ "VFrameFormat" BO_ 309 0;
+BA_ "GenMsgCycleTime" BO_ 352 10;
+BA_ "GenMsgSendType" BO_ 352 0;
+BA_ "VFrameFormat" BO_ 352 0;
+BA_ "GenMsgCycleTime" BO_ 369 20;
+BA_ "GenMsgSendType" BO_ 369 0;
+BA_ "VFrameFormat" BO_ 369 0;
+BA_ "GenMsgCycleTime" BO_ 512 10;
+BA_ "GenMsgSendType" BO_ 512 0;
+BA_ "VFrameFormat" BO_ 512 0;
+BA_ "GenMsgCycleTime" BO_ 513 10;
+BA_ "GenMsgSendType" BO_ 513 0;
+BA_ "VFrameFormat" BO_ 513 0;
+BA_ "GenMsgCycleTime" BO_ 514 10;
+BA_ "GenMsgSendType" BO_ 514 0;
+BA_ "VFrameFormat" BO_ 514 0;
+BA_ "GenMsgCycleTime" BO_ 515 500;
+BA_ "GenMsgSendType" BO_ 515 0;
+BA_ "VFrameFormat" BO_ 515 0;
+BA_ "GenMsgCycleTime" BO_ 517 1000;
+BA_ "GenMsgSendType" BO_ 517 0;
+BA_ "VFrameFormat" BO_ 517 0;
+BA_ "GenMsgCycleTime" BO_ 805 100;
+BA_ "GenMsgSendType" BO_ 805 0;
+BA_ "VFrameFormat" BO_ 805 0;
+BA_ "GenMsgCycleTime" BO_ 870 100;
+BA_ "GenMsgSendType" BO_ 870 0;
+BA_ "VFrameFormat" BO_ 870 0;
+BA_ "GenMsgCycleTime" BO_ 1104 100;
+BA_ "GenMsgSendType" BO_ 1104 0;
+BA_ "VFrameFormat" BO_ 1104 0;
+BA_ "GenMsgCycleTime" BO_ 1136 100;
+BA_ "GenMsgSendType" BO_ 1136 0;
+BA_ "VFrameFormat" BO_ 1136 0;
+BA_ "GenMsgCycleTime" BO_ 1137 100;
+BA_ "GenMsgSendType" BO_ 1137 0;
+BA_ "VFrameFormat" BO_ 1137 0;
+BA_ "GenMsgCycleTime" BO_ 1138 100;
+BA_ "GenMsgSendType" BO_ 1138 0;
+BA_ "VFrameFormat" BO_ 1138 0;
+BA_ "GenMsgCycleTime" BO_ 1168 100;
+BA_ "GenMsgSendType" BO_ 1168 0;
+BA_ "VFrameFormat" BO_ 1168 0;
+BA_ "GenMsgCycleTime" BO_ 1169 500;
+BA_ "GenMsgSendType" BO_ 1169 0;
+BA_ "VFrameFormat" BO_ 1169 0;
+BA_ "GenMsgCycleTime" BO_ 1280 1000;
+BA_ "GenMsgSendType" BO_ 1280 0;
+BA_ "VFrameFormat" BO_ 1280 0;
+BA_ "GenMsgCycleTime" BO_ 1296 500;
+BA_ "GenMsgSendType" BO_ 1296 0;
+BA_ "VFrameFormat" BO_ 1296 0;
+BA_ "GenMsgCycleTime" BO_ 1297 500;
+BA_ "GenMsgSendType" BO_ 1297 0;
+BA_ "VFrameFormat" BO_ 1297 0;
+BA_ "GenMsgCycleTime" BO_ 1298 500;
+BA_ "GenMsgSendType" BO_ 1298 0;
+BA_ "VFrameFormat" BO_ 1298 0;
+BA_ "GenMsgCycleTime" BO_ 1312 500;
+BA_ "GenMsgSendType" BO_ 1312 0;
+BA_ "VFrameFormat" BO_ 1312 0;
+BA_ "GenMsgCycleTime" BO_ 1314 100;
+BA_ "GenMsgSendType" BO_ 1314 0;
+BA_ "VFrameFormat" BO_ 1314 0;
+BA_ "GenMsgCycleTime" BO_ 848 100;
+BA_ "GenMsgSendType" BO_ 848 0;
+BA_ "VFrameFormat" BO_ 848 0;
+BA_ "GenMsgCycleTime" BO_ 849 100;
+BA_ "GenMsgSendType" BO_ 849 0;
+BA_ "VFrameFormat" BO_ 849 0;
+BA_ "GenMsgCycleTime" BO_ 851 100;
+BA_ "GenMsgSendType" BO_ 851 0;
+BA_ "VFrameFormat" BO_ 851 0;
+BA_ "GenMsgCycleTime" BO_ 852 100;
+BA_ "GenMsgSendType" BO_ 852 0;
+BA_ "VFrameFormat" BO_ 852 0;
+BA_ "GenMsgCycleTime" BO_ 850 100;
+BA_ "GenMsgSendType" BO_ 850 0;
+BA_ "VFrameFormat" BO_ 850 0;
+BA_ "GenMsgCycleTime" BO_ 533 100;
+BA_ "GenMsgSendType" BO_ 533 0;
+BA_ "VFrameFormat" BO_ 533 0;
+BA_ "GenMsgCycleTime" BO_ 307 10;
+BA_ "GenMsgSendType" BO_ 307 0;
+BA_ "VFrameFormat" BO_ 307 0;
+BA_ "GenMsgCycleTime" BO_ 545 100;
+BA_ "GenMsgSendType" BO_ 545 0;
+BA_ "VFrameFormat" BO_ 545 0;
+BA_ "GenMsgCycleTime" BO_ 592 100;
+BA_ "GenMsgSendType" BO_ 592 0;
+BA_ "VFrameFormat" BO_ 592 0;
+BA_ "GenMsgCycleTime" BO_ 563 100;
+BA_ "GenMsgSendType" BO_ 563 0;
+BA_ "VFrameFormat" BO_ 563 0;
+BA_ "GenMsgCycleTime" BO_ 1290 1000;
+BA_ "GenMsgSendType" BO_ 1290 0;
+BA_ "VFrameFormat" BO_ 1290 0;
+BA_ "GenMsgCycleTime" BO_ 1322 1000;
+BA_ "GenMsgSendType" BO_ 1322 0;
+BA_ "VFrameFormat" BO_ 1322 0;
+BA_ "GenMsgCycleTime" BO_ 1552 1000;
+BA_ "GenMsgSendType" BO_ 1552 0;
+BA_ "VFrameFormat" BO_ 1552 0;
+BA_ "GenMsgCycleTime" BO_ 562 100;
+BA_ "GenMsgSendType" BO_ 562 0;
+BA_ "VFrameFormat" BO_ 562 0;
+BA_ "GenMsgCycleTime" BO_ 816 100;
+BA_ "GenMsgSendType" BO_ 816 0;
+BA_ "VFrameFormat" BO_ 816 0;
+BA_ "GenMsgCycleTime" BO_ 784 100;
+BA_ "GenMsgSendType" BO_ 784 0;
+BA_ "VFrameFormat" BO_ 784 0;
+BA_ "GenMsgCycleTime" BO_ 1568 1000;
+BA_ "GenMsgSendType" BO_ 1568 0;
+BA_ "VFrameFormat" BO_ 1568 0;
+BA_ "GenMsgCycleTime" BO_ 1392 500;
+BA_ "GenMsgSendType" BO_ 1392 0;
+BA_ "VFrameFormat" BO_ 1392 0;
+BA_ "GenMsgCycleTime" BO_ 1408 500;
+BA_ "GenMsgSendType" BO_ 1408 0;
+BA_ "VFrameFormat" BO_ 1408 0;
+BA_ "GenMsgCycleTime" BO_ 1424 500;
+BA_ "GenMsgSendType" BO_ 1424 0;
+BA_ "VFrameFormat" BO_ 1424 0;
+BA_ "GenMsgCycleTime" BO_ 1633 100;
+BA_ "GenMsgSendType" BO_ 1633 0;
+BA_ "VFrameFormat" BO_ 1633 0;
+BA_ "GenMsgCycleTime" BO_ 1644 100;
+BA_ "GenMsgSendType" BO_ 1644 0;
+BA_ "VFrameFormat" BO_ 1644 0;
+BA_ "GenMsgCycleTime" BO_ 1584 1000;
+BA_ "GenMsgSendType" BO_ 1584 0;
+BA_ "VFrameFormat" BO_ 1584 0;
+BA_ "GenMsgCycleTime" BO_ 1368 1000;
+BA_ "GenMsgSendType" BO_ 1368 0;
+BA_ "VFrameFormat" BO_ 1368 0;
+BA_ "GenMsgCycleTime" BO_ 787 100;
+BA_ "GenMsgSendType" BO_ 787 0;
+BA_ "VFrameFormat" BO_ 787 0;
+BA_ "GenMsgCycleTime" BO_ 788 100;
+BA_ "GenMsgSendType" BO_ 788 0;
+BA_ "VFrameFormat" BO_ 788 0;
+BA_ "GenMsgCycleTime" BO_ 801 100;
+BA_ "GenMsgSendType" BO_ 801 0;
+BA_ "VFrameFormat" BO_ 801 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_PtSt 0;
+BA_ "GenSigSendType" SG_ 256 VCU_PtSt 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_DCdischrgPerm 0;
+BA_ "GenSigSendType" SG_ 256 VCU_DCdischrgPerm 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Hvpower 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Hvpower 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Charallow 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Charallow 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_DCDCworkenable 0;
+BA_ "GenSigSendType" SG_ 256 VCU_DCDCworkenable 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_SubHvilStatus 0;
+BA_ "GenSigSendType" SG_ 256 VCU_SubHvilStatus 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_RearAxleCoastDownReqTorq 32000;
+BA_ "GenSigSendType" SG_ 256 VCU_RearAxleCoastDownReqTorq 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Sleepindicationsignal 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Sleepindicationsignal 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Igon 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Igon 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_OBC_Sleepindicationsignal 0;
+BA_ "GenSigSendType" SG_ 256 VCU_OBC_Sleepindicationsignal 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Checksum_0x100 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Checksum_0x100 0;
+BA_ "GenSigStartValue" SG_ 256 VCU_Livecounter_0x100 0;
+BA_ "GenSigSendType" SG_ 256 VCU_Livecounter_0x100 0;
+BA_ "GenSigStartValue" SG_ 273 VCU_Tqreq 5000;
+BA_ "GenSigSendType" SG_ 273 VCU_Tqreq 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Heatrelaystatus 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Heatrelaystatus 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Mainrelaynega_status 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Mainrelaynega_status 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Initstatus 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Initstatus 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_HVBattSt 0;
+BA_ "GenSigSendType" SG_ 288 BMS_HVBattSt 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Batteryfaultstatus 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Batteryfaultstatus 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Checksum_0x120 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Checksum_0x120 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_Livecounter_0x120 0;
+BA_ "GenSigSendType" SG_ 288 BMS_Livecounter_0x120 0;
+BA_ "GenSigStartValue" SG_ 288 BMS_CC2status 0;
+BA_ "GenSigSendType" SG_ 288 BMS_CC2status 0;
+BA_ "GenSigStartValue" SG_ 293 BMS_Batinsulatresistance 0;
+BA_ "GenSigSendType" SG_ 293 BMS_Batinsulatresistance 0;
+BA_ "GenSigStartValue" SG_ 293 BMS_Batterycurrent 0;
+BA_ "GenSigSendType" SG_ 293 BMS_Batterycurrent 0;
+BA_ "GenSigStartValue" SG_ 293 BMS_Packvoltage 0;
+BA_ "GenSigSendType" SG_ 293 BMS_Packvoltage 0;
+BA_ "GenSigStartValue" SG_ 293 BMS_Checksum_0x125 0;
+BA_ "GenSigSendType" SG_ 293 BMS_Checksum_0x125 0;
+BA_ "GenSigStartValue" SG_ 293 BMS_Livecounter_0x125 0;
+BA_ "GenSigSendType" SG_ 293 BMS_Livecounter_0x125 0;
+BA_ "GenSigStartValue" SG_ 304 BMS_Realtimealowdischapower 0;
+BA_ "GenSigSendType" SG_ 304 BMS_Realtimealowdischapower 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_SOE 0;
+BA_ "GenSigSendType" SG_ 309 BMS_SOE 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_Remainingchargetime 0;
+BA_ "GenSigSendType" SG_ 309 BMS_Remainingchargetime 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_Batterysoc 0;
+BA_ "GenSigSendType" SG_ 309 BMS_Batterysoc 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_Checksum_0x135 0;
+BA_ "GenSigSendType" SG_ 309 BMS_Checksum_0x135 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_Livecounter_0x135 0;
+BA_ "GenSigSendType" SG_ 309 BMS_Livecounter_0x135 0;
+BA_ "GenSigStartValue" SG_ 309 BMS_Batterysoh 0;
+BA_ "GenSigSendType" SG_ 309 BMS_Batterysoh 0;
+BA_ "GenSigStartValue" SG_ 352 IPU_Mainrelayposistatus 0;
+BA_ "GenSigSendType" SG_ 352 IPU_Mainrelayposistatus 0;
+BA_ "GenSigStartValue" SG_ 352 IPU_Workstatus 0;
+BA_ "GenSigSendType" SG_ 352 IPU_Workstatus 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_EBDFailStatus 0;
+BA_ "GenSigSendType" SG_ 369 ABS_EBDFailStatus 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_ABSFailStatus 0;
+BA_ "GenSigSendType" SG_ 369 ABS_ABSFailStatus 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_NOEVflag 0;
+BA_ "GenSigSendType" SG_ 369 ABS_NOEVflag 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_ABSActiveStatus 0;
+BA_ "GenSigSendType" SG_ 369 ABS_ABSActiveStatus 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_EBDActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_EBDActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ESCStatus 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ESCStatus 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ESCFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ESCFail 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_TCSStatus 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_TCSStatus 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BTCActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BTCActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ETCActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ETCActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_TCSFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_TCSFail 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ESSActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ESSActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ESSFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ESSFail 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HDCStatus 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HDCStatus 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HDCFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HDCFail 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HDCClusterDispMSG 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HDCClusterDispMSG 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HHCActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HHCActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HHCFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HHCFail 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BrakeWarninglampReq 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BrakeWarninglampReq 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_HDClampReq 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_HDClampReq 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_ESCOFFlampReq 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_ESCOFFlampReq 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_SystemFaultLevel 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_SystemFaultLevel 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BrkLightReq 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BrkLightReq 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_EBAActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_EBAActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_AWBActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_AWBActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BrakeFluidWarning 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BrakeFluidWarning 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BBFActive 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BBFActive 0;
+BA_ "GenSigStartValue" SG_ 369 iEHB_BBFFail 0;
+BA_ "GenSigSendType" SG_ 369 iEHB_BBFFail 0;
+BA_ "GenSigInvalidValue" SG_ 369 ABS_VehicSpeedvalid 1;
+BA_ "GenSigStartValue" SG_ 369 ABS_VehicSpeedvalid 0;
+BA_ "GenSigSendType" SG_ 369 ABS_VehicSpeedvalid 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_VehiclSpeed 0;
+BA_ "GenSigSendType" SG_ 369 ABS_VehiclSpeed 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_Checksum_0x171 0;
+BA_ "GenSigSendType" SG_ 369 ABS_Checksum_0x171 0;
+BA_ "GenSigStartValue" SG_ 369 ABS_Llivecounter_0x171 0;
+BA_ "GenSigSendType" SG_ 369 ABS_Llivecounter_0x171 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Motortorque 1000;
+BA_ "GenSigSendType" SG_ 512 MCU_Motortorque 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Maxavltq 1000;
+BA_ "GenSigSendType" SG_ 512 MCU_Maxavltq 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Minavltq 0;
+BA_ "GenSigSendType" SG_ 512 MCU_Minavltq 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Motorspd 15000;
+BA_ "GenSigSendType" SG_ 512 MCU_Motorspd 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Checksum_0x200 0;
+BA_ "GenSigSendType" SG_ 512 MCU_Checksum_0x200 0;
+BA_ "GenSigStartValue" SG_ 512 MCU_Llivecounter_0x200 0;
+BA_ "GenSigSendType" SG_ 512 MCU_Llivecounter_0x200 0;
+BA_ "GenSigStartValue" SG_ 513 MCU_Buscurrent 500;
+BA_ "GenSigSendType" SG_ 513 MCU_Buscurrent 0;
+BA_ "GenSigStartValue" SG_ 513 MCU_Busvolt 0;
+BA_ "GenSigSendType" SG_ 513 MCU_Busvolt 0;
+BA_ "GenSigStartValue" SG_ 513 MCU_Checksum_0x201 0;
+BA_ "GenSigSendType" SG_ 513 MCU_Checksum_0x201 0;
+BA_ "GenSigStartValue" SG_ 513 MCU_Llivecounter_0x201 0;
+BA_ "GenSigSendType" SG_ 513 MCU_Llivecounter_0x201 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_ERR_Code 0;
+BA_ "GenSigSendType" SG_ 514 MCU_ERR_Code 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_Motortemp 70;
+BA_ "GenSigSendType" SG_ 514 MCU_Motortemp 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_Motoropermode 0;
+BA_ "GenSigSendType" SG_ 514 MCU_Motoropermode 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_Igbttemp 70;
+BA_ "GenSigSendType" SG_ 514 MCU_Igbttemp 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_Checksum_0x202 0;
+BA_ "GenSigSendType" SG_ 514 MCU_Checksum_0x202 0;
+BA_ "GenSigStartValue" SG_ 514 MCU_Llivecounter_0x202 0;
+BA_ "GenSigSendType" SG_ 514 MCU_Llivecounter_0x202 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_MotorFaultTotalNum 0;
+BA_ "GenSigSendType" SG_ 515 MCU_MotorFaultTotalNum 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_MotorState 0;
+BA_ "GenSigSendType" SG_ 515 MCU_MotorState 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_Motor_overheat_warning 0;
+BA_ "GenSigSendType" SG_ 515 MCU_Motor_overheat_warning 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_IGBT_overheat_warning 0;
+BA_ "GenSigSendType" SG_ 515 MCU_IGBT_overheat_warning 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_Checksum_0x203 0;
+BA_ "GenSigSendType" SG_ 515 MCU_Checksum_0x203 0;
+BA_ "GenSigStartValue" SG_ 515 MCU_Llivecounter_0x203 0;
+BA_ "GenSigSendType" SG_ 515 MCU_Llivecounter_0x203 0;
+BA_ "GenSigStartValue" SG_ 517 MCU_Hardwareversion 0;
+BA_ "GenSigSendType" SG_ 517 MCU_Hardwareversion 0;
+BA_ "GenSigStartValue" SG_ 517 MCU_Softwareversion 0;
+BA_ "GenSigSendType" SG_ 517 MCU_Softwareversion 0;
+BA_ "GenSigStartValue" SG_ 517 MCU_Checksum_0x205 0;
+BA_ "GenSigSendType" SG_ 517 MCU_Checksum_0x205 0;
+BA_ "GenSigStartValue" SG_ 517 MCU_Llivecounter_0x205 0;
+BA_ "GenSigSendType" SG_ 517 MCU_Llivecounter_0x205 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatInWatTemp 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatInWatTemp 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatInWatTempSenFlt 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatInWatTempSenFlt 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatPumpRly_PinSts 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatPumpRly_PinSts 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatPumpPWM 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatPumpPWM 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatPumpFltPWM 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatPumpFltPWM 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_BatPumpFltSts 0;
+BA_ "GenSigSendType" SG_ 805 VCU_BatPumpFltSts 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_AllowACToEnableWPTC 0;
+BA_ "GenSigSendType" SG_ 805 VCU_AllowACToEnableWPTC 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_AllowACToUseMaxPower 0;
+BA_ "GenSigSendType" SG_ 805 VCU_AllowACToUseMaxPower 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_WPTC_ResetRequest 0;
+BA_ "GenSigSendType" SG_ 805 VCU_WPTC_ResetRequest 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_WPTC_EmergencyStop 0;
+BA_ "GenSigSendType" SG_ 805 VCU_WPTC_EmergencyStop 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_WPTC_DiachargeRequest 0;
+BA_ "GenSigSendType" SG_ 805 VCU_WPTC_DiachargeRequest 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_Checksum_0x325 0;
+BA_ "GenSigSendType" SG_ 805 VCU_Checksum_0x325 0;
+BA_ "GenSigStartValue" SG_ 805 VCU_Llivecounter_0x325 0;
+BA_ "GenSigSendType" SG_ 805 VCU_Llivecounter_0x325 0;
+BA_ "GenSigStartValue" SG_ 870 VCU_WghtEstValue 0;
+BA_ "GenSigSendType" SG_ 870 VCU_WghtEstValue 0;
+BA_ "GenSigStartValue" SG_ 870 VCU_WghtEstValueValid 0;
+BA_ "GenSigSendType" SG_ 870 VCU_WghtEstValueValid 0;
+BA_ "GenSigStartValue" SG_ 870 VCU_WghtEstSts 0;
+BA_ "GenSigSendType" SG_ 870 VCU_WghtEstSts 0;
+BA_ "GenSigStartValue" SG_ 870 VCU_Checksum_0x366 0;
+BA_ "GenSigSendType" SG_ 870 VCU_Checksum_0x366 0;
+BA_ "GenSigStartValue" SG_ 870 VCU_Llivecounter_0x366 0;
+BA_ "GenSigSendType" SG_ 870 VCU_Llivecounter_0x366 0;
+BA_ "GenSigStartValue" SG_ 1104 IPU_SmartDCSt 0;
+BA_ "GenSigSendType" SG_ 1104 IPU_SmartDCSt 0;
+BA_ "GenSigStartValue" SG_ 1104 IPU_Checksum_0x450 0;
+BA_ "GenSigSendType" SG_ 1104 IPU_Checksum_0x450 0;
+BA_ "GenSigStartValue" SG_ 1104 IPU_Livecounter_0x450 0;
+BA_ "GenSigSendType" SG_ 1104 IPU_Livecounter_0x450 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_IPUHVILSta 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_IPUHVILSta 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_OBC_output_voltage 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_OBC_output_voltage 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_OBC_output_current 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_OBC_output_current 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_CCresistancevalue 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_CCresistancevalue 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_Checksum_0x470 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_Checksum_0x470 0;
+BA_ "GenSigStartValue" SG_ 1136 IPU_Livecounter_0x470 0;
+BA_ "GenSigSendType" SG_ 1136 IPU_Livecounter_0x470 0;
+BA_ "GenSigStartValue" SG_ 1137 IPU_CPdutycycle 0;
+BA_ "GenSigSendType" SG_ 1137 IPU_CPdutycycle 0;
+BA_ "GenSigStartValue" SG_ 1137 IPU_OBCinputvoltage 0;
+BA_ "GenSigSendType" SG_ 1137 IPU_OBCinputvoltage 0;
+BA_ "GenSigStartValue" SG_ 1138 IPU_OBCinputcurrent 0;
+BA_ "GenSigSendType" SG_ 1138 IPU_OBCinputcurrent 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_DCDCoperatingmode 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_DCDCoperatingmode 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_DCDCrealtimeopcurr 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_DCDCrealtimeopcurr 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_DCDCrealtimeopvolt 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_DCDCrealtimeopvolt 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_DCDCbodytemp 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_DCDCbodytemp 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_Checksum_0x490 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_Checksum_0x490 0;
+BA_ "GenSigStartValue" SG_ 1168 IPU_Livecounter_0x490 0;
+BA_ "GenSigSendType" SG_ 1168 IPU_Livecounter_0x490 0;
+BA_ "GenSigStartValue" SG_ 1169 IPU_DCDC_over_temp 0;
+BA_ "GenSigSendType" SG_ 1169 IPU_DCDC_over_temp 0;
+BA_ "GenSigStartValue" SG_ 1280 IPU_Sofeware_num 0;
+BA_ "GenSigSendType" SG_ 1280 IPU_Sofeware_num 0;
+BA_ "GenSigStartValue" SG_ 1280 IPU_Hardware_num 0;
+BA_ "GenSigSendType" SG_ 1280 IPU_Hardware_num 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Power_rly_volt 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Power_rly_volt 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Battery_pack_average_temp 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Battery_pack_average_temp 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Packtotalcellnum 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Packtotalcellnum 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Packtotaltempnum 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Packtotaltempnum 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Maxvoltcellpacknum 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Maxvoltcellpacknum 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Checksum_0x510 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Checksum_0x510 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Livecounter_0x510 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Livecounter_0x510 0;
+BA_ "GenSigStartValue" SG_ 1296 BMS_Minvoltcellpacknum 0;
+BA_ "GenSigSendType" SG_ 1296 BMS_Minvoltcellpacknum 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_DEG_DCcharsockettemp1 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_DEG_DCcharsockettemp1 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_DEG_DCcharsockettemp2 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_DEG_DCcharsockettemp2 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Mintempmonomercell 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Mintempmonomercell 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Maxtempmonomercell 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Maxtempmonomercell 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Maxtempcell 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Maxtempcell 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Mintempcell 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Mintempcell 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Maxtempcellpacknum 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Maxtempcellpacknum 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Checksum_0x511 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Checksum_0x511 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Livecounter0x511 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Livecounter0x511 0;
+BA_ "GenSigStartValue" SG_ 1297 BMS_Mintempcellpacknum 0;
+BA_ "GenSigSendType" SG_ 1297 BMS_Mintempcellpacknum 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Minvoltmonomercell 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Minvoltmonomercell 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Maxvoltmonomercell 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Maxvoltmonomercell 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Maxvoltcell 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Maxvoltcell 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Minvoltcell 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Minvoltcell 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Checksum_0x512 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Checksum_0x512 0;
+BA_ "GenSigStartValue" SG_ 1298 BMS_Livecounter_0x512 0;
+BA_ "GenSigSendType" SG_ 1298 BMS_Livecounter_0x512 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_Packratecap 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_Packratecap 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_PackRateVolt 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_PackRateVolt 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_Packrateenergy 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_Packrateenergy 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_Battcooltype 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_Battcooltype 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_BattType 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_BattType 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_Checksum_0x520 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_Checksum_0x520 0;
+BA_ "GenSigStartValue" SG_ 1312 BMS_Livecounter_0x520 0;
+BA_ "GenSigSendType" SG_ 1312 BMS_Livecounter_0x520 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Deltatemp 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Deltatemp 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Overtemp 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Overtemp 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packovervolt 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packovervolt 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packudvolt 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packudvolt 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packlowsoc 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packlowsoc 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Cellovervolt 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Cellovervolt 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Celludvolt 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Celludvolt 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Lowinsres 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Lowinsres 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Ucellincon 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Ucellincon 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packovercharge 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packovercharge 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packhighsoc 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packhighsoc 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Packfastchgsoc 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Packfastchgsoc 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Batsysnotmtc 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Batsysnotmtc 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_HVilfault 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_HVilfault 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Thermalrunawayalarm 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Thermalrunawayalarm 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_FaultCode 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_FaultCode 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_BattFaultTotalNum 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_BattFaultTotalNum 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Checksum_0x522 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Checksum_0x522 0;
+BA_ "GenSigStartValue" SG_ 1314 BMS_Livecounter_0x522 0;
+BA_ "GenSigSendType" SG_ 1314 BMS_Livecounter_0x522 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_ActualGear 0;
+BA_ "GenSigSendType" SG_ 848 VCU_ActualGear 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_ShiftPosition 0;
+BA_ "GenSigSendType" SG_ 848 VCU_ShiftPosition 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_ShifFault 0;
+BA_ "GenSigSendType" SG_ 848 VCU_ShifFault 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_HazardLightCmd 0;
+BA_ "GenSigSendType" SG_ 848 VCU_HazardLightCmd 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_SwitchGearWarn 0;
+BA_ "GenSigSendType" SG_ 848 VCU_SwitchGearWarn 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_ParkState 0;
+BA_ "GenSigSendType" SG_ 848 VCU_ParkState 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_ParkFault 0;
+BA_ "GenSigSendType" SG_ 848 VCU_ParkFault 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_BPStatus 0;
+BA_ "GenSigSendType" SG_ 848 VCU_BPStatus 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_APStatus 0;
+BA_ "GenSigSendType" SG_ 848 VCU_APStatus 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_DelayMonMode 0;
+BA_ "GenSigSendType" SG_ 848 VCU_DelayMonMode 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_SinglePedSts 0;
+BA_ "GenSigSendType" SG_ 848 VCU_SinglePedSts 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_CreepSts 0;
+BA_ "GenSigSendType" SG_ 848 VCU_CreepSts 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_LockVehWarn 0;
+BA_ "GenSigSendType" SG_ 848 VCU_LockVehWarn 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_BrkLampCtrCmd 0;
+BA_ "GenSigSendType" SG_ 848 VCU_BrkLampCtrCmd 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_APFault 0;
+BA_ "GenSigSendType" SG_ 848 VCU_APFault 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_BPFault 0;
+BA_ "GenSigSendType" SG_ 848 VCU_BPFault 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_CompExhPresSenFlt 0;
+BA_ "GenSigSendType" SG_ 848 VCU_CompExhPresSenFlt 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_CompExhPres 0;
+BA_ "GenSigSendType" SG_ 848 VCU_CompExhPres 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_BrkPdlPos 0;
+BA_ "GenSigSendType" SG_ 848 VCU_BrkPdlPos 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_Checksum_0x350 0;
+BA_ "GenSigSendType" SG_ 848 VCU_Checksum_0x350 0;
+BA_ "GenSigStartValue" SG_ 848 VCU_Livecounter_0x350 0;
+BA_ "GenSigSendType" SG_ 848 VCU_Livecounter_0x350 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_PtRdy 0;
+BA_ "GenSigSendType" SG_ 849 VCU_PtRdy 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_ChrgCnctrSts 0;
+BA_ "GenSigSendType" SG_ 849 VCU_ChrgCnctrSts 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_ChrgSts 0;
+BA_ "GenSigSendType" SG_ 849 VCU_ChrgSts 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_ChrgSocTarSp 0;
+BA_ "GenSigSendType" SG_ 849 VCU_ChrgSocTarSp 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_SmartDCReq 0;
+BA_ "GenSigSendType" SG_ 849 VCU_SmartDCReq 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_Braking_Remind 0;
+BA_ "GenSigSendType" SG_ 849 VCU_Braking_Remind 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_DcChrgRlyAuxilCntacSts 0;
+BA_ "GenSigSendType" SG_ 849 VCU_DcChrgRlyAuxilCntacSts 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_AVERAGE_ENERGY_CONSUM_VD 0;
+BA_ "GenSigSendType" SG_ 849 VCU_AVERAGE_ENERGY_CONSUM_VD 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_DcChrgRlySts 0;
+BA_ "GenSigSendType" SG_ 849 VCU_DcChrgRlySts 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_DisChrgSts 0;
+BA_ "GenSigSendType" SG_ 849 VCU_DisChrgSts 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_AcsConsptPwr 0;
+BA_ "GenSigSendType" SG_ 849 VCU_AcsConsptPwr 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_AVERAGE_ENERGY_CONSUMPTION 0;
+BA_ "GenSigSendType" SG_ 849 VCU_AVERAGE_ENERGY_CONSUMPTION 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_INSTANT_ENERGY_CONSUM_VD 0;
+BA_ "GenSigSendType" SG_ 849 VCU_INSTANT_ENERGY_CONSUM_VD 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_INSTANT_ENERGY_CONSUMPTION 0;
+BA_ "GenSigSendType" SG_ 849 VCU_INSTANT_ENERGY_CONSUMPTION 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_ChragingModeSp 0;
+BA_ "GenSigSendType" SG_ 849 VCU_ChragingModeSp 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_Checksum_0x351 0;
+BA_ "GenSigSendType" SG_ 849 VCU_Checksum_0x351 0;
+BA_ "GenSigStartValue" SG_ 849 VCU_Livecounter_0x351 0;
+BA_ "GenSigSendType" SG_ 849 VCU_Livecounter_0x351 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_VehTarSoc 254;
+BA_ "GenSigSendType" SG_ 851 CCM_VehTarSoc 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_DriveModeReq 0;
+BA_ "GenSigSendType" SG_ 851 CCM_DriveModeReq 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_DriverBuckleStatus 0;
+BA_ "GenSigSendType" SG_ 851 CCM_DriverBuckleStatus 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_RechrgnLvReq 3;
+BA_ "GenSigSendType" SG_ 851 CCM_RechrgnLvReq 0;
+BA_ "GenSigStartValue" SG_ 851 OTA_Model 0;
+BA_ "GenSigSendType" SG_ 851 OTA_Model 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_BattMaintainCtrCmd 0;
+BA_ "GenSigSendType" SG_ 851 CCM_BattMaintainCtrCmd 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_ChargingConditions 0;
+BA_ "GenSigSendType" SG_ 851 CCM_ChargingConditions 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_SpeedLimitLevel 0;
+BA_ "GenSigSendType" SG_ 851 CCM_SpeedLimitLevel 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_Version 0;
+BA_ "GenSigSendType" SG_ 851 CCM_Version 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_OperatLicence 0;
+BA_ "GenSigSendType" SG_ 851 CCM_OperatLicence 0;
+BA_ "GenSigStartValue" SG_ 851 TotalOdometer 0;
+BA_ "GenSigSendType" SG_ 851 TotalOdometer 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_BCM_OpenDoorWarnSet 0;
+BA_ "GenSigSendType" SG_ 851 CCM_BCM_OpenDoorWarnSet 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_StopPwrCmd 0;
+BA_ "GenSigSendType" SG_ 851 CCM_StopPwrCmd 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_targetChrgCurr 0;
+BA_ "GenSigSendType" SG_ 851 CCM_targetChrgCurr 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_Checksum_0x353 0;
+BA_ "GenSigSendType" SG_ 851 CCM_Checksum_0x353 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_Livecounter_0x353 0;
+BA_ "GenSigSendType" SG_ 851 CCM_Livecounter_0x353 0;
+BA_ "GenSigStartValue" SG_ 851 CCM_BattMaintainSts 0;
+BA_ "GenSigSendType" SG_ 851 CCM_BattMaintainSts 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_ChragingMode 0;
+BA_ "GenSigSendType" SG_ 852 CCM_ChragingMode 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_ChargingRequest 0;
+BA_ "GenSigSendType" SG_ 852 CCM_ChargingRequest 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_RemtCtrlFlag 0;
+BA_ "GenSigSendType" SG_ 852 CCM_RemtCtrlFlag 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_TPMSLearningValid 0;
+BA_ "GenSigSendType" SG_ 852 CCM_TPMSLearningValid 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_VCVForbidSts 0;
+BA_ "GenSigSendType" SG_ 852 CCM_VCVForbidSts 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_EnergyRecovLevelCmd 0;
+BA_ "GenSigSendType" SG_ 852 CCM_EnergyRecovLevelCmd 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_SinglePedCtrCmd 0;
+BA_ "GenSigSendType" SG_ 852 CCM_SinglePedCtrCmd 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_CreepCtrCmd 0;
+BA_ "GenSigSendType" SG_ 852 CCM_CreepCtrCmd 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_RemaRangeDisp 0;
+BA_ "GenSigSendType" SG_ 852 CCM_RemaRangeDisp 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_RemaRangeDispVd 0;
+BA_ "GenSigSendType" SG_ 852 CCM_RemaRangeDispVd 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_Checksum_0x354 0;
+BA_ "GenSigSendType" SG_ 852 CCM_Checksum_0x354 0;
+BA_ "GenSigStartValue" SG_ 852 CCM_Livecounter_0x354 0;
+BA_ "GenSigSendType" SG_ 852 CCM_Livecounter_0x354 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_EASInsSta 0;
+BA_ "GenSigSendType" SG_ 850 VCU_EASInsSta 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_CANTimeout_Fault 0;
+BA_ "GenSigSendType" SG_ 850 VCU_CANTimeout_Fault 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_LowSocWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_LowSocWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_VCVForbidStsFb 0;
+BA_ "GenSigSendType" SG_ 850 VCU_VCVForbidStsFb 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_DriveMode 0;
+BA_ "GenSigSendType" SG_ 850 VCU_DriveMode 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_StopPwrCmdFd 0;
+BA_ "GenSigSendType" SG_ 850 VCU_StopPwrCmdFd 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_VehUnableDriWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_VehUnableDriWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_BrakSysWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_BrakSysWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_12VChargingFailWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_12VChargingFailWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_ACChargingFailWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_ACChargingFailWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_DCChargingFailWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_DCChargingFailWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_DCDischargingFailWarn 0;
+BA_ "GenSigSendType" SG_ 850 VCU_DCDischargingFailWarn 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_FAULTLEVEL 0;
+BA_ "GenSigSendType" SG_ 850 VCU_FAULTLEVEL 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_MotWaterPumpStatus 0;
+BA_ "GenSigSendType" SG_ 850 VCU_MotWaterPumpStatus 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_VacumPumpFault 0;
+BA_ "GenSigSendType" SG_ 850 VCU_VacumPumpFault 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_BrkLiquidLevel_Low 0;
+BA_ "GenSigSendType" SG_ 850 VCU_BrkLiquidLevel_Low 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_FaultCode 0;
+BA_ "GenSigSendType" SG_ 850 VCU_FaultCode 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_HVBattErr 0;
+BA_ "GenSigSendType" SG_ 850 VCU_HVBattErr 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_MCUErr 0;
+BA_ "GenSigSendType" SG_ 850 VCU_MCUErr 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_DrivePwrLim 0;
+BA_ "GenSigSendType" SG_ 850 VCU_DrivePwrLim 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_FaultTreatLevel 0;
+BA_ "GenSigSendType" SG_ 850 VCU_FaultTreatLevel 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_StopPwrStaFd 0;
+BA_ "GenSigSendType" SG_ 850 VCU_StopPwrStaFd 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_ChargingConditions 0;
+BA_ "GenSigSendType" SG_ 850 VCU_ChargingConditions 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_SpeedLimitLevel 0;
+BA_ "GenSigSendType" SG_ 850 VCU_SpeedLimitLevel 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_Version 0;
+BA_ "GenSigSendType" SG_ 850 VCU_Version 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_OperatLicence 0;
+BA_ "GenSigSendType" SG_ 850 VCU_OperatLicence 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_HvacSoleVal_PinSts 0;
+BA_ "GenSigSendType" SG_ 850 VCU_HvacSoleVal_PinSts 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_HvacSoleValFlt 0;
+BA_ "GenSigSendType" SG_ 850 VCU_HvacSoleValFlt 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_ChillerSoleVal_PinSts 0;
+BA_ "GenSigSendType" SG_ 850 VCU_ChillerSoleVal_PinSts 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_ChillerSoleValFlt 0;
+BA_ "GenSigSendType" SG_ 850 VCU_ChillerSoleValFlt 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_Checksum_0x352 0;
+BA_ "GenSigSendType" SG_ 850 VCU_Checksum_0x352 0;
+BA_ "GenSigStartValue" SG_ 850 VCU_Livecounter_0x352 0;
+BA_ "GenSigSendType" SG_ 850 VCU_Livecounter_0x352 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_CompPosRelSta 0;
+BA_ "GenSigSendType" SG_ 533 VCU_CompPosRelSta 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_CompNegRelSta 0;
+BA_ "GenSigSendType" SG_ 533 VCU_CompNegRelSta 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_AC_HVSysERR 0;
+BA_ "GenSigSendType" SG_ 533 VCU_AC_HVSysERR 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_LVElecSysErr 0;
+BA_ "GenSigSendType" SG_ 533 VCU_LVElecSysErr 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_CoolingFailWarn 0;
+BA_ "GenSigSendType" SG_ 533 VCU_CoolingFailWarn 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_IPUErr 0;
+BA_ "GenSigSendType" SG_ 533 VCU_IPUErr 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_VacuupPumpControlRelay 0;
+BA_ "GenSigSendType" SG_ 533 VCU_VacuupPumpControlRelay 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_PTC1RelSta 0;
+BA_ "GenSigSendType" SG_ 533 VCU_PTC1RelSta 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_PTC2RelSta 0;
+BA_ "GenSigSendType" SG_ 533 VCU_PTC2RelSta 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_HighpowerVoltage 0;
+BA_ "GenSigSendType" SG_ 533 VCU_HighpowerVoltage 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_AcChrgAwake_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_AcChrgAwake_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_DcChrgAwake_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_DcChrgAwake_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_MainRelay_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_MainRelay_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_AwakeMcu_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_AwakeMcu_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_AwakeBms_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_AwakeBms_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_AwakeObc_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_AwakeObc_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_WaterPumpRelay_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_WaterPumpRelay_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_FanRelay_PinSts 0;
+BA_ "GenSigSendType" SG_ 533 VCU_FanRelay_PinSts 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_WaterPumpPwm 0;
+BA_ "GenSigSendType" SG_ 533 VCU_WaterPumpPwm 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_PowerSupplyVoltag 0;
+BA_ "GenSigSendType" SG_ 533 VCU_PowerSupplyVoltag 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_Checksum_0x215 0;
+BA_ "GenSigSendType" SG_ 533 VCU_Checksum_0x215 0;
+BA_ "GenSigStartValue" SG_ 533 VCU_Livecounter_0x215 0;
+BA_ "GenSigSendType" SG_ 533 VCU_Livecounter_0x215 0;
+BA_ "GenSigInvalidValue" SG_ 307 ACU_CrashOutpSts 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_CrashOutpSts 0;
+BA_ "GenSigSendType" SG_ 307 ACU_CrashOutpSts 0;
+BA_ "GenSigInvalidValue" SG_ 307 ACU_AirbWarnLampSt 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_AirbWarnLampSt 0;
+BA_ "GenSigSendType" SG_ 307 ACU_AirbWarnLampSt 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_SystemSts 0;
+BA_ "GenSigSendType" SG_ 307 ACU_SystemSts 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_GsensorFault 0;
+BA_ "GenSigSendType" SG_ 307 ACU_GsensorFault 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_Checksum_0x133 0;
+BA_ "GenSigSendType" SG_ 307 ACU_Checksum_0x133 0;
+BA_ "GenSigStartValue" SG_ 307 ACU_Livecounter_0x133 0;
+BA_ "GenSigSendType" SG_ 307 ACU_Livecounter_0x133 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_Motspd 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Motspd 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_Crtsts 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Crtsts 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_EASHVILSta 0;
+BA_ "GenSigSendType" SG_ 545 EAS_EASHVILSta 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_IPMtemp 40;
+BA_ "GenSigSendType" SG_ 545 EAS_IPMtemp 0;
+BA_ "GenSigInvalidValue" SG_ 545 EAS_Ctrlrsts 255;
+BA_ "GenSigStartValue" SG_ 545 EAS_Ctrlrsts 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Ctrlrsts 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_Crtpwr 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Crtpwr 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_Ctrlrcrt 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Ctrlrcrt 0;
+BA_ "GenSigStartValue" SG_ 545 EAS_Ctrlrvolt 0;
+BA_ "GenSigSendType" SG_ 545 EAS_Ctrlrvolt 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_PumpState 0;
+BA_ "GenSigSendType" SG_ 592 VCU_PumpState 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_accmenable 0;
+BA_ "GenSigSendType" SG_ 592 VCU_accmenable 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_EmergencyBrake 0;
+BA_ "GenSigSendType" SG_ 592 VCU_EmergencyBrake 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_enable_EPS 0;
+BA_ "GenSigSendType" SG_ 592 VCU_enable_EPS 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_PTCenable 0;
+BA_ "GenSigSendType" SG_ 592 VCU_PTCenable 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_CLTCRemaRangeVd 0;
+BA_ "GenSigSendType" SG_ 592 VCU_CLTCRemaRangeVd 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_ActualRemaRangeVd 0;
+BA_ "GenSigSendType" SG_ 592 VCU_ActualRemaRangeVd 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_MidDoorAjarStatus 0;
+BA_ "GenSigSendType" SG_ 592 VCU_MidDoorAjarStatus 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_VehicleSpd 0;
+BA_ "GenSigSendType" SG_ 592 VCU_VehicleSpd 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_ActualRemaRange 0;
+BA_ "GenSigSendType" SG_ 592 VCU_ActualRemaRange 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_CLTCRemaRange 0;
+BA_ "GenSigSendType" SG_ 592 VCU_CLTCRemaRange 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_Checksum_0x250 0;
+BA_ "GenSigSendType" SG_ 592 VCU_Checksum_0x250 0;
+BA_ "GenSigStartValue" SG_ 592 VCU_Livecounter_0x250 0;
+BA_ "GenSigSendType" SG_ 592 VCU_Livecounter_0x250 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_BlowerFailure 3;
+BA_ "GenSigStartValue" SG_ 563 AC_BlowerFailure 0;
+BA_ "GenSigSendType" SG_ 563 AC_BlowerFailure 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_UnderVoltage_Protection 3;
+BA_ "GenSigStartValue" SG_ 563 AC_UnderVoltage_Protection 0;
+BA_ "GenSigSendType" SG_ 563 AC_UnderVoltage_Protection 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_OverVoltage_Protection 3;
+BA_ "GenSigStartValue" SG_ 563 AC_OverVoltage_Protection 0;
+BA_ "GenSigSendType" SG_ 563 AC_OverVoltage_Protection 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_EvaporatortempFailure 3;
+BA_ "GenSigStartValue" SG_ 563 AC_EvaporatortempFailure 0;
+BA_ "GenSigSendType" SG_ 563 AC_EvaporatortempFailure 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_PTCtempFailure 3;
+BA_ "GenSigStartValue" SG_ 563 AC_PTCtempFailure 0;
+BA_ "GenSigSendType" SG_ 563 AC_PTCtempFailure 0;
+BA_ "GenSigStartValue" SG_ 563 AC_PTC_OverHeat 0;
+BA_ "GenSigSendType" SG_ 563 AC_PTC_OverHeat 0;
+BA_ "GenSigStartValue" SG_ 563 AC_FaultStatus 0;
+BA_ "GenSigSendType" SG_ 563 AC_FaultStatus 0;
+BA_ "GenSigStartValue" SG_ 563 AC_ChillerValCmd 0;
+BA_ "GenSigSendType" SG_ 563 AC_ChillerValCmd 0;
+BA_ "GenSigInvalidValue" SG_ 563 AC_AIRdistributionModeFailure 3;
+BA_ "GenSigStartValue" SG_ 563 AC_AIRdistributionModeFailure 0;
+BA_ "GenSigSendType" SG_ 563 AC_AIRdistributionModeFailure 0;
+BA_ "GenSigStartValue" SG_ 563 AC_EAS_SpeedREQ 0;
+BA_ "GenSigSendType" SG_ 563 AC_EAS_SpeedREQ 0;
+BA_ "GenSigStartValue" SG_ 563 TMS_DrvModBatColFlg 0;
+BA_ "GenSigSendType" SG_ 563 TMS_DrvModBatColFlg 0;
+BA_ "GenSigStartValue" SG_ 563 TMS_ChgModBatColFlg 0;
+BA_ "GenSigSendType" SG_ 563 TMS_ChgModBatColFlg 0;
+BA_ "GenSigStartValue" SG_ 563 TMS_DrvModBatHeatFlg 0;
+BA_ "GenSigSendType" SG_ 563 TMS_DrvModBatHeatFlg 0;
+BA_ "GenSigStartValue" SG_ 563 TMS_ChgModBatHeatFlg 0;
+BA_ "GenSigSendType" SG_ 563 TMS_ChgModBatHeatFlg 0;
+BA_ "GenSigStartValue" SG_ 563 AC_PressSwtichState 0;
+BA_ "GenSigSendType" SG_ 563 AC_PressSwtichState 0;
+BA_ "GenSigStartValue" SG_ 563 AC_PTCP_PowerREQ 0;
+BA_ "GenSigSendType" SG_ 563 AC_PTCP_PowerREQ 0;
+BA_ "GenSigStartValue" SG_ 563 AC_WPTC_Power_Request 0;
+BA_ "GenSigSendType" SG_ 563 AC_WPTC_Power_Request 0;
+BA_ "GenSigStartValue" SG_ 563 AC_WPTC_Enable 0;
+BA_ "GenSigSendType" SG_ 563 AC_WPTC_Enable 0;
+BA_ "GenSigStartValue" SG_ 563 AC_HVACValCmd 0;
+BA_ "GenSigSendType" SG_ 563 AC_HVACValCmd 0;
+BA_ "GenSigStartValue" SG_ 563 AC_BatPumpSpdCmd 0;
+BA_ "GenSigSendType" SG_ 563 AC_BatPumpSpdCmd 0;
+BA_ "GenSigStartValue" SG_ 563 TMS_AccmEnable 0;
+BA_ "GenSigSendType" SG_ 563 TMS_AccmEnable 0;
+BA_ "GenSigStartValue" SG_ 563 AC_Checksum_0x233 0;
+BA_ "GenSigSendType" SG_ 563 AC_Checksum_0x233 0;
+BA_ "GenSigStartValue" SG_ 563 AC_Livecounter_0x233 0;
+BA_ "GenSigSendType" SG_ 563 AC_Livecounter_0x233 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_HV_Voltage 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_HV_Voltage 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_HV_Current 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_HV_Current 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_WaterTemp 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_WaterTemp 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_PCB_Temp 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_PCB_Temp 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_PTB_Dutyratio 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_PTB_Dutyratio 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_WorkState 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_WorkState 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_Bit_Defect_A 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_Bit_Defect_A 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_Bit_Defect_B 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_Bit_Defect_B 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_Bit_Defect_C 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_Bit_Defect_C 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_Checksum_0x50A 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_Checksum_0x50A 0;
+BA_ "GenSigStartValue" SG_ 1290 WPTC_Livecounter_0x50A 0;
+BA_ "GenSigSendType" SG_ 1290 WPTC_Livecounter_0x50A 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_FaultStatus 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_FaultStatus 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Temp_Sensor_Error 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Temp_Sensor_Error 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Overtemp_Protect 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Overtemp_Protect 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_HV_Indicate 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_HV_Indicate 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_External_Battery_Fault 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_External_Battery_Fault 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Shortcircuit_Test 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Shortcircuit_Test 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Current_Sensor_Fault 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Current_Sensor_Fault 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Can_Error_Indicate 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Can_Error_Indicate 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Can_response_Test 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Can_response_Test 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_OverCurrent_Protect 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_OverCurrent_Protect 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Unintended_Heating_Fault 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Unintended_Heating_Fault 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Checksum_0x52A 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Checksum_0x52A 0;
+BA_ "GenSigStartValue" SG_ 1322 WPTC_Livecounter_0x52A 0;
+BA_ "GenSigSendType" SG_ 1322 WPTC_Livecounter_0x52A 0;
+BA_ "GenSigStartValue" SG_ 1552 VCU_Sofeware_num 0;
+BA_ "GenSigSendType" SG_ 1552 VCU_Sofeware_num 0;
+BA_ "GenSigStartValue" SG_ 1552 VCU_Hardware_num 0;
+BA_ "GenSigSendType" SG_ 1552 VCU_Hardware_num 0;
+BA_ "GenSigStartValue" SG_ 1552 VCU_Year 0;
+BA_ "GenSigSendType" SG_ 1552 VCU_Year 0;
+BA_ "GenSigStartValue" SG_ 1552 VCU_Month 0;
+BA_ "GenSigSendType" SG_ 1552 VCU_Month 0;
+BA_ "GenSigStartValue" SG_ 1552 VCU_Day 0;
+BA_ "GenSigSendType" SG_ 1552 VCU_Day 0;
+BA_ "GenSigStartValue" SG_ 562 AC_FrontDefrostState 0;
+BA_ "GenSigSendType" SG_ 562 AC_FrontDefrostState 0;
+BA_ "GenSigStartValue" SG_ 562 AC_FreshReciState 0;
+BA_ "GenSigSendType" SG_ 562 AC_FreshReciState 0;
+BA_ "GenSigStartValue" SG_ 562 AC_FanReq 0;
+BA_ "GenSigSendType" SG_ 562 AC_FanReq 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_BlowerLevel 15;
+BA_ "GenSigStartValue" SG_ 562 AC_BlowerLevel 0;
+BA_ "GenSigSendType" SG_ 562 AC_BlowerLevel 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_ACstate 3;
+BA_ "GenSigStartValue" SG_ 562 AC_ACstate 0;
+BA_ "GenSigSendType" SG_ 562 AC_ACstate 0;
+BA_ "GenSigStartValue" SG_ 562 AC_AIRdistributionMode 0;
+BA_ "GenSigSendType" SG_ 562 AC_AIRdistributionMode 0;
+BA_ "GenSigStartValue" SG_ 562 AC_HAVCState 0;
+BA_ "GenSigSendType" SG_ 562 AC_HAVCState 0;
+BA_ "GenSigStartValue" SG_ 562 AC_HeatState 0;
+BA_ "GenSigSendType" SG_ 562 AC_HeatState 0;
+BA_ "GenSigStartValue" SG_ 562 AC_LeftSetTemperature 0;
+BA_ "GenSigSendType" SG_ 562 AC_LeftSetTemperature 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_Fan_PWM 255;
+BA_ "GenSigStartValue" SG_ 562 AC_Fan_PWM 0;
+BA_ "GenSigSendType" SG_ 562 AC_Fan_PWM 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_Fan_FeedBackVoltage 255;
+BA_ "GenSigStartValue" SG_ 562 AC_Fan_FeedBackVoltage 0;
+BA_ "GenSigSendType" SG_ 562 AC_Fan_FeedBackVoltage 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_EvaporatorTemp 255;
+BA_ "GenSigStartValue" SG_ 562 AC_EvaporatorTemp 120;
+BA_ "GenSigSendType" SG_ 562 AC_EvaporatorTemp 0;
+BA_ "GenSigInvalidValue" SG_ 562 AC_PTCtemp 2047;
+BA_ "GenSigStartValue" SG_ 562 AC_PTCtemp 120;
+BA_ "GenSigSendType" SG_ 562 AC_PTCtemp 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_HazardLightStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_HazardLightStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_TurnIndcrLe 0;
+BA_ "GenSigSendType" SG_ 816 BCM_TurnIndcrLe 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_TurnIndcrRi 0;
+BA_ "GenSigSendType" SG_ 816 BCM_TurnIndcrRi 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_LowBeamStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_LowBeamStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_HighBeamStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_HighBeamStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_PositionLightStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_PositionLightStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_RearFogLightStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_RearFogLightStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_FLDoorAjarStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_FLDoorAjarStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_FRDoorAjarStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_FRDoorAjarStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_RRDoorAjarStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_RRDoorAjarStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_RLDoorAjarStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_RLDoorAjarStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_AjarSta_Trunk 0;
+BA_ "GenSigSendType" SG_ 816 BCM_AjarSta_Trunk 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_HazardWarningLightSwSig 0;
+BA_ "GenSigSendType" SG_ 816 BCM_HazardWarningLightSwSig 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_PositionLightWarning 0;
+BA_ "GenSigSendType" SG_ 816 BCM_PositionLightWarning 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_DTCFaultStatus 0;
+BA_ "GenSigSendType" SG_ 816 BCM_DTCFaultStatus 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_CCM_OpenDoorWarnFeed 0;
+BA_ "GenSigSendType" SG_ 816 BCM_CCM_OpenDoorWarnFeed 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_PowerSts 0;
+BA_ "GenSigSendType" SG_ 816 BCM_PowerSts 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_TrClsSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_TrClsSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_AutoLightSetReq 0;
+BA_ "GenSigSendType" SG_ 816 BCM_AutoLightSetReq 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_InteriorlightSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_InteriorlightSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_BrakelightSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_BrakelightSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_ReversinglightSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_ReversinglightSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_DrivelockSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_DrivelockSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_VehAlrmSysSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_VehAlrmSysSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_AutoUnlockAck 0;
+BA_ "GenSigSendType" SG_ 816 BCM_AutoUnlockAck 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_AutoLockAck 0;
+BA_ "GenSigSendType" SG_ 816 BCM_AutoLockAck 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_ParkUnLockAck 0;
+BA_ "GenSigSendType" SG_ 816 BCM_ParkUnLockAck 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_LeftMirrorSet_Ack 0;
+BA_ "GenSigSendType" SG_ 816 BCM_LeftMirrorSet_Ack 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_RightMirrorSet_Ack 0;
+BA_ "GenSigSendType" SG_ 816 BCM_RightMirrorSet_Ack 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_RemoteCarSearchSt 0;
+BA_ "GenSigSendType" SG_ 816 BCM_RemoteCarSearchSt 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_WiperStopPosSta 0;
+BA_ "GenSigSendType" SG_ 816 BCM_WiperStopPosSta 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_BassHornReq 0;
+BA_ "GenSigSendType" SG_ 816 BCM_BassHornReq 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_FrntWshrSwSig 0;
+BA_ "GenSigSendType" SG_ 816 BCM_FrntWshrSwSig 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_LightIntensity 0;
+BA_ "GenSigSendType" SG_ 816 BCM_LightIntensity 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_TurnngLiSwSig 0;
+BA_ "GenSigSendType" SG_ 816 BCM_TurnngLiSwSig 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_LightSwSig 0;
+BA_ "GenSigSendType" SG_ 816 BCM_LightSwSig 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_HighBeamSwSig 0;
+BA_ "GenSigSendType" SG_ 816 BCM_HighBeamSwSig 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_AlrmHornreq 0;
+BA_ "GenSigSendType" SG_ 816 BCM_AlrmHornreq 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_FrontWashSts 0;
+BA_ "GenSigSendType" SG_ 816 BCM_FrontWashSts 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_Checksum_0x330 0;
+BA_ "GenSigSendType" SG_ 816 BCM_Checksum_0x330 0;
+BA_ "GenSigStartValue" SG_ 816 BCM_Livecounter_0x330 0;
+BA_ "GenSigSendType" SG_ 816 BCM_Livecounter_0x330 0;
+BA_ "GenSigInvalidValue" SG_ 784 CCM_ACkey 3;
+BA_ "GenSigStartValue" SG_ 784 CCM_ACkey 0;
+BA_ "GenSigSendType" SG_ 784 CCM_ACkey 0;
+BA_ "GenSigInvalidValue" SG_ 784 CCM_FrontDefrostKey 3;
+BA_ "GenSigStartValue" SG_ 784 CCM_FrontDefrostKey 0;
+BA_ "GenSigSendType" SG_ 784 CCM_FrontDefrostKey 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_FreshReciKey 0;
+BA_ "GenSigSendType" SG_ 784 CCM_FreshReciKey 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_AC_HAVCState 0;
+BA_ "GenSigSendType" SG_ 784 CCM_AC_HAVCState 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_BlowerLevel 0;
+BA_ "GenSigSendType" SG_ 784 CCM_BlowerLevel 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_ESCoffReq 0;
+BA_ "GenSigSendType" SG_ 784 CCM_ESCoffReq 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_HDCReq 0;
+BA_ "GenSigSendType" SG_ 784 CCM_HDCReq 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_AIRDistributionModeReq 0;
+BA_ "GenSigSendType" SG_ 784 CCM_AIRDistributionModeReq 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_LeftSetTemp 0;
+BA_ "GenSigSendType" SG_ 784 CCM_LeftSetTemp 0;
+BA_ "GenSigInvalidValue" SG_ 784 CCM_HeatKey 3;
+BA_ "GenSigStartValue" SG_ 784 CCM_HeatKey 0;
+BA_ "GenSigSendType" SG_ 784 CCM_HeatKey 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_AVASSET 1;
+BA_ "GenSigSendType" SG_ 784 CCM_AVASSET 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_VehicleSpd_Dsp 0;
+BA_ "GenSigSendType" SG_ 784 CCM_VehicleSpd_Dsp 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_Checksum_0x310 0;
+BA_ "GenSigSendType" SG_ 784 CCM_Checksum_0x310 0;
+BA_ "GenSigStartValue" SG_ 784 CCM_Livecounter_0x310 0;
+BA_ "GenSigSendType" SG_ 784 CCM_Livecounter_0x310 0;
+BA_ "GenSigStartValue" SG_ 1568 BMS_Hardwareversion 0;
+BA_ "GenSigSendType" SG_ 1568 BMS_Hardwareversion 0;
+BA_ "GenSigStartValue" SG_ 1568 BMS_Softwareversion 0;
+BA_ "GenSigSendType" SG_ 1568 BMS_Softwareversion 0;
+BA_ "GenSigStartValue" SG_ 1392 B2V_V_FrameNo 1;
+BA_ "GenSigSendType" SG_ 1392 B2V_V_FrameNo 0;
+BA_ "GenSigStartValue" SG_ 1392 B2V_V_Cell_VoltN1 0;
+BA_ "GenSigSendType" SG_ 1392 B2V_V_Cell_VoltN1 0;
+BA_ "GenSigStartValue" SG_ 1392 B2V_V_Cell_VoltN2 0;
+BA_ "GenSigSendType" SG_ 1392 B2V_V_Cell_VoltN2 0;
+BA_ "GenSigStartValue" SG_ 1392 B2V_V_Cell_VoltN3 0;
+BA_ "GenSigSendType" SG_ 1392 B2V_V_Cell_VoltN3 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_FrameNo 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_FrameNo 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_FrameNo 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN1 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN1 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN1 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN2 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN2 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN2 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN3 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN3 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN3 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN4 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN4 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN4 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN5 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN5 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN5 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN6 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN6 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN6 0;
+BA_ "GenSigInvalidValue" SG_ 1408 B2V_T_Cell_TempN7 255;
+BA_ "GenSigStartValue" SG_ 1408 B2V_T_Cell_TempN7 0;
+BA_ "GenSigSendType" SG_ 1408 B2V_T_Cell_TempN7 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_FrameNo 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_FrameNo 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCodeLength 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCodeLength 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_1_7_13_19 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_1_7_13_19 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_2_8_14_20 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_2_8_14_20 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_3_9_15_21 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_3_9_15_21 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_4_10_16_22 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_4_10_16_22 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_5_11_17_23 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_5_11_17_23 0;
+BA_ "GenSigStartValue" SG_ 1424 B2V_GBSN_SysCode_6_12_18_24 0;
+BA_ "GenSigSendType" SG_ 1424 B2V_GBSN_SysCode_6_12_18_24 0;
+BA_ "GenSigInvalidValue" SG_ 1633 VCU_Work_Req 0;
+BA_ "GenSigStartValue" SG_ 1633 VCU_Work_Req 0;
+BA_ "GenSigSendType" SG_ 1633 VCU_Work_Req 0;
+BA_ "GenSigStartValue" SG_ 1633 VCU_Checksum_0x661 0;
+BA_ "GenSigSendType" SG_ 1633 VCU_Checksum_0x661 0;
+BA_ "GenSigStartValue" SG_ 1633 VCU_Livecounter_0x661 0;
+BA_ "GenSigSendType" SG_ 1633 VCU_Livecounter_0x661 0;
+BA_ "GenSigStartValue" SG_ 1644 STR_Work_Req 0;
+BA_ "GenSigSendType" SG_ 1644 STR_Work_Req 0;
+BA_ "GenSigStartValue" SG_ 1644 CCM_NM_bit 0;
+BA_ "GenSigSendType" SG_ 1644 CCM_NM_bit 0;
+BA_ "GenSigStartValue" SG_ 1644 CCM_Checksum_0x66C 0;
+BA_ "GenSigSendType" SG_ 1644 CCM_Checksum_0x66C 0;
+BA_ "GenSigStartValue" SG_ 1644 CCM_Livecounter_0x66C 0;
+BA_ "GenSigSendType" SG_ 1644 CCM_Livecounter_0x66C 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Time_Status 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Time_Status 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Year 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Year 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Month 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Month 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Day 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Day 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Hour 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Hour 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Minute 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Minute 0;
+BA_ "GenSigStartValue" SG_ 1584 Tbox_Second 0;
+BA_ "GenSigSendType" SG_ 1584 Tbox_Second 0;
+BA_ "GenSigStartValue" SG_ 1368 CCM_SOC_Sofeware_num 0;
+BA_ "GenSigSendType" SG_ 1368 CCM_SOC_Sofeware_num 0;
+BA_ "GenSigStartValue" SG_ 1368 CCM_SOC_Hardware_num 0;
+BA_ "GenSigSendType" SG_ 1368 CCM_SOC_Hardware_num 0;
+BA_ "GenSigStartValue" SG_ 1368 CCM_MCU_Sofeware_num 0;
+BA_ "GenSigSendType" SG_ 1368 CCM_MCU_Sofeware_num 0;
+BA_ "GenSigStartValue" SG_ 1368 CCM_MCU_Hardware_num 0;
+BA_ "GenSigSendType" SG_ 1368 CCM_MCU_Hardware_num 0;
+BA_ "GenSigStartValue" SG_ 787 BMS_Batterysoc_Virtual 0;
+BA_ "GenSigSendType" SG_ 787 BMS_Batterysoc_Virtual 0;
+BA_ "GenSigStartValue" SG_ 787 BMS_SingleChrgEnergy 0;
+BA_ "GenSigSendType" SG_ 787 BMS_SingleChrgEnergy 0;
+BA_ "GenSigStartValue" SG_ 787 BMS_Checksum_0x513 0;
+BA_ "GenSigSendType" SG_ 787 BMS_Checksum_0x513 0;
+BA_ "GenSigStartValue" SG_ 787 BMS_Livecounter_0x513 0;
+BA_ "GenSigSendType" SG_ 787 BMS_Livecounter_0x513 0;
+BA_ "GenSigStartValue" SG_ 788 BMS_BattInfo4_DCChargReqCurr 0;
+BA_ "GenSigSendType" SG_ 788 BMS_BattInfo4_DCChargReqCurr 0;
+BA_ "GenSigStartValue" SG_ 788 BMS_BattInfo4_DCChargReqVol 0;
+BA_ "GenSigSendType" SG_ 788 BMS_BattInfo4_DCChargReqVol 0;
+BA_ "GenSigStartValue" SG_ 788 BMS_BattInfo4_MachPutCurr 0;
+BA_ "GenSigSendType" SG_ 788 BMS_BattInfo4_MachPutCurr 0;
+BA_ "GenSigStartValue" SG_ 788 BMS_BattInfo4_MachPutVolt 0;
+BA_ "GenSigSendType" SG_ 788 BMS_BattInfo4_MachPutVolt 0;
+BA_ "GenSigStartValue" SG_ 801 WIFI_DEVICE_LOST 0;
+BA_ "GenSigSendType" SG_ 801 WIFI_DEVICE_LOST 0;
+BA_ "GenSigStartValue" SG_ 801 SIM_CARD_NOT_PRESENT 0;
+BA_ "GenSigSendType" SG_ 801 SIM_CARD_NOT_PRESENT 0;
+BA_ "GenSigStartValue" SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_HIGH 0;
+BA_ "GenSigSendType" SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_HIGH 0;
+BA_ "GenSigStartValue" SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_LOW 0;
+BA_ "GenSigSendType" SG_ 801 MAIN_POWER_SUPPLY_VOLTAHE_LOW 0;
+BA_ "GenSigStartValue" SG_ 801 PCB_TEMPERATURE_HIGH 0;
+BA_ "GenSigSendType" SG_ 801 PCB_TEMPERATURE_HIGH 0;
+BA_ "GenSigStartValue" SG_ 801 PCB_TEMPERATURE_LOW 0;
+BA_ "GenSigSendType" SG_ 801 PCB_TEMPERATURE_LOW 0;
+BA_ "GenSigStartValue" SG_ 801 TBOX_CPU_TEMPERATURE_HIGH 0;
+BA_ "GenSigSendType" SG_ 801 TBOX_CPU_TEMPERATURE_HIGH 0;
+BA_ "GenSigStartValue" SG_ 801 TBOX_CPU_TEMPERATURE_LOW 0;
+BA_ "GenSigSendType" SG_ 801 TBOX_CPU_TEMPERATURE_LOW 0;
+BA_ "GenSigStartValue" SG_ 801 DETECT_BACKUP_BATTERY_LOST 0;
+BA_ "GenSigSendType" SG_ 801 DETECT_BACKUP_BATTERY_LOST 0;
+BA_ "GenSigStartValue" SG_ 801 PRIVATE_CAN1_BUS_OFF 0;
+BA_ "GenSigSendType" SG_ 801 PRIVATE_CAN1_BUS_OFF 0;
+BA_ "GenSigStartValue" SG_ 801 PRIVATE_CAN2_BUS_OFF 0;
+BA_ "GenSigSendType" SG_ 801 PRIVATE_CAN2_BUS_OFF 0;
+BA_ "GenSigStartValue" SG_ 801 PRIVATE_CAN3_BUS_OFF 0;
+BA_ "GenSigSendType" SG_ 801 PRIVATE_CAN3_BUS_OFF 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_VCU_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_VCU_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_IPU_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_IPU_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_BMS_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_BMS_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_EAS_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_EAS_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_AC_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_AC_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_BCM_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_BCM_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_DETECTS_ACU_NODE_LOSS 0;
+BA_ "GenSigSendType" SG_ 801 CCM_DETECTS_ACU_NODE_LOSS 0;
+BA_ "GenSigStartValue" SG_ 801 CCM_OTATime 0;
+BA_ "GenSigSendType" SG_ 801 CCM_OTATime 0;
+VAL_ 256 VCU_PtSt 5 "Diagnostic" 4 "Charging or Discharging" 3 "Drive/Remote Drive" 2 "HV Ready" 1 "Standby" 0 "Init/Afterrun";
+VAL_ 256 VCU_DCdischrgPerm 1 "permit" 0 "not permit";
+VAL_ 256 VCU_Hvpower 2 "高压下电" 1 "高压上电" 0 "void";
+VAL_ 256 VCU_Charallow 4 "交流充电不允许" 3 "直流充电不允许" 2 "交流充电允许" 1 "直流充电允许" 0 "void";
+VAL_ 256 VCU_DCDCworkenable 2 "无效" 1 "有效" 0 "void";
+VAL_ 256 VCU_SubHvilStatus 1 "故障" 0 "正常";
+VAL_ 256 VCU_Sleepindicationsignal 1 "Active（休眠）" 0 "Inactive(不休眠)";
+VAL_ 256 VCU_Igon 1 "IG_ON" 0 "OFF";
+VAL_ 256 VCU_OBC_Sleepindicationsignal 1 "Active（休眠）" 0 "Inactive(不休眠)";
+VAL_ 288 BMS_Heatrelaystatus 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 288 BMS_Mainrelaynega_status 4 "无法闭合" 3 "粘连" 2 "闭合" 1 "断开" 0 "初始值";
+VAL_ 288 BMS_Initstatus 3 "初始化失败" 2 "已完成" 1 "未完成" 0 "void";
+VAL_ 288 BMS_HVBattSt 6 "V2V discharging" 5 "DC_Chariging" 4 "AC_Charging" 3 "HV_Ready" 2 "Reserved" 1 "HV_Standby" 0 "Init";
+VAL_ 288 BMS_Batteryfaultstatus 8 "Immediate Open" 7 "Open Request 2（Delay Open）" 6 "Open Request 1 （Delay Open）" 5 "Limp home" 4 "Performance Limited 2" 3 "Performance Limited 1" 2 "reserved" 1 "tiny fault" 0 "No fault";
+VAL_ 288 BMS_CC2status 1 "有效" 0 "无效";
+VAL_ 352 IPU_Mainrelayposistatus 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 352 IPU_Workstatus 3 "充电完成" 2 "恒压充电" 1 "恒流充电" 0 "void";
+VAL_ 369 ABS_EBDFailStatus 1 "Error/Fail" 0 "No error/No Fail";
+VAL_ 369 ABS_ABSFailStatus 1 "Error/Fail" 0 "No error/No Fail";
+VAL_ 369 ABS_NOEVflag 1 "退出能量回收或防抖动功能功能（要求此标志为1时，电机扭矩应在100ms内降到0）" 0 "可以进行能量回收或防抖动功能";
+VAL_ 369 ABS_ABSActiveStatus 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_EBDActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_ESCStatus 3 "Reserved" 2 "Active" 1 "Standby" 0 "Off";
+VAL_ 369 iEHB_ESCFail 1 "Fail" 0 "No Fail";
+VAL_ 369 iEHB_TCSStatus 3 "Reserved" 2 "Active" 1 "Standby" 0 "Off";
+VAL_ 369 iEHB_BTCActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_ETCActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_TCSFail 1 "Fail" 0 "No Fail";
+VAL_ 369 iEHB_ESSActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_ESSFail 1 "Fail" 0 "No Fail";
+VAL_ 369 iEHB_HDCStatus 3 "Reserved" 2 "Active" 1 "Standby" 0 "Off";
+VAL_ 369 iEHB_HDCFail 1 "Fail" 0 "No Fail";
+VAL_ 369 iEHB_HDCClusterDispMSG 7 "Reserved" 6 "Reserved" 5 "Reserved" 4 "The HDC function  exits because the vehicle speed is greater than 60km/h；HDC功能因车速大于60km/h而退出" 3 "The HDC function exits because the temperature of the brake disk is too high；HDC功能因制动盘温度过高退出" 2 "The HDC function fails to be enabled because the temperature of the brake disc is too high；HDC功能因制动盘温度过高而无法开启" 1 "The HDC function cannot be enabled because the vehicle speed is greater than 60km/h；HDC功能因车速大于60km/h而无法开启" 0 "Off";
+VAL_ 369 iEHB_HHCActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_HHCFail 1 "Fail" 0 "No Fail";
+VAL_ 369 iEHB_BrakeWarninglampReq 4 "Red Lamp On" 3 "Red Lamp Flash" 2 "Yellow Lamp On" 1 "Yellow Lamp Flash" 0 "Off";
+VAL_ 369 iEHB_HDClampReq 3 "故障灯点亮" 2 "功能灯常亮" 1 "功能灯闪烁" 0 "Off";
+VAL_ 369 iEHB_ESCOFFlampReq 1 "On（表示关闭ESC功能和TCS功能及其子功能）" 0 "Off";
+VAL_ 369 iEHB_SystemFaultLevel 7 "Level6" 5 "Level5" 4 "Level4" 3 "Level3" 2 "Level2" 1 "Level1" 0 "Normal";
+VAL_ 369 iEHB_BrkLightReq 1 "ON" 0 "OFF";
+VAL_ 369 iEHB_EBAActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_AWBActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_BrakeFluidWarning 2 "Invalid" 1 "Low" 0 "Normal";
+VAL_ 369 iEHB_BBFActive 1 "Active" 0 "Not Active";
+VAL_ 369 iEHB_BBFFail 1 "Fail" 0 "No Fail";
+VAL_ 369 ABS_VehicSpeedvalid 1 "Invalid" 0 "Valid";
+VAL_ 514 MCU_Motoropermode 8 "SpeedCtl" 7 "DisCharge" 6 "PrePowerDown" 5 "Failure" 4 "TrqCtl" 3 "standby" 2 "Precharge" 1 "Ready To Precharge" 0 "Initing";
+VAL_ 515 MCU_MotorState 3 "Void" 2 "发电状态" 1 "电动状态" 0 "待机状态";
+VAL_ 515 MCU_Motor_overheat_warning 1 "报警" 0 "正常";
+VAL_ 515 MCU_IGBT_overheat_warning 1 "报警" 0 "正常";
+VAL_ 805 VCU_BatInWatTempSenFlt 7 "预留" 6 "预留" 5 "预留" 4 "过温" 3 "断路" 2 "对电源短路" 1 "对地短路" 0 "正常";
+VAL_ 805 VCU_BatPumpRly_PinSts 1 "有效" 0 "无效";
+VAL_ 805 VCU_BatPumpFltSts 15 "保留" 14 "保留" 13 "保留" 12 "保留" 11 "保留" 10 "PWM信号线与GND(-)短接故障" 9 "PWM信号线输入占空比小于20%-正常停止" 8 "半堵转" 7 "过温故障" 6 "过流故障；" 5 "过压/欠压故障；" 4 "堵转故障；" 3 "空转故障；" 2 "PWM信号线悬空或与VBAT(+)短接故障；" 1 "PWM信号线输入占空比大于80%-正常全速；" 0 "正常运行；";
+VAL_ 805 VCU_AllowACToEnableWPTC 1 "允许使能" 0 "不允许使能";
+VAL_ 805 VCU_WPTC_ResetRequest 3 "No siganl" 2 "Not defined" 1 "Reset" 0 "No Reset";
+VAL_ 805 VCU_WPTC_EmergencyStop 1 "Shutdown" 0 "No Shutdown";
+VAL_ 805 VCU_WPTC_DiachargeRequest 3 "No siganl" 2 "Not defined" 1 "Discharge" 0 "No Discharge";
+VAL_ 870 VCU_WghtEstValueValid 1 "有效" 0 "无效";
+VAL_ 870 VCU_WghtEstSts 15 "保留" 14 "保留" 13 "保留" 12 "保留" 11 "保留" 10 "预留" 9 "预留" 8 "预留" 7 "严重超载" 6 "超载" 5 "满载" 4 "重载" 3 "中载" 2 "轻载" 1 "空载" 0 "初始值";
+VAL_ 1104 IPU_SmartDCSt 1 "Active" 0 "Not Active";
+VAL_ 1136 IPU_IPUHVILSta 1 "故障" 0 "正常";
+VAL_ 1136 IPU_CCresistancevalue 6 "100Ohm" 5 "220Ohm" 4 "680Ohm" 3 "1500Ohm" 2 "半连接" 1 "无连接";
+VAL_ 1168 IPU_DCDCoperatingmode 4 "二级故障（关闭输出，上报故障）" 3 "一级故障 （仅报警、无特殊操作）" 2 "工作" 1 "待机（初始化完成）" 0 "初始化";
+VAL_ 1169 IPU_DCDC_over_temp 1 "故障（二级）" 0 "正常";
+VAL_ 1312 BMS_Battcooltype 0 "自然冷却";
+VAL_ 1312 BMS_BattType 0 "磷酸铁锂电池";
+VAL_ 1314 BMS_Deltatemp 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Overtemp 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packovervolt 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packudvolt 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packlowsoc 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Cellovervolt 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Celludvolt 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Lowinsres 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Ucellincon 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packovercharge 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packhighsoc 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Packfastchgsoc 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Batsysnotmtc 1 "报警" 0 "正常";
+VAL_ 1314 BMS_HVilfault 1 "报警" 0 "正常";
+VAL_ 1314 BMS_Thermalrunawayalarm 1 "报警" 0 "正常";
+VAL_ 848 VCU_ActualGear 3 "R" 2 "D" 1 "N" 0 "初始值";
+VAL_ 848 VCU_ShiftPosition 4 "错误值" 3 "R" 2 "D" 1 "N" 0 "Home";
+VAL_ 848 VCU_ShifFault 1 "故障" 0 "正常";
+VAL_ 848 VCU_HazardLightCmd 1 "请求" 0 "无请求";
+VAL_ 848 VCU_SwitchGearWarn 4 "充电枪连接，不允许换挡" 3 "车辆未处于行驶状态，不允许换挡" 2 "请踩刹车换挡" 1 "当前车速不允许换挡" 0 "初始值";
+VAL_ 848 VCU_ParkState 2 "错误值" 1 "驻车状态" 0 "未驻车状态";
+VAL_ 848 VCU_ParkFault 1 "故障" 0 "正常";
+VAL_ 848 VCU_BPStatus 2 "错误值" 1 "ON状态" 0 "OFF状态";
+VAL_ 848 VCU_APStatus 101 "错误值" 100 "100%" 1 "1%" 0 "0%";
+VAL_ 848 VCU_DelayMonMode 1 "有效" 0 "无效";
+VAL_ 848 VCU_SinglePedSts 1 "ON" 0 "OFF";
+VAL_ 848 VCU_CreepSts 1 "ON" 0 "OFF";
+VAL_ 848 VCU_LockVehWarn 1 "提示“车已锁， 请联系客服”！" 0 "无提示";
+VAL_ 848 VCU_BrkLampCtrCmd 1 "ON" 0 "OFF";
+VAL_ 848 VCU_APFault 1 "故障" 0 "正常";
+VAL_ 848 VCU_BPFault 1 "故障" 0 "正常";
+VAL_ 848 VCU_CompExhPresSenFlt 7 "预留" 6 "预留" 5 "预留" 4 "过温" 3 "断路" 2 "对电源短路" 1 "对地短路" 0 "正常";
+VAL_ 848 VCU_BrkPdlPos 255 "错误值" 250 "100%" 0 "0%";
+VAL_ 849 VCU_PtRdy 1 "TRUE" 0 "FALSE";
+VAL_ 849 VCU_ChrgCnctrSts 4 "Error (AC and DC gun connected）" 3 "DC gun connected" 2 "AC gun connected" 1 "AC gun half connected" 0 "No connector";
+VAL_ 849 VCU_ChrgSts 5 "charging error" 4 "charging completed" 3 "DC charging" 2 "AC charging" 1 "not charging/discharging" 0 "Init";
+VAL_ 849 VCU_ChrgSocTarSp 255 "SNA/Fault" 254 "Init";
+VAL_ 849 VCU_SmartDCReq 1 "Request" 0 "No Request";
+VAL_ 849 VCU_Braking_Remind 1 "有提醒" 0 "无提醒";
+VAL_ 849 VCU_DcChrgRlyAuxilCntacSts 1 "闭合" 0 "断开";
+VAL_ 849 VCU_AVERAGE_ENERGY_CONSUM_VD 1 "无效" 0 "有效";
+VAL_ 849 VCU_DcChrgRlySts 3 "无法闭合" 2 "粘连" 1 "闭合" 0 "断开";
+VAL_ 849 VCU_DisChrgSts 2 "V2V discharging error" 1 "V2V discharging" 0 "Init";
+VAL_ 849 VCU_INSTANT_ENERGY_CONSUM_VD 1 "无效" 0 "有效";
+VAL_ 849 VCU_ChragingModeSp 3 "Reserved" 2 "预约充电开启" 1 "预约充电关闭（立即充电）" 0 "No Request";
+VAL_ 851 CCM_VehTarSoc 255 "SNA/Fault" 254 "Init";
+VAL_ 851 CCM_DriveModeReq 3 "ECO" 2 "Normal" 1 "SPORT" 0 "初始值";
+VAL_ 851 CCM_DriverBuckleStatus 3 "预留" 2 "错误值" 1 "指示灯点亮" 0 "指示灯熄灭";
+VAL_ 851 CCM_RechrgnLvReq 3 "Reserved" 2 "Reserved" 1 "HV active request" 0 "no HV active request";
+VAL_ 851 OTA_Model 1 "OTA模式" 0 "非OTA模式";
+VAL_ 851 CCM_BattMaintainCtrCmd 1 "请求维护" 0 "不请求维护";
+VAL_ 851 CCM_ChargingConditions 1 "不判断充电条件" 0 "判断充电条件";
+VAL_ 851 CCM_SpeedLimitLevel 3 "三级限速" 2 "二级限速" 1 "一级限速" 0 "无限速";
+VAL_ 851 CCM_Version 1 "锁车版本" 0 "非锁车版本";
+VAL_ 851 CCM_OperatLicence 1 "禁止运营" 0 "允许运营";
+VAL_ 851 CCM_BCM_OpenDoorWarnSet 1 "ON" 0 "OFF";
+VAL_ 851 CCM_StopPwrCmd 1 "动力阻断" 0 "正常";
+VAL_ 851 CCM_BattMaintainSts 3 "维护完成" 2 "维护失败" 1 "维护中" 0 "默认值";
+VAL_ 852 CCM_ChragingMode 3 "Reserved" 2 "预约充电开启" 1 "预约充电关闭（立即充电）" 0 "No Request";
+VAL_ 852 CCM_ChargingRequest 3 "Reserved" 2 "开启充电" 1 "结束充电" 0 "No Request";
+VAL_ 852 CCM_RemtCtrlFlag 2 "ON（VCU判断上高压、AC运行）" 1 "OFF（VCU判断下高压、AC关闭）" 0 "no request";
+VAL_ 852 CCM_TPMSLearningValid 1 "Request to learn" 0 "No request to learn";
+VAL_ 852 CCM_VCVForbidSts 1 "禁止VCV放电功能" 0 "允许VCV放电功能";
+VAL_ 852 CCM_EnergyRecovLevelCmd 255 "错误值" 250 "100%" 0 "0%";
+VAL_ 852 CCM_SinglePedCtrCmd 1 "ON" 0 "OFF";
+VAL_ 852 CCM_CreepCtrCmd 1 "ON" 0 "OFF";
+VAL_ 852 CCM_RemaRangeDispVd 1 "无效" 0 "有效";
+VAL_ 850 VCU_EASInsSta 1 "故障" 0 "正常";
+VAL_ 850 VCU_CANTimeout_Fault 1 "故障" 0 "正常";
+VAL_ 850 VCU_LowSocWarn 2 "低电量二级提示" 1 "低电量一级提示" 0 "正常";
+VAL_ 850 VCU_VCVForbidStsFb 1 "VCV功能关闭" 0 "VCV功能开启";
+VAL_ 850 VCU_DriveMode 3 "ECO" 2 "Normal" 1 "SPORT" 0 "初始值";
+VAL_ 850 VCU_StopPwrCmdFd 1 "动力阻断" 0 "正常";
+VAL_ 850 VCU_VehUnableDriWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_BrakSysWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_12VChargingFailWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_ACChargingFailWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_DCChargingFailWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_DCDischargingFailWarn 1 "提示" 0 "无提示";
+VAL_ 850 VCU_FAULTLEVEL 3 "三级故障（禁止输出）" 2 "二级故障（限制输出）" 1 "一级故障（报警）" 0 "无故障";
+VAL_ 850 VCU_MotWaterPumpStatus 15 "保留" 14 "保留" 13 "保留" 12 "保留" 11 "保留" 10 "PWM信号线与GND(-)短接故障" 9 "PWM信号线输入占空比小于20%-正常停止" 8 "半堵转" 7 "过温故障" 6 "过流故障；" 5 "过压/欠压故障；" 4 "堵转故障；" 3 "空转故障；" 2 "PWM信号线悬空或与VBAT(+)短接故障；" 1 "PWM信号线输入占空比大于80%-正常全速；" 0 "正常运行；";
+VAL_ 850 VCU_VacumPumpFault 1 "故障" 0 "正常";
+VAL_ 850 VCU_BrkLiquidLevel_Low 1 "故障" 0 "正常";
+VAL_ 850 VCU_HVBattErr 1 "故障" 0 "正常";
+VAL_ 850 VCU_MCUErr 1 "故障" 0 "正常";
+VAL_ 850 VCU_DrivePwrLim 1 "limit" 0 "no limit";
+VAL_ 850 VCU_FaultTreatLevel 15 "预留" 14 "预留" 13 "预留" 12 "预留" 11 "预留" 10 "预留" 9 "紧急下高压故障" 8 "停车下高压故障" 7 "立即零扭矩故障" 6 "可控零扭矩故障" 5 "主动限速故障3" 4 "主动限速故障2" 3 "主动限速故障1" 2 "被动限功率故障" 1 "轻微故障" 0 "无故障";
+VAL_ 850 VCU_StopPwrStaFd 1 "动力阻断" 0 "正常";
+VAL_ 850 VCU_ChargingConditions 1 "未判断充电条件" 0 "已判断充电条件";
+VAL_ 850 VCU_SpeedLimitLevel 3 "三级限速" 2 "二级限速" 1 "一级限速" 0 "无限速";
+VAL_ 850 VCU_Version 1 "锁车版本" 0 "非锁车版本";
+VAL_ 850 VCU_OperatLicence 1 "禁止运营模式" 0 "允许运营模式";
+VAL_ 850 VCU_HvacSoleVal_PinSts 1 "有效" 0 "无效";
+VAL_ 850 VCU_HvacSoleValFlt 7 "预留" 6 "预留" 5 "预留" 4 "过温" 3 "断路" 2 "对电源短路" 1 "对地短路" 0 "正常";
+VAL_ 850 VCU_ChillerSoleVal_PinSts 1 "有效" 0 "无效";
+VAL_ 850 VCU_ChillerSoleValFlt 7 "预留" 6 "预留" 5 "预留" 4 "过温" 3 "断路" 2 "对电源短路" 1 "对地短路" 0 "正常";
+VAL_ 533 VCU_CompPosRelSta 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 533 VCU_CompNegRelSta 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 533 VCU_AC_HVSysERR 1 "故障" 0 "正常";
+VAL_ 533 VCU_LVElecSysErr 1 "故障" 0 "正常";
+VAL_ 533 VCU_CoolingFailWarn 1 "故障" 0 "正常";
+VAL_ 533 VCU_IPUErr 1 "故障" 0 "正常";
+VAL_ 533 VCU_VacuupPumpControlRelay 3 "Reserved" 2 "Invalid" 1 "Colse" 0 "Open";
+VAL_ 533 VCU_PTC1RelSta 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 533 VCU_PTC2RelSta 4 "无法闭合" 3 "粘连" 2 "断开" 1 "闭合" 0 "初始化";
+VAL_ 533 VCU_AcChrgAwake_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_DcChrgAwake_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_MainRelay_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_AwakeMcu_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_AwakeBms_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_AwakeObc_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_WaterPumpRelay_PinSts 1 "有效" 0 "无效";
+VAL_ 533 VCU_FanRelay_PinSts 1 "有效" 0 "无效";
+VAL_ 307 ACU_CrashOutpSts 1 "Crash happen" 0 "no crash";
+VAL_ 307 ACU_AirbWarnLampSt 3 "Reserved" 2 "自检中" 1 "Airbag warning Lamp on" 0 "Airbag warning Lamp off";
+VAL_ 307 ACU_SystemSts 3 "Fault" 2 "Running" 1 "Standby" 0 "Initialize";
+VAL_ 307 ACU_GsensorFault 1 "故障" 0 "正常";
+VAL_ 545 EAS_Crtsts 3 "Reserved" 2 "故障状态" 1 "工作状态" 0 "待机状态";
+VAL_ 545 EAS_EASHVILSta 1 "故障" 0 "正常";
+VAL_ 545 EAS_Ctrlrsts 255 "invalid" 6 "压缩机高压互锁故障" 5 "过温降速" 4 "欠压保护" 3 "ADC故障" 2 "过压保护" 1 "过流保护" 64 "速度异常" 32 "通信故障" 16 "过温保护" 0 "无故障";
+VAL_ 592 VCU_accmenable 1 "Enable" 0 "Disable";
+VAL_ 592 VCU_EmergencyBrake 1 "ON" 0 "OFF";
+VAL_ 592 VCU_enable_EPS 1 "Enable" 0 "Disable";
+VAL_ 592 VCU_PTCenable 1 "Enable" 0 "Disable";
+VAL_ 592 VCU_CLTCRemaRangeVd 1 "无效" 0 "有效";
+VAL_ 592 VCU_ActualRemaRangeVd 1 "无效" 0 "有效";
+VAL_ 592 VCU_MidDoorAjarStatus 1 "Open" 0 "Close";
+VAL_ 563 AC_BlowerFailure 3 "Invalid" 2 "Reserved" 1 "有故障" 0 "无故障";
+VAL_ 563 AC_UnderVoltage_Protection 3 "Invalid" 2 "Reserved" 1 "欠压保护" 0 "无欠压保护";
+VAL_ 563 AC_OverVoltage_Protection 3 "Invalid" 2 "Reserved" 1 "过压保护" 0 "无过压保护";
+VAL_ 563 AC_EvaporatortempFailure 3 "Invalid" 2 "短路故障" 1 "开路故障" 0 "无故障";
+VAL_ 563 AC_PTCtempFailure 3 "Invalid" 2 "短路故障" 1 "开路故障" 0 "无故障";
+VAL_ 563 AC_PTC_OverHeat 2 "二级过温故障" 1 "一级过温故障" 0 "无故障";
+VAL_ 563 AC_FaultStatus 1 "故障" 0 "正常";
+VAL_ 563 AC_ChillerValCmd 1 "Enabled" 0 "Disabled";
+VAL_ 563 AC_AIRdistributionModeFailure 3 "Invalid" 2 "Reserved" 1 "有故障" 0 "无故障";
+VAL_ 563 TMS_DrvModBatColFlg 1 "有效" 0 "无效";
+VAL_ 563 TMS_ChgModBatColFlg 1 "有效" 0 "无效";
+VAL_ 563 TMS_DrvModBatHeatFlg 1 "有效" 0 "无效";
+VAL_ 563 TMS_ChgModBatHeatFlg 1 "有效" 0 "无效";
+VAL_ 563 AC_PressSwtichState 1 "断开" 0 "闭合";
+VAL_ 563 AC_PTCP_PowerREQ 3 "3000W" 2 "2000W" 1 "1000W" 0 "0";
+VAL_ 563 AC_WPTC_Enable 3 "No siganl" 2 "Reserved" 1 "WPTC ON" 0 "WPTC OFF";
+VAL_ 563 AC_HVACValCmd 1 "Enabled" 0 "Disabled";
+VAL_ 563 TMS_AccmEnable 1 "Enabled" 0 "Disabled";
+VAL_ 1290 WPTC_HV_Voltage 255 "No signal";
+VAL_ 1290 WPTC_HV_Current 255 "No signal";
+VAL_ 1290 WPTC_WaterTemp 255 "No signal";
+VAL_ 1290 WPTC_PCB_Temp 255 "No signal";
+VAL_ 1290 WPTC_PTB_Dutyratio 255 "No signal";
+VAL_ 1290 WPTC_WorkState 7 "No signal" 6 "WPTC Not allowed Reset" 5 "WPTC Shorted" 4 "WPTC Shutdown" 3 "WPTC STOP" 2 "WPTC Debug" 1 "WPTC ON" 0 "WPTC OFF";
+VAL_ 1290 WPTC_Bit_Defect_A 1 "error" 0 "No error";
+VAL_ 1290 WPTC_Bit_Defect_B 1 "error" 0 "No error";
+VAL_ 1290 WPTC_Bit_Defect_C 1 "error" 0 "No error";
+VAL_ 1322 WPTC_FaultStatus 3 "三级故障" 2 "二级故障" 1 "一级故障" 0 "正常";
+VAL_ 1322 WPTC_Temp_Sensor_Error 1 "error" 0 "No error";
+VAL_ 1322 WPTC_Overtemp_Protect 1 "error" 0 "No error";
+VAL_ 1322 WPTC_HV_Indicate 1 "error" 0 "No error";
+VAL_ 1322 WPTC_External_Battery_Fault 1 "error" 0 "No error";
+VAL_ 1322 WPTC_Shortcircuit_Test 1 "error" 0 "No error";
+VAL_ 1322 WPTC_Current_Sensor_Fault 31 "No signal" 6 "not  defined" 5 "out of range" 4 "not used" 3 "short to battery" 2 "short to ground" 1 "diagnosis past" 0 "diagnosis ongoing";
+VAL_ 1322 WPTC_Can_Error_Indicate 1 "error" 0 "No error";
+VAL_ 1322 WPTC_Can_response_Test 1 "CAN response timeout" 0 "No error";
+VAL_ 1322 WPTC_OverCurrent_Protect 1 "error" 0 "No error";
+VAL_ 1322 WPTC_Unintended_Heating_Fault 1 "error" 0 "No error";
+VAL_ 562 AC_FrontDefrostState 1 "ON" 0 "OFF";
+VAL_ 562 AC_FreshReciState 3 "Invalid 无效" 2 "Reserved 预留" 1 "Recirculation 内循环" 0 "Fresh 外循环";
+VAL_ 562 AC_FanReq 1 "enable" 0 "disable";
+VAL_ 562 AC_BlowerLevel 20 "Reserved" 19 "Reserved" 18 "Reserved" 17 "Reserved" 16 "Reserved" 15 "Invalid" 9 "Reserved" 8 "Reserved" 7 "Blower Level 7" 6 "Blower Level 6" 5 "Blower Level 5" 4 "Blower Level 4" 3 "Blower Level 3" 2 "Blower Level 2" 1 "Blower Level 1" 0 "OFF";
+VAL_ 562 AC_ACstate 3 "Invalid" 2 "Reserved" 1 "ON" 0 "OFF";
+VAL_ 562 AC_AIRdistributionMode 7 "Invalid 无效" 6 "Reserved 预留" 5 "Reserved 预留" 4 "Screen 吹窗" 3 "Foot Screen 吹脚吹窗" 2 "Foot 吹脚" 1 "Bilevel 吹面吹脚" 0 "Face 吹面";
+VAL_ 562 AC_HAVCState 3 "Invalid" 2 "ON" 1 "OFF" 0 "No Command";
+VAL_ 562 AC_HeatState 1 "ON" 0 "OFF";
+VAL_ 562 AC_LeftSetTemperature 6 "H" 5 "6" 4 "5" 3 "4" 2 "3" 1 "2" 0 "L";
+VAL_ 562 AC_Fan_PWM 255 "Invalid";
+VAL_ 562 AC_Fan_FeedBackVoltage 255 "Invalid";
+VAL_ 562 AC_EvaporatorTemp 255 "Invalid";
+VAL_ 562 AC_PTCtemp 2047 "Invalid";
+VAL_ 816 BCM_HazardLightStatus 1 "ON" 0 "OFF";
+VAL_ 816 BCM_TurnIndcrLe 3 "Reserve" 2 "Error" 1 "ON" 0 "OFF";
+VAL_ 816 BCM_TurnIndcrRi 3 "Reserve" 2 "Error" 1 "ON" 0 "OFF";
+VAL_ 816 BCM_LowBeamStatus 1 "ON" 0 "OFF";
+VAL_ 816 BCM_HighBeamStatus 1 "ON" 0 "OFF";
+VAL_ 816 BCM_PositionLightStatus 1 "ON" 0 "OFF";
+VAL_ 816 BCM_RearFogLightStatus 1 "ON" 0 "OFF";
+VAL_ 816 BCM_FLDoorAjarStatus 1 "Open" 0 "Close";
+VAL_ 816 BCM_FRDoorAjarStatus 1 "Open" 0 "Close";
+VAL_ 816 BCM_RRDoorAjarStatus 1 "Open" 0 "Close";
+VAL_ 816 BCM_RLDoorAjarStatus 1 "Open" 0 "Close";
+VAL_ 816 BCM_AjarSta_Trunk 1 "Open" 0 "Close";
+VAL_ 816 BCM_HazardWarningLightSwSig 1 "ON" 0 "OFF";
+VAL_ 816 BCM_PositionLightWarning 1 "报警" 0 "正常";
+VAL_ 816 BCM_DTCFaultStatus 1 "故障" 0 "正常";
+VAL_ 816 BCM_CCM_OpenDoorWarnFeed 1 "ON" 0 "OFF";
+VAL_ 816 BCM_PowerSts 3 "Start" 2 "ON" 1 "ACC" 0 "OFF";
+VAL_ 816 BCM_TrClsSt 1 "Open" 0 "Close";
+VAL_ 816 BCM_AutoLightSetReq 1 "Open" 0 "Close";
+VAL_ 816 BCM_InteriorlightSt 1 "ON" 0 "OFF";
+VAL_ 816 BCM_BrakelightSt 1 "ON" 0 "OFF";
+VAL_ 816 BCM_ReversinglightSt 1 "ON" 0 "OFF";
+VAL_ 816 BCM_DrivelockSt 1 "Lock" 0 "Unlock";
+VAL_ 816 BCM_VehAlrmSysSt 3 "ALARM" 2 "SET" 1 "PRESET" 0 "UNSET";
+VAL_ 816 BCM_AutoUnlockAck 1 "打开" 0 "关闭";
+VAL_ 816 BCM_AutoLockAck 1 "打开" 0 "关闭";
+VAL_ 816 BCM_ParkUnLockAck 1 "打开" 0 "关闭";
+VAL_ 816 BCM_LeftMirrorSet_Ack 7 "预留" 6 "预留" 5 "预留" 4 "右" 3 "左" 2 "下" 1 "上" 0 "无效";
+VAL_ 816 BCM_RightMirrorSet_Ack 7 "预留" 6 "预留" 5 "预留" 4 "右" 3 "左" 2 "下" 1 "上" 0 "无效";
+VAL_ 816 BCM_RemoteCarSearchSt 3 "Finished" 2 "Executing" 1 "Not allowed" 0 "Invalid";
+VAL_ 816 BCM_WiperStopPosSta 1 "未归位；" 0 "归位状态；";
+VAL_ 816 BCM_BassHornReq 1 "ON" 0 "OFF";
+VAL_ 816 BCM_FrntWshrSwSig 1 "打开" 0 "关闭";
+VAL_ 816 BCM_LightIntensity 1 "白天" 0 "黑夜";
+VAL_ 816 BCM_TurnngLiSwSig 3 "预留；" 2 "右转向；" 1 "左转向；" 0 "关闭；";
+VAL_ 816 BCM_LightSwSig 3 "预留；" 2 "近光灯；" 1 "位置灯；" 0 "关闭；";
+VAL_ 816 BCM_HighBeamSwSig 3 "预留；" 2 "超车灯；" 1 "远光灯；" 0 "关闭；";
+VAL_ 816 BCM_AlrmHornreq 1 "打开" 0 "关闭";
+VAL_ 816 BCM_FrontWashSts 1 "打开" 0 "关闭";
+VAL_ 784 CCM_ACkey 3 "Invalid" 2 "ON" 1 "OFF" 0 "No Command";
+VAL_ 784 CCM_FrontDefrostKey 3 "Invalid" 2 "ON" 1 "OFF" 0 "No Command";
+VAL_ 784 CCM_FreshReciKey 3 "Invalid 无效" 2 "Recirculation 内循环" 1 "Fresh 外循环" 0 "No Command";
+VAL_ 784 CCM_AC_HAVCState 3 "Invalid" 2 "ON" 1 "OFF" 0 "No Command";
+VAL_ 784 CCM_BlowerLevel 15 "Not set" 7 "Blower Level7" 6 "Blower Level6" 5 "Blower Level5" 4 "Blower Level4" 3 "Blower Level3" 2 "Blower Level2" 1 "Blower Level1" 0 "Off";
+VAL_ 784 CCM_ESCoffReq 1 "on" 0 "off";
+VAL_ 784 CCM_HDCReq 1 "on" 0 "off";
+VAL_ 784 CCM_AIRDistributionModeReq 7 "Not set" 6 "Reserved 预留" 5 "Reserved 预留" 4 "Screen 吹窗(Reserved)" 3 "Foot Screen 吹脚吹窗" 2 "Foot 吹脚" 1 "Bilevel 吹面吹脚" 0 "Face 吹面";
+VAL_ 784 CCM_LeftSetTemp 6 "H" 5 "6" 4 "5" 3 "4" 2 "3" 1 "2" 0 "L";
+VAL_ 784 CCM_HeatKey 3 "Invalid" 2 "ON" 1 "OFF" 0 "No Command";
+VAL_ 784 CCM_AVASSET 1 "ON" 0 "OFF";
+VAL_ 1633 VCU_Work_Req 2 "无工作需求" 1 "有工作需求" 0 "初始化";
+VAL_ 1644 STR_Work_Req 2 "无工作需求" 1 "有工作需求" 0 "初始化";
+VAL_ 1644 CCM_NM_bit 2 "睡眠指令" 1 "唤醒指令" 0 "初始化";
+VAL_ 1584 Tbox_Time_Status 1 "有效" 0 "无效";
+VAL_ 801 WIFI_DEVICE_LOST 1 "Error" 0 "No error";
+VAL_ 801 SIM_CARD_NOT_PRESENT 1 "Error" 0 "No error";
+VAL_ 801 MAIN_POWER_SUPPLY_VOLTAHE_HIGH 1 "Error" 0 "No error";
+VAL_ 801 MAIN_POWER_SUPPLY_VOLTAHE_LOW 1 "Error" 0 "No error";
+VAL_ 801 PCB_TEMPERATURE_HIGH 1 "Error" 0 "No error";
+VAL_ 801 PCB_TEMPERATURE_LOW 1 "Error" 0 "No error";
+VAL_ 801 TBOX_CPU_TEMPERATURE_HIGH 1 "Error" 0 "No error";
+VAL_ 801 TBOX_CPU_TEMPERATURE_LOW 1 "Error" 0 "No error";
+VAL_ 801 DETECT_BACKUP_BATTERY_LOST 1 "Error" 0 "No error";
+VAL_ 801 PRIVATE_CAN1_BUS_OFF 1 "Error" 0 "No error";
+VAL_ 801 PRIVATE_CAN2_BUS_OFF 1 "Error" 0 "No error";
+VAL_ 801 PRIVATE_CAN3_BUS_OFF 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_VCU_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_IPU_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_BMS_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_EAS_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_AC_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_BCM_NODE_LOSS 1 "Error" 0 "No error";
+VAL_ 801 CCM_DETECTS_ACU_NODE_LOSS 1 "Error" 0 "No error";
