@@ -20,6 +20,7 @@ class DbcParser(TSMasterController):
         
     # 加载DBC文件
     def load_dbc(self, dbc_file, dbc_file2):
+    def load_dbc(self, dbc_file, dbc_file2):
         """
         加载DBC文件
         
@@ -66,6 +67,7 @@ class DbcParser(TSMasterController):
             return False
 
     def generate_can_message_by_signal_name(self,  *args, **kwargs):
+    def generate_can_message_by_signal_name(self,  *args, **kwargs):
         """
         通过信号名和信号值来生成待发送的报文。
 
@@ -78,17 +80,35 @@ class DbcParser(TSMasterController):
         
         :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
         
+        :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
+        
         :return: 封装后的消息id, 数据，周期值
         """
         msg_data = {}
         message = None
+        channel_id = 0 # default channel id
         channel_id = 0 # default channel id
         # 遍历所有报文，查找包含该信号的报文
         for msg in self.database.messages:
             if args[0] in msg.signal_tree:
                 message = msg
                 channel_id = 0
+                channel_id = 0
                 break
+        if not message:
+            print(f'{args[0]} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
         if not message:
             print(f'{args[0]} not found in dbc1,tring to find it in dbc2')
             for msg in self.database2.messages:
@@ -128,7 +148,12 @@ class DbcParser(TSMasterController):
         powermode = True
         if 'SysPwrMode' in kwargs.keys():
             powermode = kwargs['SysPwrMode']
+        powermode = True
+        if 'SysPwrMode' in kwargs.keys():
+            powermode = kwargs['SysPwrMode']
         if message.frame_id == 416: # 0x1A0，ME11电源模式
+            if not "BCM_SysPwrMode" in args[::2]  and powermode: 
+                msg_data["BCM_SysPwrMode"] = 2
             if not "BCM_SysPwrMode" in args[::2]  and powermode: 
                 msg_data["BCM_SysPwrMode"] = 2
             msg_data["BCM_SysPwrModeV"] = 1
@@ -144,6 +169,7 @@ class DbcParser(TSMasterController):
         encoded_data = message.encode(msg_data)
 ##        print(f"Message Data: {encoded_data}")
 
+        return message.frame_id, encoded_data, message.cycle_time, channel_id
         return message.frame_id, encoded_data, message.cycle_time, channel_id
 
     def generate_can_message_boundary_value(self, msg_id:int, *args):
@@ -261,6 +287,23 @@ class DbcParser(TSMasterController):
             for signal in message.signals:
                 if signal.name == signal_name:
                     return message.frame_id
+        if not message:
+            print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
+            for msg in self.database2.messages:
+                if signal_name in msg.signal_tree:
+                    message = msg
+                    channel_id = 1
+                    break
+        if not message:
+            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
+            for msg in self.database3.messages:
+                if args[0] in msg.signal_tree:
+                    message = msg
+                    channel_id = 2
+                    break
+        if not message:
+            # print(f"信号名{signal_name}未找到")
+            raise Exception("信号名未找到")
         if not message:
             print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
             for msg in self.database2.messages:
