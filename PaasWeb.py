@@ -22,7 +22,7 @@ class PaasWeb:
         self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/unpackNew"
         self.user_defined_data_request_url_gb = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.session = None
-        self.access_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2ZWhpY2xlTW9kZWxJZHMiOm51bGwsInVzZXJfbmFtZSI6InRpYW50aWFuIiwicm9sZUlkIjoyLCJhY2NvdW50VHlwZSI6MCwidHlwZSI6bnVsbCwidGVuYW50U3ViSWQiOjg1ODEwNTMsImF1dGhvcml0aWVzIjpbIlJPTEVfVEVOQU5UX0FETUlOIl0sImNsaWVudF9pZCI6IndlYl9hcHAiLCJ1c2FibGUiOnRydWUsInNjb3BlIjpbIm9wZW5pZCJdLCJncmFkZSI6MCwidGVuYW50SWQiOjEsImN1c3RvbWVySWQiOm51bGwsImFjdGl2YXRlIjpudWxsLCJleHAiOjE3NTY4MTE3NTksImlhdCI6MTc1NjgwNDU1OSwianRpIjoiZzFxT3lObF9ZZXZpMFhhVTVpWFdiRlIwa2Z3In0.ktPAtx8kiFVi9cN29VypnqZsQiCtl382SxFmJsomUcvh0d_ideLPhL-z69--kKP-L_3XSMikNHBWilUUQ4wrWYuCnKAykXGxxbdDTJmz5tZzFXoeKDr8vPRuEag_QSRu2p6eyXotyJAZSlKwN0xbnEhbEtvMCi8Tcc3laBqAlC5mOwjwbDE2YhnyTHqZU4_LBYF6y9q_fBHW1-ASpPnfumATmIwNBBSdvLcJg8o1Q8-yGAdFPIvewPb2BVrzYhFwpTGGJWSnxT8BFjApyWsLJnVMF_Ru5fWYgl7uNdB00rTIpy3gBgLAzn6haqxFw47tvi-DKpPz7MKWmponsVMozw"
+        self.access_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2ZWhpY2xlTW9kZWxJZHMiOm51bGwsInVzZXJfbmFtZSI6InRpYW50aWFuIiwicm9sZUlkIjoyLCJhY2NvdW50VHlwZSI6MCwidHlwZSI6bnVsbCwidGVuYW50U3ViSWQiOjg1ODEwNTMsImF1dGhvcml0aWVzIjpbIlJPTEVfVEVOQU5UX0FETUlOIl0sImNsaWVudF9pZCI6IndlYl9hcHAiLCJ1c2FibGUiOnRydWUsInNjb3BlIjpbIm9wZW5pZCJdLCJncmFkZSI6MCwidGVuYW50SWQiOjEsImN1c3RvbWVySWQiOm51bGwsImFjdGl2YXRlIjpudWxsLCJleHAiOjE3NTkyMzM0OTMsImlhdCI6MTc1OTIyNjI5MywianRpIjoiNTdvNmduUHBoQVdtQy1ETUJZU0hSX0tKaGJjIn0.ZXbb9HmYsV8_45eKc9vxdFmPGqi4lJvv2SLlm2EJiAtwd-Em7VZ95E1e1_j51T1shkQSy2nOGPsmR0yHKjBn8apxd4fgIRileq7jjHn4ngbsm8gt_1jF-orERE_wel-rG9Rbh1R2NbTI05e9zMlUgmA6FMuDUz68TvmrS-Keij-vN-EOvEedSWHBLr-dyGlCZ0hTkxFMggUxzGlLnZ7AQXq_bOou6qcy-adpz9ZtBDw0P8NL9pRyZTkyJ1eGWhIcaQJyMgFYg5GlE8Fpiv8ikUdoJ2w9hvT9B5-FPnhUEKxmXmXb7w7qP8cig50SQf7kEpuJDIXRfizCDg2ofMejGg"
         self.random_uuid = None
         self.headers = {
             'Content-Type': 'application/json'
@@ -155,7 +155,7 @@ class PaasWeb:
         return json.dumps(data,ensure_ascii=False)
     
     
-    def query_data(self, vin, query_lst, gb_data = False) -> json:
+    def query_data(self, vin, gb_data = True) -> json:
         try:
             headers = {
                 "Authorization": f"Bearer {self.access_token}",
@@ -194,7 +194,7 @@ class PaasWeb:
                     timeout=10    # 设置超时时间（秒）
                 )
             else:
-                query_head = self.build_query_data(starttime, endtime, vin, query_lst)
+                query_head = self.build_query_data(starttime, endtime, vin)
                 data_response = self.session.post(
                     self.user_defined_data_request_url,
                     headers=headers,

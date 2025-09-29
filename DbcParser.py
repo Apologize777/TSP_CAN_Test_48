@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import re
@@ -17,10 +18,12 @@ class DbcParser(TSMasterController):
         self.database1 = None
         self.database2 = None
         self.database3 = None
+        self.load_dbc('dbc\E99项目整车网络通信协议-V6.7-EVCAN_CCM.dbc',
+                      'dbc\E99项目整车网络通信协议-V6.7-BodyCAN_CCM.dbc',
+                      'dbc\E99项目整车网络通信协议-V6.7-ChassisCAN_CCM.dbc')
         
     # 加载DBC文件
-    def load_dbc(self, dbc_file, dbc_file2):
-    def load_dbc(self, dbc_file, dbc_file2):
+    def load_dbc(self, dbc_file, dbc_file2, dbc_file3 = None):
         """
         加载DBC文件
         
@@ -28,7 +31,7 @@ class DbcParser(TSMasterController):
         """
         self.database1 = cantools.db.load_file(dbc_file, encoding='gbk')
         self.database2 = cantools.db.load_file(dbc_file2, encoding='gbk')
-        # self.database3 = cantools.db.load_file(dbc_file3, encoding='gbk')
+        self.database3 = cantools.db.load_file(dbc_file3, encoding='gbk')
 
     def verify_signal_value_from_received_message(self, can_id:str, can_datas:list, signal_name:str, expected_signal_value:int):
         """
@@ -66,7 +69,6 @@ class DbcParser(TSMasterController):
         else:
             return False
 
-    def generate_can_message_by_signal_name(self,  *args, **kwargs):
     def generate_can_message_by_signal_name(self,  *args, **kwargs):
         """
         通过信号名和信号值来生成待发送的报文。
@@ -199,7 +201,7 @@ class DbcParser(TSMasterController):
                              signal invalid: {signal.invalid},signal is_float: {signal.is_float}, signal choices: {signal.choices}, \
                                 signal choice_to_number:{signal.choice_to_number}, signal conversion: {signal.conversion}]}}\n')
            
-    def generate_can_signal_attr(self, msg_id:int, *args):
+    def generate_can_signal_attr(self, *args):
         """
         generate service msg test data as excel file
         """
@@ -221,108 +223,98 @@ class DbcParser(TSMasterController):
         invalid_value_map = []
         #creat df of each signal
         # usecols = ["企标名称", "数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID"]		
-        df = pd.read_excel("D:\git_src\Gecko\AutomationTest\ME11_Full\libraries\paas_config\paas_config.xlsx", header= 0)
+        # df = pd.read_excel("paas_config\~$TSP_Test_Config_Data_EV48_with_attr.xlsx", header= 0)
+        tempdic = {}
+        with open("send_data_frame_dic_combined_0.json", 'r', encoding='utf-8') as jsonfile:    
+            tempdic = json.load(jsonfile)
+        
         # def gen_msg(message):
         #     for msg in message:
         #         yield msg
         # messages = gen_msg(self.database.messages)
         pattern = r"'big_endian', False, (.*?), False"  #'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
-        for i in df.index:
+        for k,v in tempdic.items():
+            print(k,v)
+            sig_frame_id = int(k)
+        # for i in df.index:
             flag = False
-            sig_name = df.at[i,"信号名称"].strip() 
-            sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
-            message = self.database.get_message_by_frame_id(sig_frame_id)
+            # sig_name = df.at[i,"信号名称"].strip() 
+            # sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
+            message = self.database1.get_message_by_frame_id(sig_frame_id)
             if not message:
                 # print(f"信号名{signal_name}未找到")
                 raise Exception("信号名未找到")
-            for signal in message.signals:
-                if not signal.name == sig_name:
-                    continue
-                if signal.choice_to_number:
-                    resolution = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[3].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
-                    minimum = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[5].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
-                    maximum = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[6].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
-                    # value_type = 'bool','float','other', 'enum'  
-                    if '.' in resolution:
-                        value_type = 'float'    
-                    elif resolution == '1' and maximum == '1':
-                        value_type = 'bool'    
-                    elif resolution == '1' and int(maximum) > 1 and int(maximum) < 32:
-                        value_type = 'enum'    
+            for sig_name in v.keys():
+            # sig_name = df.at[i,"信号名称"].strip() 
+            
+                for signal in message.signals:
+                    if not signal.name == sig_name:
+                        continue
+                    if signal.choice_to_number:
+                        resolution = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[3].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
+                        minimum = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[5].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
+                        maximum = re.search(pattern,str(signal.choice_to_number)).group(0).split(",")[6].strip()#'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
+                        # value_type = 'bool','float','other', 'enum'  
+                        if '.' in resolution:
+                            value_type = 'float'    
+                        elif resolution == '1' and maximum == '1':
+                            value_type = 'bool'    
+                        elif resolution == '1' and int(maximum) > 1 and int(maximum) < 32:
+                            value_type = 'enum'    
+                        else:
+                            value_type = 'other'    
+                        sig_value_tpye_map.append(value_type)
+                        sig_value_resolution_map.append(resolution)
+                        min_value_map.append(minimum)
+                        max_value_map.append(maximum)
                     else:
-                        value_type = 'other'    
-                    sig_value_tpye_map.append(value_type)
-                    sig_value_resolution_map.append(resolution)
-                    min_value_map.append(minimum)
-                    max_value_map.append(maximum)
-                else:
-                    sig_value_tpye_map.append('NULL')
-                    sig_value_resolution_map.append('NULL')
-                    min_value_map.append('NULL')
-                    max_value_map.append('NULL')
-                    raise Warning(f'NO signal.choice_to_number attribute in signal {sig_name}, please check!')
-                flag = True
-            if not flag:
-                sig_data_not_fufilled.append(i)
-        for k in sig_data_not_fufilled:
-            print (df.at[k,"信号名称"])
-        #creat new df 
-        new_df = pd.DataFrame(index=df.index)
-        new_df['value_tpye'] = sig_value_tpye_map
-        new_df['resolution'] = sig_value_resolution_map
-        new_df['min_value'] = min_value_map
-        new_df['max_value'] = max_value_map
-        temp_df = pd.concat([df, new_df], axis=1)
-        temp_df.to_excel("./libraries/paas_config/paas_config_new.xlsx", index=False)  # index=False 表示不写入行索引
+                        sig_value_tpye_map.append('NULL')
+                        sig_value_resolution_map.append('NULL')
+                        min_value_map.append('NULL')
+                        max_value_map.append('NULL')
+                        raise Warning(f'NO signal.choice_to_number attribute in signal {sig_name}, please check!')
+                    flag = True
+            # if not flag:
+        #         sig_data_not_fufilled.append(i)
+        # for k in sig_data_not_fufilled:
+        #     print (df.at[k,"信号名称"])
+        # #creat new df 
+        # new_df = pd.DataFrame(index=df.index)
+        # new_df['value_tpye'] = sig_value_tpye_map
+        # new_df['resolution'] = sig_value_resolution_map
+        # new_df['min_value'] = min_value_map
+        # new_df['max_value'] = max_value_map
+        # temp_df = pd.concat([df, new_df], axis=1)
+        # temp_df.to_excel("./libraries/paas_config/paas_config_new.xlsx", index=False)  # index=False 表示不写入行索引
         
-    def  get_frame_id_by_signal_name (self, signal_name:str):
+    def  get_frame_id_by_signal_name (self, signal_name:str)->tuple:
         """
-        通过信号名称获取对应的报文ID
+        get frame_id by signal name,
         
-        :param signal_name: 信号名称
+        :param signal_name
         
-        :return: 对应的报文ID，如果未找到则返回None
+        :return: frame_id, channel_id
         """
+        
         for message in self.database1.messages:
-            for signal in message.signals:
-                if signal.name == signal_name:
-                    return message.frame_id
-        if not message:
-            print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
-            for msg in self.database2.messages:
-                if signal_name in msg.signal_tree:
-                    message = msg
-                    channel_id = 1
-                    break
-        if not message:
-            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
-            for msg in self.database3.messages:
-                if args[0] in msg.signal_tree:
-                    message = msg
-                    channel_id = 2
-                    break
-        if not message:
-            # print(f"信号名{signal_name}未找到")
-            raise Exception("信号名未找到")
-        if not message:
-            print(f'{signal_name} not found in dbc1,tring to find it in dbc2')
-            for msg in self.database2.messages:
-                if signal_name in msg.signal_tree:
-                    message = msg
-                    channel_id = 1
-                    break
-        if not message:
-            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
-            for msg in self.database3.messages:
-                if args[0] in msg.signal_tree:
-                    message = msg
-                    channel_id = 2
-                    break
-        if not message:
-            # print(f"信号名{signal_name}未找到")
-            raise Exception("信号名未找到")
-        return None
-    
+            if signal_name in message.signal_tree and 'CCM' in message.receivers:
+                self.logger.info(f'{signal_name} found in dbc1, message id is {hex(message.frame_id)}')
+                return message.frame_id, 0
+            elif signal_name.startswith('CCM_'): 
+                self.logger.info(f'{signal_name} found in dbc1, message id is {hex(message.frame_id)}')
+                return message.frame_id, 0
+            
+        for message in self.database2.messages:
+            if signal_name in message.signal_tree and 'CCM' in message.receivers:
+                self.logger.info(f'{signal_name} found in dbc2, message id is {hex(message.frame_id)}')
+                return message.frame_id, 1
+            
+        for message in self.database3.messages:
+            if signal_name in message.signal_tree and 'CCM' in message.receivers:
+                self.logger.info(f'{signal_name} found in dbc3, message id is {hex(message.frame_id)}')
+                return message.frame_id, 2
+        return None, None
+        
     def add_unit (self):
         """add unit tittle
         """
@@ -360,38 +352,49 @@ class DbcParser(TSMasterController):
             #     return
             if not sig_name_value_dic: # skip frameid that has no value to send
                 continue
-            # msgid = int(frameid, 16)
-            msgid = frameid
-            self.message = None
-            self.message = self.database1.get_message_by_frame_id(msgid)
-            if not self.message:
-                self.logger.warning (f'CAN message not found in database1 for frame ID: {frameid}, trying to find it in database2!')
-                self.message = self.database2.get_message_by_frame_id(msgid)
-                self.can_channel_id = 1
-            else:
-                self.logger.info (f'CAN message found in database1 for frame ID: {frameid}.')
-                self.can_channel_id = 0
-            if not self.message:
-                raise Exception (f'CAN message not found in database2 for frame ID: {frameid}, please check!')
-            data = self.generate_can_message_by_dic(sig_name_value_dic)
-            self.logger.info (f'trying to send msg id:{frameid},value:{data}, send type: {self.message.send_type}')
+            msgid_hex = hex(frameid)
+            
+            msg_data={}
+            channel_id= 0 # default channel id
+            if sig_name_value_dic == {}:
+                raise Exception("signal_value_dic is empty, please check!")
+            sig_name_value_dic_temp = sig_name_value_dic.copy() # avoid changing the original dict
+            if "channel_id" in sig_name_value_dic_temp.keys():
+                channel_id = sig_name_value_dic_temp['channel_id']
+                self.logger.info (f'found channel_id in test data, set can_channel_id to {channel_id}')
+                del sig_name_value_dic_temp['channel_id']
+            if channel_id == 0:
+                database = self.database1
+            elif channel_id == 1:
+                database = self.database2
+            elif channel_id == 2:
+                database = self.database3
+            self.message = database.get_message_by_frame_id(frameid)
+            data = self.generate_can_message_by_dic(sig_name_value_dic_temp)
+            self.logger.info (f'trying to send msg:{msgid_hex},value:{data}, send type: {self.message.send_type}')
             if self.message.send_type in ['Cycle','CA','CE'] :
                 try:
-                    super().send_tsmaster_can_message_cyclic(msgid=self.message.frame_id,data=data,period=self.message.cycle_time, channel_id=self.can_channel_id)
+                    super().send_tsmaster_can_message_cyclic(msgid=frameid,data=data,period=self.message.cycle_time, channel_id=channel_id)
                     time.sleep(1)
                 except:
-                    self.logger.warning (f'send msg: {msgid} failed! message send type: {self.message.send_type}')
+                    self.logger.warning (f'send msg: {msgid_hex} failed! message send type: {self.message.send_type}')
                     continue
             else:
                 try:
-                    super().send_tsmaster_can_message(msgid=self.message.frame_id,data=data, channel_id=self.can_channel_id)
+                    super().send_tsmaster_can_message(msgid=frameid,data=data, channel_id=channel_id)
                     time.sleep(1)
                 except:
-                    self.logger.warning (f'send msg: {frameid} failed! message send type: {self.message.send_type}')
+                    self.logger.warning (f'send msg: {msgid_hex} failed! message send type: {self.message.send_type}')
                     continue
                     
     def generate_can_message_by_dic(self, signal_value_dic):
-        msg_data={}
+        '''
+        通过信号名和信号值来生成待发送的报文。
+        :param frameid: 报文ID
+        :param signal_value_dic: 信号名称和值的键值对组成的字典
+        :return: 消息体, 数据，周期值
+        '''
+        msg_data = {}
         # 设置信号值
         for signal in self.message.signals:
             if signal.name in signal_value_dic.keys():
@@ -421,11 +424,12 @@ class DbcParser(TSMasterController):
     def stop_tsmaster_cyclic_can_message(self):
         super().stop_tsmaster_cyclic_can_message()
         self.logger.info("Stopped all cyclic CAN messages.")
+        
 if __name__ == "__main__":
-    DbcFilePath = "D:\git_src\Gecko\AutomationTest\ME11_Full\dbc\ME11.dbc"
+    # DbcFilePath = "D:\git_src\Gecko\AutomationTest\ME11_Full\dbc\ME11.dbc"
     dbparser = DbcParser()
-    dbparser.load_dbc(DbcFilePath)
-    dbparser.add_unit()
+    # dbparser.load_dbc(DbcFilePath)
+    print(dbparser.get_frame_id_by_signal_name("BCM_PowerSts"))
     # dbparser.verify_signal_value_from_received_message(2FB    ${msg}    HU_VehTarSoc    ${val})
     
 

@@ -45,7 +45,7 @@ class CANTest_All(DbcParser,  PaasWeb):
         self.time_wait_for_server = 19
         # Add stop event flag
         self._stop_event = threading.Event()
-        self.vin = "LXWAERE19TT116607"  
+        self.vin = "LXWAERE19TT116626"  
         # self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.result = None  
         # # Redirect stdout and stderr to our logger
@@ -66,6 +66,9 @@ class CANTest_All(DbcParser,  PaasWeb):
         # self.stop_tsmaster_cyclic_can_message()
         # self.disconnect_tsmaster()
         # self.Close_Paas_connection()
+        
+    def connect_tsmaster(self):
+        DbcParser.connect_tsmaster()
     
     def should_continue(self):
         """Check if test should continue running"""
@@ -331,7 +334,7 @@ class CANTest_All(DbcParser,  PaasWeb):
     def run_can_test_combined_signal(self):
         #run combined signal unvalid value
         testdata_combined_signal_dic = self.get_test_data()[0]
-        if not testdata_combined_signal_dic or not self.query_lst: #dic :frameid: [(signalname, valuelist)]
+        if not testdata_combined_signal_dic: #dic :frameid: [(signalname, valuelist)]
             raise Exception("Get Test data failed")
         
         #get combined signal max round
@@ -344,6 +347,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             return
         # combined_maxround =1
         # start to send combined signal
+        combined_maxround = 1
         for int_round in range(combined_maxround):
             self.reset_stop_flag()  # Reset at start
             test_tag = f'combined_{int_round}'
@@ -396,6 +400,8 @@ class CANTest_All(DbcParser,  PaasWeb):
                 #get frameid of each signal first item of testdata_combined_signal_dic
                 for signal_name,str_value in test_data.items():
                     value = None
+                    frameid = 0
+                    channel_id = 0
                     if not isinstance(str_value, str):
                         value = str_value  # if value is not str, use it directly
                     elif str_value.startswith('0x') or str_value.startswith('0X'):
@@ -412,17 +418,19 @@ class CANTest_All(DbcParser,  PaasWeb):
                     if signal_name == 'expected_value':
                         lst_sig_data_expected.append(value)
                         continue
-                    frameid = super().get_frame_id_by_signal_name(signal_name)
+                    frameid,channel_id = super().get_frame_id_by_signal_name(signal_name)
                     if not frameid:
                         raise Exception (f"Frame ID not found for signal: {signal_name}, please check TSP_config_data!")
+                    frameid_hex = hex(frameid) if isinstance(frameid, int) else frameid
                     if not frameid in send_data_frame_dic.keys():
-                        
                         send_data_frame_dic[frameid] = {}
                         send_data_frame_dic[frameid][signal_name]   = value
+                        send_data_frame_dic[frameid]["channel_id"]   = channel_id
                     else:
                         if signal_name in send_data_frame_dic[frameid].keys():
-                            self.logger.warning(f"Signal {signal_name} already exists in frame {frameid}, skipping this value")
-                        # send_data_frame_dic[frameid][signal_name]   = value
+                            self.logger.warning(f"Signal {signal_name} already exists in frame {frameid_hex}, skipping this value")
+                        else:
+                            send_data_frame_dic[frameid][signal_name]   = value
             if not send_data_frame_dic:
                 self.logger.warning(f"No valid signals found for {test_tag}, skipping this test")
                 continue
@@ -462,7 +470,7 @@ class CANTest_All(DbcParser,  PaasWeb):
                 try:
                     # self.login_and_scrape()
                     time.sleep(1)
-                    self.result = self.query_data(self.query_lst)
+                    self.result = self.query_data()
                     if self.result:
                         self.logger.info (f'qurey data from server succeed at {attempt} attempt')
                         break
@@ -485,13 +493,14 @@ class CANTest_All(DbcParser,  PaasWeb):
     def run_can_test_one_signal(self):
         #run combined signal unvalid value
         testdata_one_signal_dic = self.get_test_data()[1]
-        if not testdata_one_signal_dic or not self.query_lst: #dic :frameid: [(signalname, valuelist)]
+        if not testdata_one_signal_dic: #dic :frameid: [(signalname, valuelist)]
             raise Exception("Get Test data failed")
         
         #get combined signal max round
         enum_tag = "enum"
         one_siggnal_maxround = int(self.df.query('value_tpye == @enum_tag')['max_value'].max())  #31
         # start to send combined signal
+        one_siggnal_maxround = 0
         for int_round in range(one_siggnal_maxround+1):
             self.reset_stop_flag()  # Reset at start
             test_tag = f'round_{int_round}'
@@ -543,46 +552,23 @@ class CANTest_All(DbcParser,  PaasWeb):
                 lst_sig_data_name.append(sig_data_name)
                 lst_type_code.append(type_code)
                 lst_data_code.append(signal_data["data_code"])
-                frameid = super().get_frame_id_by_signal_name(signal_name)
+                        
+                frameid,channel_id = super().get_frame_id_by_signal_name(signal_name)
                 if not frameid:
                     raise Exception (f"Frame ID not found for signal: {signal_name}, please check TSP_config_data!")
+                frameid_hex = hex(frameid) if isinstance(frameid, int) else frameid
                 if not frameid in send_data_frame_dic.keys():
                     send_data_frame_dic[frameid] = {}
+                    send_data_frame_dic[frameid] ['channel_id'] = channel_id
+                    send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
                 else:
                     if signal_name in send_data_frame_dic[frameid].keys():
-                        self.logger.warning(f"Signal {signal_name} already exists in frame {frameid}, skipping this value")
-                    # send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
+                        self.logger.warning(f"Signal {signal_name} already exists in frame {frameid_hex}, skipping this value")
+                    else:
+                        send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
                     # lst_signal_send_value.append(value_lst[int_round])
-                send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
+                # send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
                 lst_signal_send_value.append(value_lst[int_round])
-                # if sig_data_name == "车辆状态":  # handle "车辆状态"
-                #     if value_lst[int_round] in [1,2,3,4]:
-                #         lst_signal_expected_value.append(1)
-                #     elif value_lst[int_round] in [0]:
-                #         lst_signal_expected_value.append(2)
-                #     elif value_lst[int_round] in [5]:
-                #         lst_signal_expected_value.append(3)
-                # elif sig_data_name in ["DC-DC状态"]:   
-                #     if value_lst[int_round] in [1,6]:
-                #         lst_signal_expected_value.append(2)
-                #     elif value_lst[int_round] in [3]:
-                #         lst_signal_expected_value.append(1)
-                #     elif value_lst[int_round] in [5]:
-                #         lst_signal_expected_value.append(254) 
-                #     elif value_lst[int_round] in [0,2,4,7]:
-                #         lst_signal_expected_value.append(255) 
-                # elif sig_data_name in ["DC-DC状态报警"]:   
-                #     if value_lst[int_round] in [1,2,3,4]:
-                #         lst_signal_expected_value.append(1)
-                #     else:
-                #         lst_signal_expected_value.append(0) 
-                # elif sig_data_name in ["绝缘报警"]:   
-                #     if value_lst[int_round] in [1,2]:
-                #         lst_signal_expected_value.append(1)
-                #     else:
-                #         lst_signal_expected_value.append(0) 
-                        
-                # else:
                 lst_signal_expected_value.append(value_lst[int_round])
             if not send_data_frame_dic:
                 self.logger.warning(f"No valid signals found for round {int_round}, skipping this round")
@@ -645,10 +631,9 @@ class CANTest_All(DbcParser,  PaasWeb):
             self.Close_Paas_connection()
             self.parse_result(df_value_send,tag=test_tag)
 
-    def query_data(self, query_lst):
+    def query_data(self):
         """Query data from server with enhanced logging and error handling"""
         self.logger.info("Starting server data query...")
-        self.logger.debug(f"Query list contains {len(query_lst)} items")
         
         if not self.vin:
             error_msg = "VIN not set - cannot query server"
@@ -660,7 +645,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             self.logger.info(f"Querying data for VIN: {self.vin}")
             
             # Execute query through PaasWeb
-            result = super().query_data(self.vin,query_lst,gb_data=True)
+            result = super().query_data(self.vin,gb_data=True)
             
             if not result:
                 error_msg = "Empty response from server"
@@ -681,9 +666,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             
         except Exception as e:
             self.logger.error(f"Query data failed: {str(e)}")
-            self.logger.debug("Traceback:", exc_info=True)
             return None
-    
     
     def parse_result(self,df_send, tag):
         # result
@@ -1000,16 +983,12 @@ class CANTest_All(DbcParser,  PaasWeb):
 if __name__ == "__main__":
     DbcFilePath = "./dbc/ME11.dbc"
     test_db = CANTest_All()
-    DbcFilePath1 = 'dbc\E99项目整车网络通信协议-V6.7-EVCAN_CCM.dbc'
-    DbcFilePath2 = 'dbc\E99项目整车网络通信协议-V6.7-BodyCAN_CCM.dbc'
-    # DbcFilePath3 = 'dbc\E99项目整车网络通信协议-V6.7-EVCAN_CCM.dbc'
-    test_db.load_dbc(DbcFilePath1,DbcFilePath2)
     test_db.connect_tsmaster()
     test_db.read_test_data("paas_config\TSP_Test_Config_Data_EV48_with_attr.xlsx")
     # test_db.get_test_data()
     test_db.run_can_test_combined_signal()
-    # test_db.run_can_test_one_signal()
-    # test_db.add_summary()
+    test_db.run_can_test_one_signal()
+    test_db.add_summary()
     
     # test_db.run_test_all()
     # test_db.re_generate_report()
