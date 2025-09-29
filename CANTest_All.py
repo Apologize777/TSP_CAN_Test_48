@@ -555,34 +555,6 @@ class CANTest_All(DbcParser,  PaasWeb):
                     # lst_signal_send_value.append(value_lst[int_round])
                 send_data_frame_dic[frameid][signal_name]   = value_lst[int_round] 
                 lst_signal_send_value.append(value_lst[int_round])
-                # if sig_data_name == "车辆状态":  # handle "车辆状态"
-                #     if value_lst[int_round] in [1,2,3,4]:
-                #         lst_signal_expected_value.append(1)
-                #     elif value_lst[int_round] in [0]:
-                #         lst_signal_expected_value.append(2)
-                #     elif value_lst[int_round] in [5]:
-                #         lst_signal_expected_value.append(3)
-                # elif sig_data_name in ["DC-DC状态"]:   
-                #     if value_lst[int_round] in [1,6]:
-                #         lst_signal_expected_value.append(2)
-                #     elif value_lst[int_round] in [3]:
-                #         lst_signal_expected_value.append(1)
-                #     elif value_lst[int_round] in [5]:
-                #         lst_signal_expected_value.append(254) 
-                #     elif value_lst[int_round] in [0,2,4,7]:
-                #         lst_signal_expected_value.append(255) 
-                # elif sig_data_name in ["DC-DC状态报警"]:   
-                #     if value_lst[int_round] in [1,2,3,4]:
-                #         lst_signal_expected_value.append(1)
-                #     else:
-                #         lst_signal_expected_value.append(0) 
-                # elif sig_data_name in ["绝缘报警"]:   
-                #     if value_lst[int_round] in [1,2]:
-                #         lst_signal_expected_value.append(1)
-                #     else:
-                #         lst_signal_expected_value.append(0) 
-                        
-                # else:
                 lst_signal_expected_value.append(value_lst[int_round])
             if not send_data_frame_dic:
                 self.logger.warning(f"No valid signals found for round {int_round}, skipping this round")
