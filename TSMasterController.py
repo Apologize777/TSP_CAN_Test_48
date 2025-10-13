@@ -3,13 +3,12 @@ sys.path.append("..")
 from TSMasterAPI import *
 from ctypes import *
 import time
-import threading
 
 class TSMasterController:
     def __init__(self):
         self.appname = b'TSMaster'
         self.message = None
-        self.canfd = True        
+        self.canfd = False        
         self.filtered_msg_data = []
 
     # 枚举当前插在电脑上的能够使用的CAN设备数量
@@ -315,10 +314,10 @@ if __name__ == "__main__":
     can_controller = TSMasterController()
     can_controller.stop_tsmaster_cyclic_can_message()
 ##    Txt_WiprIntlTimeLv2 = "com.bihu.carcontrol:id/tv_wiper_3"
-##    
-##    try:
-##        can_controller.connect_tsmaster()
-##        can_controller.send_tsmaster_can_message_cyclic(0x1A0, [0x00, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00], 50) # 左转向灯
+   
+    try:
+    #    can_controller.connect_tsmaster()
+       can_controller.send_tsmaster_can_message_cyclic(0x1A0, [0x00, 0x00, 0x00, 0x0C, 0x00, 0x00, 0x00, 0x00], 50) # 左转向灯
 ##        time.sleep(1)
 ####        can_controller.send_tsmaster_can_message_cyclic(0x352, [0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00], 100, 1)
 ##        msgs = can_controller.capture_can_messages_and_click_element_parallel("1D0", Txt_WiprIntlTimeLv2)
@@ -327,6 +326,8 @@ if __name__ == "__main__":
 ####        for i in range(len(msgs)):
 ####            print("fifo接收canID=", hex(msgs[i].FIdentifier))
 ####        can_controller.stop_tsmaster_cyclic_can_message()
-##    finally:
-##        # 关闭CAN通道
-##        can_controller.disconnect_tsmaster()
+    except Exception as e:
+         print(f"Error: {e}")
+    finally:
+       # 关闭CAN通道
+       can_controller.disconnect_tsmaster()

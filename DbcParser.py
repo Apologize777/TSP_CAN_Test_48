@@ -6,14 +6,15 @@ import time
 import cantools
 import numpy as np
 import pandas as pd
-from TSMasterController import TSMasterController
+from TSMasterController import *
 
 class DbcParser(TSMasterController):
     def __init__(self):
         super().__init__()
+        # self.TSMASTER.__init__()
         self.logger = logging.getLogger(self.__class__.__name__)
         self.logger.info(f"Initialized {self.__class__.__name__}")
-        # self.message = None
+        self.message = None
         self.can_channel_id = 0 # default channel id
         self.database1 = None
         self.database2 = None
@@ -295,12 +296,11 @@ class DbcParser(TSMasterController):
         
         :return: frame_id, channel_id
         """
-        
         for message in self.database1.messages:
             if signal_name in message.signal_tree and 'CCM' in message.receivers:
                 self.logger.info(f'{signal_name} found in dbc1, message id is {hex(message.frame_id)}')
                 return message.frame_id, 0
-            elif signal_name.startswith('CCM_'): 
+            elif signal_name.startswith('CCM_') or signal_name == ('TotalOdometer'): 
                 self.logger.info(f'{signal_name} found in dbc1, message id is {hex(message.frame_id)}')
                 return message.frame_id, 0
             
@@ -363,6 +363,7 @@ class DbcParser(TSMasterController):
                 channel_id = sig_name_value_dic_temp['channel_id']
                 self.logger.info (f'found channel_id in test data, set can_channel_id to {channel_id}')
                 del sig_name_value_dic_temp['channel_id']
+            database = self.database1
             if channel_id == 0:
                 database = self.database1
             elif channel_id == 1:
@@ -374,17 +375,17 @@ class DbcParser(TSMasterController):
             self.logger.info (f'trying to send msg:{msgid_hex},value:{data}, send type: {self.message.send_type}')
             if self.message.send_type in ['Cycle','CA','CE'] :
                 try:
-                    super().send_tsmaster_can_message_cyclic(msgid=frameid,data=data,period=self.message.cycle_time, channel_id=channel_id)
+                    super().send_tsmaster_can_message_cyclic(msgid=frameid,data=data,period=self.message.cycle_time, canchn=channel_id)
                     time.sleep(1)
-                except:
-                    self.logger.warning (f'send msg: {msgid_hex} failed! message send type: {self.message.send_type}')
+                except Exception as e:
+                    self.logger.warning (f'exception when send msg: {msgid_hex}, error: {e}')
                     continue
             else:
                 try:
-                    super().send_tsmaster_can_message(msgid=frameid,data=data, channel_id=channel_id)
+                    super().send_tsmaster_can_message(msgid=frameid,data=data, canchn=channel_id)
                     time.sleep(1)
-                except:
-                    self.logger.warning (f'send msg: {msgid_hex} failed! message send type: {self.message.send_type}')
+                except Exception as e:
+                    self.logger.warning (f'exception when send msg: {msgid_hex}, error: {e}')
                     continue
                     
     def generate_can_message_by_dic(self, signal_value_dic):
