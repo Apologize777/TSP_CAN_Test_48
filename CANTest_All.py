@@ -3,14 +3,12 @@ import math
 import os
 import random
 import time
-import cantools
 import numpy as np
 import pandas as pd
 from DbcParser import *
-from TSMasterController import *
+import threading
 from PaasWeb import *
 from collections import namedtuple
-import xlsxwriter
 from openpyxl import load_workbook
 from openpyxl.utils.dataframe import dataframe_to_rows
 import sys
@@ -42,10 +40,10 @@ class CANTest_All(DbcParser,  PaasWeb):
         self.df = None
         self.df_indexed = None
         self.query_lst = []
-        self.time_wait_for_server = 19
+        self.time_wait_for_server = 40
         # Add stop event flag
         self._stop_event = threading.Event()
-        self.vin = "LXWAERE19TT116626"  
+        self.vin = "CCMQUWEITESTAEBS1"  
         # self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.result = None  
         # # Redirect stdout and stderr to our logger
@@ -53,6 +51,12 @@ class CANTest_All(DbcParser,  PaasWeb):
         # sys.stderr = self.LoggerWriter(self.log_queue, logging.ERROR)
         # self.logger.info("Logging system initialized")
         self.gb_data_type_code_list = ["0x01","0x02","0x05","0x06","0x07","flag","0x08","0x09"]
+        
+        self.test_config_file = "paas_config\TSP_Test_Config_Data_EV48_with_attr.xlsx"
+        
+    def connect_tsmaster(self, canfd = False, can_channel_count = 4):
+        return super().connect_tsmaster(canfd, can_channel_count)
+    
     def set_vin(self, vin):
         """Set the VIN for testing"""
         self.vin = vin.strip()
@@ -67,8 +71,8 @@ class CANTest_All(DbcParser,  PaasWeb):
         # self.disconnect_tsmaster()
         # self.Close_Paas_connection()
         
-    def connect_tsmaster(self):
-        DbcParser.connect_tsmaster()
+    # def connect_tsmaster(self):
+    #     DbcParser.connect_tsmaster()
     
     def should_continue(self):
         """Check if test should continue running"""
@@ -145,9 +149,9 @@ class CANTest_All(DbcParser,  PaasWeb):
                 self.log_func(self.buffer.strip())
                 self.buffer = ''
         
-    def read_test_data(self,file):
-        self.logger.info(f"Reading test data from: {file}")
-        self.df = pd.read_excel(file, header= 0)
+    def read_test_data(self):
+        self.df = pd.read_excel(self.test_config_file, header= 0)
+        self.logger.info(f"Reading test data from: {self.test_config_file}")
         # self.df = pd.read_excel(os.path.join(self.curpath,"../paas_config/paas_config_data_all_squenced.xlsx"), header= 0)
         self.df = self.df.replace(np.nan, None) #treat nan as None
         self.df_indexed = self.df.set_index('数据项名称')
@@ -296,7 +300,7 @@ class CANTest_All(DbcParser,  PaasWeb):
                                             , float(min_value) + resolution*random.randint(1, int((max_value-min_value)/resolution))]
                     elif value_type == 'int':
                         sig_value_lst = [int(min_value),int(max_value), int(min_value) + random.randint(1, int((max_value-min_value)/2))\
-                                            , int(min_value) + resolution*random.randint(int((max_value-min_value)/2), int((max_value-min_value)))\
+                                            , int(min_value) + resolution*random.randint(int((max_value-min_value)/2/resolution), int((max_value-min_value)/resolution))\
                                             , int(min_value) + random.randint(1, int((max_value-min_value)/resolution))]
                     elif value_type == 'enum':
                         sig_value_lst = [x for x in range(int(min_value),int(max_value)+1)]
@@ -347,8 +351,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             return
         # combined_maxround =1
         # start to send combined signal
-        combined_maxround = 1
-        for int_round in range(combined_maxround):
+        for int_round in range(5, combined_maxround):
             self.reset_stop_flag()  # Reset at start
             test_tag = f'combined_{int_round}'
             self.logger.info(f'starting test:{test_tag}')
@@ -451,7 +454,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             with open( f"send_data_frame_dic_{test_tag}.json", "w", encoding='utf-8') as file:
                 json.dump(send_data_frame_dic, file, indent=4, ensure_ascii=False)
             #send combined signal
-            self.send_message_by_frameid(send_data_frame_dic)
+            super().send_message_by_frameid(send_data_frame_dic)
         
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
@@ -499,9 +502,9 @@ class CANTest_All(DbcParser,  PaasWeb):
         #get combined signal max round
         enum_tag = "enum"
         one_siggnal_maxround = int(self.df.query('value_tpye == @enum_tag')['max_value'].max())  #31
+        logging.info(f"One-signal TestSuite max round is {one_siggnal_maxround}")
         # start to send combined signal
-        one_siggnal_maxround = 0
-        for int_round in range(one_siggnal_maxround+1):
+        for int_round in range(4,one_siggnal_maxround+1):
             self.reset_stop_flag()  # Reset at start
             test_tag = f'round_{int_round}'
             self.logger.info(f'starting test:{test_tag}')
@@ -555,7 +558,7 @@ class CANTest_All(DbcParser,  PaasWeb):
                         
                 frameid,channel_id = super().get_frame_id_by_signal_name(signal_name)
                 if not frameid:
-                    raise Exception (f"Frame ID not found for signal: {signal_name}, please check TSP_config_data!")
+                    raise Exception (f"Frame ID not found for signal:{signal_name}, please check TSP_config_data!")
                 frameid_hex = hex(frameid) if isinstance(frameid, int) else frameid
                 if not frameid in send_data_frame_dic.keys():
                     send_data_frame_dic[frameid] = {}
@@ -586,9 +589,9 @@ class CANTest_All(DbcParser,  PaasWeb):
             if not self.should_continue():
                 self.logger.info("Test stopped by user: %s", test_tag)
                 return 
-            self.send_message_by_frameid(send_data_frame_dic)
+            super().send_message_by_frameid(send_data_frame_dic)
             if not self.should_continue():
-                self.logger.info("Test stopped by user during round %d", int_round)
+                self.logger.info(f"Test stopped by user during {test_tag}")
                 return
             # #debug start        
             # for item in lst_signal_name:
@@ -596,7 +599,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             #         self.logger.info (item)
             # #debug end 
             #wait for 180s after send all msgs
-            self.logger.info(f'sent all messages of round:{int_round}, wait for the server for {self.time_wait_for_server} seconds')
+            self.logger.info(f'sent all messages of {test_tag}, wait for the server for {self.time_wait_for_server} seconds')
             if not self.should_continue():
                 return
             time.sleep(self.time_wait_for_server)
@@ -611,7 +614,7 @@ class CANTest_All(DbcParser,  PaasWeb):
                 try:
                     # self.login_and_scrape()
                     time.sleep(0.5)
-                    self.result = self.query_data(self.query_lst)
+                    self.result = self.query_data()
                     if self.result:
                         self.logger.info (f'query data from server succeed at {attempt} attempt')
                         break
@@ -668,7 +671,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             self.logger.error(f"Query data failed: {str(e)}")
             return None
     
-    def parse_result(self,df_send, tag):
+    def parse_result(self,df_send, tag, debug = True):
         # result
         result_sig_lst = []
         result_sig_data_name_lst = []
@@ -694,10 +697,11 @@ class CANTest_All(DbcParser,  PaasWeb):
         
         if not os.path.exists(self.output_path):
             os.makedirs(self.output_path)
-        #save retrieved data to file:
-        with open(os.path.join(self.log_dir, f"retrieved_data_{tag}.json"), "w") as file:
-            json.dump(self.result, file, indent=4, ensure_ascii=False)
-            self.logger.info(f'retrieved data saved to {os.path.join(self.log_dir, f"retrieved_data_{tag}.json")}')
+        if debug:
+            #save retrieved data to file:
+            with open(os.path.join(self.log_dir, f"retrieved_data_{tag}.json"), "w",encoding= 'UTF-8' ) as file:
+                json.dump(self.result, file, indent=4, ensure_ascii=False)
+                self.logger.info(f'retrieved data saved to {os.path.join(self.log_dir, f"retrieved_data_{tag}.json")}')
 
         # data = self.result['data']['rows'][0]["protocolData"]
         for row in df_send.itertuples():
@@ -791,7 +795,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             if receivevalue == None or RetrievedDisplayValue == None:
                 test_result_lst.append('Fail') # mark fail if no value received
                 continue
-            if sig_data_name in ["ICCID","可充电储能子系统数","可充电储能系统编码长度","可充电储能系统编码",'累积里程']:    
+            if sig_data_name in ["ICCID","可充电储能子系统数","可充电储能系统编码长度","可充电储能系统编码",'累计里程']:    
                 test_result_lst.append('Pass') # skip these signals, they are not used in test
                 continue
             if '列表' in sig_data_name or sig_data_name in ['可充电储能子系统各温度探针检测到的温度值','单体电池电压']:    
@@ -820,7 +824,7 @@ class CANTest_All(DbcParser,  PaasWeb):
             elif value_tpye in ['enum']:
                 if enum_dic := self.creat_dic(enum_data):
                     hex_str = f"0x{int(expected_value):X}"
-                    RetrievedDisplayValue = RetrievedDisplayValue.strip('：')
+                    # RetrievedDisplayValue = RetrievedDisplayValue.strip('：')
                     if hex_str in enum_dic.keys():
                         if '档位' == sig_data_name:    
                             test_result_lst.append('Fail' if enum_dic[hex_str]!=RetrievedDisplayValue else 'Pass')  #档位只检查disaplay value
@@ -861,6 +865,8 @@ class CANTest_All(DbcParser,  PaasWeb):
         result_dict = {}
 
         for pair in pairs:
+            if ':' not in pair:
+                continue
             key_part, value = pair.split(':')
             value = value.strip(',').strip()
             # 处理范围键（如 0x5~0x7）
@@ -946,23 +952,26 @@ class CANTest_All(DbcParser,  PaasWeb):
 
         # savefile to new name
         # file = file.replace('.xlsx','_' + time.strftime("%Y_%m_%d_%H%M", time.localtime()) +'.xlsx')
-        self.test_result_file = os.path.join(self.output_path,'TSP_CAN_GB_Test_Result_' + time.strftime("%Y_%m_%d_%H%M", time.localtime()) +'.xlsx')
+        self.test_result_file = os.path.join(self.output_path,'TSP_CAN_Test_Result_' + time.strftime("%Y_%m_%d_%H%M", time.localtime()) +'.xlsx')
         wb.save(self.test_result_file)
         self.logger.info(f'finished summary generation, saved summary to file: {self.test_result_file}')
     
     def run_test_all(self):
-        self.run_can_test()
+        self.read_test_data()
+        # self.run_can_test_combined_signal()
         if not self.should_continue():
             self.logger.info("Test stopped by user during test all")
             return
-        self.run_can_test_combined_signal()
+        self.run_can_test_one_signal()
         self.add_summary()
+        
     def run_test_all_temp(self):
         self.run_can_test_combined_signal()
     
-    def re_generate_report(self):
-        
-        for i in range(10):
+    def re_generate_report(self, debug=False):
+        self.read_test_data()
+        # for i in range(10):
+        for i in range(7):
             tag = f"combined_{i}"
             print(f"Processing tag: {tag}")
             self.result = json.load(open(os.path.join(self.log_dir, f'retrieved_data_{tag}.json'), 'r', encoding='gbk'))
@@ -970,28 +979,25 @@ class CANTest_All(DbcParser,  PaasWeb):
                 self.logger.warning(f"No result found for tag: {tag}, skipping report generation")
                 continue
             df = pd.read_excel(os.path.join(self.log_dir, f'df_send_{tag}.xlsx'))
-            self.parse_result(df, tag=tag)
+            self.parse_result(df, tag=tag,debug=debug)
         
-        for i in range(8):
+        for i in range(11):
             tag = f"round_{i}"
             print(f"Processing tag: {tag}")
-            self.result = json.load(open(os.path.join(self.log_dir, f'retrieved_data_{tag}.json'), 'r', encoding='gbk'))
+            self.result = json.load(open(os.path.join(self.log_dir, f'retrieved_data_{tag}.json'), 'r', encoding='utf-8'))
             df = pd.read_excel(os.path.join(self.log_dir, f'df_send_{tag}.xlsx'))
-            self.parse_result(df, tag=tag)
+            self.parse_result(df, tag=tag,debug=debug)
         self.add_summary()
 
 if __name__ == "__main__":
-    DbcFilePath = "./dbc/ME11.dbc"
     test_db = CANTest_All()
-    test_db.connect_tsmaster()
-    test_db.read_test_data("paas_config\TSP_Test_Config_Data_EV48_with_attr.xlsx")
-    # test_db.get_test_data()
-    test_db.run_can_test_combined_signal()
-    test_db.run_can_test_one_signal()
-    test_db.add_summary()
+    # test_db.connect_tsmaster(canfd=False)
+    # test_db.run_can_test_combined_signal()
+    # test_db.run_can_test_one_signal()
+    # test_db.add_summary()
     
     # test_db.run_test_all()
-    # test_db.re_generate_report()
+    test_db.re_generate_report()
     # test_db.run_can_test()
     # test_db.run_can_test_combined_signal()
     # test_db.disconnect_tsmaster()
