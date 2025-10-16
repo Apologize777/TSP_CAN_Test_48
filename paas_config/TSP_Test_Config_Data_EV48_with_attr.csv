@@ -1,0 +1,390 @@
+﻿数据项名称,GB要求,信号名称,数据项编码,数据项类型名称,数据项类型编码,value_tpye,resolution,min_value,max_value,unit
+ICCID,SIM卡ICCID号（ICCID应为终端从SIM卡获取的值，不应该认为填写或修改）,6467468,ICCID,车辆登入,0x01,,,,,
+可充电储能子系统数,可充电储能子系统数n,1,storageSubsystems,车辆登入,0x01,,,,,
+可充电储能系统编码长度,可充电储能系统编码长度m，“0”表示不上传该编码,24,codeLen,车辆登入,0x01,,,,,
+可充电储能系统编码,"n*m, 可充电储能系统编码为终端从车辆获取的值，可以直接提供（把编码填写在报文解析说明中），不一定通过CAN解析获得",1,energyStorageSubsystemsCode,车辆登入,0x01,,,,,
+车辆状态,0x01:启动，0x02:熄火，0x03:其他状态，0xFE:异常，0xFF:无效,"VCU_PtSt/:[0,2],[0,2],[1,1],[2,1],[3,1],[4,1],[5,3],[6,0xFF]",vehicleState,整车数据,0x01,enum,1,0,7,
+充电状态,0x01：停车充电；0x02：行驶充电；0x03：未充电状态；0x04：充电完成，0xFE:异常，0xFF:无效,"VCU_ChrgSts/MCU_Motortorque/BMS_Batterycurrent:[0,0,-1.1,3],[1,-2.5,0,3],[2,-2.5,-1.1,2],[2,-2.5,-1,1],[3,-2.5,-1,1],[4,-1,-1.1,4],[5,2,1,3]",chargeState,整车数据,0x01,enum,,,,
+运行模式,0x01: 纯电；0x02：混动；0x03：燃油；0xFE:异常；0xFF:无效,1,runningMode,整车数据,0x01,enum,,,,
+车速,"有效值范围：0～2200（表示0 km/h～220 km/h），最小计量单元：0.1km/h，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",VCU_VehicleSpd,speed,整车数据,0x01,float,0.01,0,220,km/h
+累计里程,"有效值范围：0～9999999（表示0km～999999.9km），最小计量单元：0.1km。
+“0xFF, 0xFF, 0xFF,0xFE”表示异常，“0xFF,0xFF,0xFF,0xFF”表示无效。",TotalOdometer,kilometer,整车数据,0x01,int,1,0,4194303,
+总电压,"有效值范围：0～10000（表示0V～1000V），最小计量单元：0.1V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","BMS_Packtotalcellnum/B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[3,1,3,4,5,12]",totalVoltage,整车数据,0x01,int,,,,
+总电流,"有效值范围： 0～20000（偏移量1000A，表示-1000A～+1000A），最小计量单元：0.1A，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_Batterycurrent,current,整车数据,0x01,float,0.1,-500,1000,A
+SOC,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0xFE”表示异常，“0xFF”表示无效。,BMS_Batterysoc,SOC,整车数据,0x01,float,0.1,0,100,%
+DC-DC状态,0x01：工作；0x02：断开，0xFE:异常，0xFF:无效,"IPU_DCDCoperatingmode/:[0,2],[1,2],[2,1],[3,0XFE],[4,0XFE]",dc_dc,整车数据,0x01,enum,1,0,7,
+档位,0x00:停车P档;0x01:空档;0x02:自动D档;0x03:倒挡,"VCU_ActualGear/VCU_ParkState/VCU_BPStatus/VCU_APStatus:[1,0,0,1,1],[0,1,1,1,0],[2,0,2,1,2],[3,0,1,1,3]",gear,整车数据,0x01,enum,,,,
+档位制动力,0x01：有制动力，0x00：无制动力,"VCU_ActualGear/VCU_ParkState/VCU_BPStatus/VCU_APStatus:[1,0,0,1,0],[0,1,1,1,0],[2,0,2,1,0],[3,0,1,0,1]",brakeForce,整车数据,0x01,enum,,,,
+档位驱动力,0x01：有驱动力，0x00：无驱动力,"VCU_ActualGear/VCU_ParkState/VCU_BPStatus/VCU_APStatus:[1,0,0,1,0],[0,1,1,1,0],[2,0,2,1,1],[3,0,1,0,0]",driveForce,整车数据,0x01,enum,,,,
+绝缘电阻,有效范围0~60000（表示0KΩ~60000KΩ），最小计量单元：1KΩ,BMS_Batinsulatresistance,resistance,整车数据,0x01,int,5,0,5115,kΩ
+加速踏板行程值,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0xFE”表示异常，“0xFF”表示无效。,VCU_APStatus,throttle,整车数据,0x01,int,1,0,100,
+制动踏板状态,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0”表示制动关的状态；在无具体行程值情况下，用“0x065”即“101”表示制动有效状态，“0xFE”表示异常，“0xFF”表示无效。,"VCU_BPStatus/VCU_BrkPdlPos:[0,47,0],[1,47,47],[2,47,0XFE],[1,0,101],[1,100,100]",brake,整车数据,0x01,,,,,
+驱动电机个数,有效值范围1～253,1,numberOfDriveMotors,驱动电机数据,0x02,,,,,
+驱动电机序号,驱动电机顺序号，有效值范围1～253,1,motorIndex,驱动电机数据,0x02,,,,,
+驱动电机状态,0x01：耗电；0x02：发电；0x03：关闭状态；0x04：准备状态；0xFE：异常，0xFF：无效。,"MCU_MotorState/VCU_PtSt/VCU_ChrgSts:[0,0,0,3],[0,0,1,3],[0,1,2,4],[1,2,2,1],[2,3,3,2]",state,驱动电机数据,0x02,enum,,,,
+驱动电机控制器温度,有效值范围：0～250 （数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,MCU_Igbttemp,tempCtl,驱动电机数据,0x02,int,1,-40,210,℃
+驱动电机转速,"有效值范围：0～65531（数值偏移量20000表示-20000 r/min～45531 r/min），最小计量单元：1r/min，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",MCU_Motorspd,rotateSpeed,驱动电机数据,0x02,int,1,-15000,45531,rpm
+驱动电机转矩,"有效值范围：0～65531（数值偏移量20000表示-2000N*m～4553.1N*m），最小计量单元：0.1N*m，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",MCU_Motortorque,torque,驱动电机数据,0x02,float,0.5,-500,1547.5,Nm
+驱动电机温度,有效值范围：0～250 （数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,MCU_Motortemp,tempMotor,驱动电机数据,0x02,int,1,-40,210,℃
+电机控制器输入电压,"有效值范围：0～60000（表示0V～6000V），最小计量单元：0.1V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",MCU_Busvolt,InputVoltage,驱动电机数据,0x02,int,1,0,4095,V
+电机控制器直流母线电流,"有效值范围： 0～20000（数值偏移量1000A，表示-1000A～+1000A），最小计量单元：0.1A，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",MCU_Buscurrent,dcBusCurrent ,驱动电机数据,0x02,int,1,-500,1000,A
+定位状态,内容包含：定位是否有效；南/北纬；东/西经,1,state,车辆位置,0x05,,,,,
+经度,精确到百万分之一度,0,longitude,车辆位置,0x05,,,,,
+纬度,精确到百万分之一度,0,latitude,车辆位置,0x05,,,,,
+最高电压电池子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_Maxvoltcellpacknum,voltageMaxSystemId,极值数据,0x06,int,1,1,31,
+最高电压电池单体代号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,"B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[1,7,8,9,3],[1,6,11,8,2]",voltageMaxCellIndex,极值数据,0x06,int,1,1,250,
+电池单体电压最高值,"有效值范围：0～15000（表示0V～15V），最小计量单元：0.001V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[1,7,8,9,9],[1,6,11,8,11]",voltageMax,极值数据,0x06,float,0.001,0,65.535,V
+最低电压电池子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_Minvoltcellpacknum,voltageMinSystemId,极值数据,0x06,int,1,1,31,
+最低电压电池单体代号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,"B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[1,7,8,9,1],[1,6,11,8,1]",voltageMinCellIndex,极值数据,0x06,int,1,1,250,
+电池单体电压最低值,"有效值范围：0～15000（表示0V～15V），最小计量单元：0.001V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[1,7,8,9,7],[1,6,11,8,6]",voltageMin,极值数据,0x06,float,0.001,0,65.535,V
+最高温度子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_Maxtempcellpacknum,tempMaxSystemId,极值数据,0x06,int,1,1,31,
+最高温度探针序号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,"B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[1,21,22,23,24,25,26,27,7],[1,26,29,19,22,23,24,25,2],[1,26,29,31,22,23,24,25,3]",tempMaxCellIndex,极值数据,0x06,int,1,1,255,
+最高温度值,有效值范围：0～250（数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,"B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[1,21,22,23,24,25,26,27,27],[1,26,29,19,22,23,24,25,29],[1,26,29,31,22,23,24,25,31]",tempMax,极值数据,0x06,float,0.5,-40,87.5,℃
+最低温度子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_Mintempcellpacknum,tempMinSystemId,极值数据,0x06,int,1,1,31,
+最低温度探针序号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,"B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[1,21,22,23,24,25,26,27,1],[1,26,29,19,22,23,24,25,3],[1,26,29,31,22,23,24,25,4]",tempMinCellIndex,极值数据,0x06,int,1,1,255,
+最低温度值,有效值范围：0～250（数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,"B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[1,21,22,23,24,25,26,27,21],[1,26,29,19,22,23,24,25,19],[1,26,29,31,22,23,24,25,22]",tempMin,极值数据,0x06,float,0.5,-40,87.5,℃
+最高报警等级,0x00:无故障;0x01:1级故障;0x02:2级故障;0x03:3级故障,"MCU_ERR_Code/MCU_MotorFaultTotalNum/VCU_FAULTLEVEL:[65535,1,1,1],[256,1,2,2],[135,1,3,3]",level,报警数据,0x07,enum,1,0,3,
+温度差异报警,0x01:温度差异报警；0x00：正常,BMS_Deltatemp,tempDiffAlm,报警数据,0x07,enum,1,0,3,
+电池高温报警,0x01:电池高温报警；0x00：正常,BMS_Overtemp,battHighTempAlm,报警数据,0x07,enum,1,0,3,
+车载储能装置类型过压报警,0x01:车载储能装置类型过压报警；0x00：正常,BMS_Packovervolt,storageOverVoltAlm,报警数据,0x07,enum,1,0,3,
+车载储能装置类型欠压报警,0x01:车载储能装置类型欠压报警；0x00：正常,BMS_Packudvolt,storageUnderVoltAlm,报警数据,0x07,enum,1,0,3,
+SOC低报警,0x01:SOC低报警；0x00：正常,BMS_Packlowsoc,socLowAlm,报警数据,0x07,enum,1,0,3,
+单体电池过压报警,0x01:单体电池过压报警；0x00：正常,BMS_Cellovervolt,cellOverVoltAlm,报警数据,0x07,enum,1,0,3,
+单体电池欠压报警,0x01:单体电池欠压报警；0x00：正常,BMS_Celludvolt,cellUnderVoltAlm,报警数据,0x07,enum,1,0,3,
+SOC过高报警,0x01:SOC过高报警；0x00：正常,BMS_Packhighsoc,socHighAlm,报警数据,0x07,enum,1,0,3,
+SOC跳变报警,0x01:SOC跳变报警；0x00：正常,BMS_Packfastchgsoc,socJumpAlm,报警数据,0x07,enum,1,0,3,
+可充电储能系统不匹配报警,0x01:可充电储能系统不匹配报警；0x00：正常,BMS_Batsysnotmtc,storageMismatchAlm,报警数据,0x07,enum,1,0,3,
+电池单体一致性差报警,0x01:电池单体一致性差报警；0x00：正常,BMS_Ucellincon,cellInconsistentAlm,报警数据,0x07,enum,1,0,3,
+绝缘报警,0x01:绝缘报警；0x00：正常,BMS_Lowinsres,insulationAlm,报警数据,0x07,enum,1,0,3,
+DC-DC温度报警,0x01:DC-DC温度报警；0x00：正常,IPU_DCDC_over_temp,dcDcTempAlm,报警数据,0x07,bool,1,0,1,
+制动系统报警,0x01:制动系统报警；0x00：正常,VCU_BrakSysWarn,brakeSysAlm,报警数据,0x07,bool,1,0,1,
+DC-DC状态报警,0x01:DC-DC状态报警；0x00：正常,"IPU_DCDCoperatingmode/:[0,0],[1,0],[2,0],[3,1],[4,1]",dcDcStatusAlm,报警数据,0x07,enum,1,0,7,
+驱动电机控制器温度报警,0x01:驱动电机控制器温度报警；0x00：正常,MCU_IGBT_overheat_warning,motorCtrlTempAlm,报警数据,0x07,bool,1,0,1,
+高压互锁状态报警,0x01:高压互锁状态报警；0x00：正常,BMS_HVilfault,highVoltageInterlockAlm,报警数据,0x07,enum,1,0,3,
+驱动电机温度报警,0x01:驱动电机温度报警；0x00：正常,MCU_Motor_overheat_warning,driveMotorTempAlm,报警数据,0x07,bool,1,0,1,
+车载储能装置类型过充,0x01:车载储能装置类型过充；0x00：正常,BMS_Packovercharge,storageOverChargeAlm,报警数据,0x07,enum,1,0,3,
+可充电储能装置故障总数 N1,N1个可充电储能装置故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,"BMS_FaultCode/VCU_FAULTLEVEL/BMS_BattFaultTotalNum:[1,1,255,1],[2,2,254,1]",n1,报警数据,0x07,,,,,
+可充电储能装置故障代码列表,扩展性数据，由厂商自行定义，可充电储能装置故障个数等于可充电储能装置故障总数N1。,"BMS_FaultCode/VCU_FAULTLEVEL/BMS_BattFaultTotalNum:[1,1,255,1],[2,2,254,2]",n1Data,报警数据,0x07,,,,,
+驱动电机故障总数 N2,N2个驱动电机故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,"MCU_ERR_Code/MCU_MotorFaultTotalNum/VCU_FAULTLEVEL:[65535,1,1,1],[256,1,2,1]",n2,报警数据,0x07,int,1,0,255,
+驱动电机故障代码列表,厂商自行定义，驱动电机故障个数等于驱动电机故障总数N2。,"MCU_ERR_Code/MCU_MotorFaultTotalNum/VCU_FAULTLEVEL:[65535,1,1,65535],[256,1,2,256]",n2Data,报警数据,0x07,int,1,0,65535,
+其他故障总数 N4,N4个其他故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,"VCU_FaultCode/VCU_FAULTLEVEL:[255,1,1],[128,2,1]",n4,报警数据,0x07,int,1,0,255,
+其他故障代码列表,厂商自行定义，故障个数等于故障总数N4。,"VCU_FaultCode/VCU_FAULTLEVEL:[255,1,255],[128,2,128]",n4Data,报警数据,0x07,int,1,0,255,
+可充电储能子系统个数,N个可充电储能子系统，有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,1,bms_B_GB_EPT,可充电储能装置电压数据,0x08,,,,,
+可充电储能子系统号,可充电储能子系统序号，有效值范围：1～250,1,subSystemId,可充电储能装置电压数据,0x08,,,,,
+可充电储能装置电压,模组电压1（1A）,BMS_Packvoltage,voltage,可充电储能装置电压数据,0x08,int,1,0,1000,V
+可充电储能装置电流,,BMS_Batterycurrent,current,可充电储能装置电压数据,0x08,float,0.1,-500,1138.3,A
+单体电池总数,,"BMS_Packtotalcellnum/B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[3,1,3,4,5,3]",batteryNum,可充电储能装置电压数据,0x08,,,,,
+单体电池电压,,"BMS_Packtotalcellnum/B2V_V_FrameNo/B2V_V_Cell_VoltN1/B2V_V_Cell_VoltN2/B2V_V_Cell_VoltN3:[3,1,3,4,5,3]",batteryVoltage,可充电储能装置电压数据,0x08,,,,,
+可充电储能子系统个数,可充电储能子系统数，有效值范围：1～250,1,bms_B_GB_EPT,可充电储能装置温度数据,0x09,,,,,
+可充电储能子系统号,可充电储能子系统序号，有效值范围：1～250,1,subSystemId;,可充电储能装置温度数据,0x09,,,,,
+可充电储能温度探针个数,"N个温度探针，有效值范围：1～65531，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","BMS_Packtotaltempnum/B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[7,1,26,26,26,26,26,26,26,7]",proberNum,可充电储能装置温度数据,0x09,,,,,
+可充电储能子系统各温度探针检测到的温度值,有效值范围：0～165 （数值偏移量40℃，表示-40℃～+125℃），最小计量单元：1℃，“0xFF”表示无效。,"BMS_Packtotaltempnum/B2V_T_FrameNo/B2V_T_Cell_TempN1/B2V_T_Cell_TempN2/B2V_T_Cell_TempN3/B2V_T_Cell_TempN4/B2V_T_Cell_TempN5/B2V_T_Cell_TempN6/B2V_T_Cell_TempN7:[7,1,26,26,26,26,26,26,26,26]",temp,可充电储能装置温度数据,0x09,,,,,
+车载终端设备型号,,1,deviceModel,上报车辆信息,0x1B,,,,,
+整车类型（车辆型号）,,1,vehicleType,上报车辆信息,0x1B,,,,,
+首次获取VIN时间,,1,firstTimeGetVin,上报车辆信息,0x1B,,,,,
+首次获取VIN的经度,,1,longitude,上报车辆信息,0x1B,,,,,
+首次获取VIN的纬度,,1,latitude,上报车辆信息,0x1B,,,,,
+ICCID,,6467468,iccid,上报车辆信息,0x1B,,,,,
+VIN码,,116626,vin,上报车辆信息,0x1B,,,,,
+车载终端IMEI,,123456,imei,上报车辆信息,0x1B,,,,,
+车载终端IMSI,,123456,imsi,上报车辆信息,0x1B,,,,,
+车载终端SIM/N,,123456,simN,上报车辆信息,0x1B,,,,,
+车载终端SN,,123456,sn,上报车辆信息,0x1B,,,,,
+车载终端硬件版本号,,CCM_SOC_Sofeware_num,hardwareVersion,上报车辆信息,0x1B,int,1,0,65535,
+车载终端软件版本号,,CCM_SOC_Hardware_num,softwareVersion,上报车辆信息,0x1B,int,1,0,65535,
+GW硬件版本号,,CCM_MCU_Sofeware_num,hardwareVersionGW,上报车辆信息,0x1B,int,1,0,65535,
+GW软件版本号,,CCM_MCU_Hardware_num,softwareVersionGW,上报车辆信息,0x1B,int,1,0,65535,
+BMS硬件版本号,,BMS_Hardwareversion,hardwareVersionBMS,上报车辆信息,0x1B,int,1,0,16777215,
+BMS软件版本号,,BMS_Softwareversion,softwareVersionBMS,上报车辆信息,0x1B,int,1,0,16777215,
+MCU硬件版本号,,MCU_Hardwareversion,hardwareVersionMCU,上报车辆信息,0x1B,int,1,0,16777215,
+MCU软件版本号,,MCU_Softwareversion,softwareVersionMCU,上报车辆信息,0x1B,int,1,0,16777215,
+IPU硬件版本号,,IPU_Hardware_num,hardwareVersionIPU,上报车辆信息,0x1B,int,1,0,65535,
+IPU软件版本号,,IPU_Sofeware_num,softwareVersionIPU,上报车辆信息,0x1B,int,1,0,65535,
+VCU硬件版本号,,VCU_Hardware_num,hardwareVersionVCU,上报车辆信息,0x1B,int,1,0,65535,
+VCU软件版本号,,VCU_Sofeware_num,softwareVersionVCU,上报车辆信息,0x1B,int,1,0,65535,
+BCM硬件版本号,,BCM_Hardware_num,hardwareVersionBCM,上报车辆信息,0x1B,int,1,0,65535,
+BCM软件版本号,,BCM_Sofeware_num,softwareVersionBCM,上报车辆信息,0x1B,int,1,0,65535,
+设备型号编号,详见后续章节终端型号定义,123456,model,自定义信息标志,0x8A,,,,,
+设备供电标识,0x01: 内部电池供电;0x00:外部电池供电,123456,chargeSource,自定义信息标志,0x8A,,,,,
+车载终端固件版本号,"车载终端的版本号: 高字节在前，低字节在后_x000D_
+2022/10/26：字符串格式，占位 5byte，填写版本号后 5byte，例如：01.01。该字段为客户定制要求，车辆监管平台已在“车辆信息”中展示，这里不需要重复展示。",123456,tboxVersion,自定义信息标志,0x8A,,,,,
+继电器状态,"从低位开始，0位：继电器1，1位：继电器2_x000D_
+（0：断开；1：闭合）_x000D_
+镁佳车机：设置无效 0xff",123456,relayState,自定义信息标志,0x8A,,,,,
+终端绑定状态,"0x01：已绑定；0x00：未绑定_x000D_
+镁佳车机：设置无效0xff",123456,bindState,自定义信息标志,0x8A,,,,,
+程序版本切换控制状态,0x01:锁车版本；0x00：非锁车版本,VCU_Version,ctlState,自定义信息标志,0x8A,enum,1,0,3,
+"锁车控制状态
+（VCU反馈状态）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速; 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockState,自定义信息标志,0x8A,enum,,,,
+本次充电电量,"精度0.01kwh, 在开始充电时间开始计算充电电量 w = u*i*t , 以1秒钟的计算频率. 电压取电池电压,电流取电池电流,下次充电重新计算.",BMS_SingleChrgEnergy,lastCharge,自定义信息标志,0x8A,float,0.1,0,6553.5,kwh
+"VCU版本号
+（软件版本号）","VCU版本号, 高字节在前，低字节在后_x000D_
+2022/10/26：字符串格式，占位8byte，填写VCU软件版本号后7byte，例如：SV01.01。该字段为客户定制要求，车辆监管平台已在“车辆信息”中展示，这里不需要重复展示。",VCU_Sofeware_num,vcuVersion,自定义信息标志,0x8A,int,1,0,65535,
+车辆快慢充标志,0x00：非充电；0x01：快充；0x02：慢充,"VCU_ChrgSts/:[0,0],[1,0],[2,2],[2,2],[3,1]",qcFlag,自定义信息标志,0x8A,enum,1,0,5,
+锁车控制标志（下行指令输入）,0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速; 0x07：动力阻断,"CCM_SpeedLimitLevel/CCM_StopPwrCmd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3],[6,0,6],[7,0,7]",lockFlag,自定义信息标志,0x8A,enum,,,,
+故障数,车辆每次上电后发生的不同故障数量累计,123456,faultCount,自定义信息标志,0x8A,,,,,
+"车型识别
+(车辆型号)",详见后续章节车辆型号定义,123456,vehicleType,自定义信息标志,0x8A,,,,,
+车载终端工作状态,"0x00: 无数据_x000D_
+0x01:工作_x000D_
+0x02: 休眠_x000D_
+0x03: 低电保护_x000D_
+0x04: 电源线未连接(设备被拔除)或(非低电保护下的电池供电）_x000D_
+其它值保留；OxFE:异常，0xFF:无效;_x000D_
+详见该章节后续内容",123456,tboxState,自定义信息标志,0x8A,,,,,
+车辆ON信号,0x00:无信号； 0x01:有信号；0xFE:异常，0xFF:无效；,"BCM_PowerSts/:[0,0],[1,0],[2,1],[3,0]",startOn,自定义信息标志,0x8A,enum,1,0,3,
+车载终端CAN唤醒状态,"0x00:未唤醒； _x000D_
+0x01:CAN唤醒（设备工作状态）；_x000D_
+0xFE:异常，0xFF:无效；",123456,tboxCanWakeup,自定义信息标志,0x8A,,,,,
+车载终端CAN0~3状态,"0x00:无数据； _x000D_
+0x01:有数据（CAN0_bit0;CAN1_bit1;CAN2_bit2;CAN3_bit3）_x000D_
+0xFE:异常，0xFF:无效；",123456,tboxCanState,自定义信息标志,0x8A,,,,,
+车辆小电瓶电压,"偏移量=0V；_x000D_
+分辨率=0.001V/bit 单位V_x000D_
+其它值保留，0xFE:异常，0xFF:无效；",VCU_PowerSupplyVoltag,startBatteryVoltage,自定义信息标志,0x8A,float,0.1,0,25.5,V
+车载终端内部电池电压,"偏移量=0V；_x000D_
+分辨率=0.001V/bit 单位V_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",123456,tboxBatteryVoltage,自定义信息标志,0x8A,,,,,
+双联路IP长度,"双链路IP长度n，有效值范围：0~250 ，0xFE：异常，0xFF：无效；如果有双联路需求，设置长度为固定值32 。_x000D_
+镁佳车机：设置为 0",123456,dualChannelLen,自定义信息标志,0x8A,,,,,
+双联路IP端口,"上传双链路IP端口（浮动） _x000D_
+示例：120.78.27.19:80 _x000D_
+如果“双联路IP长度”为0，则该字段不存在；如果“双联路IP长度”不为0，数据内容长度不够时，以0x00进行数据补齐。",123456,dualChannelEndpoint,自定义信息标志,0x8A,,,,,
+双链路状态,"0x00:关闭   1：开启    （下发状态）；_x000D_
+0xFE：异常，0xFF：无效；_x000D_
+镁佳车机：设置无效0xff",123456,dualChannelState,自定义信息标志,0x8A,,,,,
+保养提示,"0x00:正常   1：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,careRemindFlag,自定义信息标志,0x8A,,,,,
+缴费提示,"0x00:正常   1：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,renewRemindFlag,自定义信息标志,0x8A,,,,,
+年审提示,"0x00:正常   1：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,examineRemindFlag,自定义信息标志,0x8A,,,,,
+车载终端网络信号,"精度：0_x000D_
+偏移量：0_x000D_
+值类型：CSQ_x000D_
+OxFE:异常，0xFF:无效；",123456,networkSignal,自定义信息标志,0x8A,,,,,
+车载终端GPS工作状态,"0x00:正常；1：断开；2：短路_x000D_
+0xFE：异常，0xFF：无效；",123456,gpsStatus,自定义信息标志,0x8A,,,,,
+车载终端EMMC工作状态,"0x00:正常；1：异常_x000D_
+0xFE：异常，0xFF：无效；",123456,emmcStatus,自定义信息标志,0x8A,,,,,
+空调反馈电流,"精度：0.1；偏移量：0；单位：A_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；_x000D_
+镁佳车机：设置无效0xffff,改为上传功率，协议后段给出定义。",123456,airCurrent,自定义信息标志,0x8A,,,,,
+水泵故障,0x00:正常；0x01：故障，0xFE：异常，0xFF：无效,"VCU_MotWaterPumpStatus/:[0,255],[1,255]",waterPumpFailure,自定义信息标志,0x8A,enum,1,0,1,
+真空泵状态,"0x00:关闭；1：开启_x000D_
+0xFE：异常，0xFF：无效；_x000D_
+镁佳车机：设置无效0xff,协议后段给出真空泵系统故障标志。",123456,vacuumPumpStatus,自定义信息标志,0x8A,,,,,
+真空度,"精度：0.01；偏移量：0；单位：Bar_x000D_
+0xFE：异常，0xFF：无效；_x000D_
+镁佳车机：设置无效0xff,协议后段给出真空泵系统故障标志。",123456,vacuumDegree,自定义信息标志,0x8A,,,,,
+PTC工作状态,"0x00:关闭；_x000D_
+0x01:开启；_x000D_
+0xFE：异常，0xFF：无效；",AC_HeatState,ptcStatus,自定义信息标志,0x8A,bool,1,0,1,
+PTC继电器实际状态,"0x00:断开；_x000D_
+0x01:吸合；_x000D_
+0xFE：异常，0xFF：无效；_x000D_
+2023/12/28：需要反馈两个PTC的实际状态","VCU_PTC2RelSta/VCU_PTC1RelSta:[1,1,17],[1,0,16],[0,1,1],[0,0,0],[2,0,32],[2,3,35],[3,4,52]",ptcRelayStatus,自定义信息标志,0x8A,,,,,
+动力电池加热继电器状态,0x00:断开状态；0x01:吸合状态；0xFE：异常，0xFF：无效；,"BMS_Heatrelaystatus/:[0,254],[1,1],[2,0],[3,254],[4,254]",batteryHeatingRelay,自定义信息标志,0x8A,enum,1,0,4,
+快充继电器粘连故障,0x00:正常；0x01:故障；0xFE：异常，0xFF:无效；,"VCU_DcChrgRlySts/:[0,0],[1,0],[2,1],[3,1]",fastChargingFault,自定义信息标志,0x8A,enum,1,0,3,
+空调工作状态,"0x00:准备（关闭）；
+0x01:工作；
+0x02:故障；
+0xFE：异常，0xFF：无效；","AC_FaultStatus/AC_HAVCState:[0,1,0],[0,2,1],[1,1,2],[1,2,2]",airState,自定义信息标志,0x8A,enum,1,0,1,
+手刹状态,0x00:无效；0x01:有效；0xFE：异常，0xFF：无效；,VCU_ParkState,handBrakeStatus,自定义信息标志,0x8A,enum,1,0,3,
+动力电池保养维护标志,"0x00:未请求保养维护；_x000D_
+0x01:请求保养维护；_x000D_
+0xFE：异常，0xFF：无效；",CCM_BattMaintainCtrCmd,batteryMaintenanceFlag,自定义信息标志,0x8A,bool,1,0,1,
+动力电池保养维护状态,"0x00:未进行保养维护；_x000D_
+0x01:保养维护中；_x000D_
+0x02:保养维护失败；_x000D_
+0x03:保养维护完成；0xFE：异常，0xFF：无效；",CCM_BattMaintainSts,batteryMaintenanceStatus,自定义信息标志,0x8A,enum,1,0,3,
+语音报警模块在线状态,"0x00:在线；_x000D_
+0x01:离线；_x000D_
+0xFE：异常，0xFF：无效；_x000D_
+镁佳车机：设置无效0xff",123456,voiceAlarmOnline,自定义信息标志,0x8A,,,,,
+动力电池实时许用放电功率,"偏移量：0；_x000D_
+分辨率：0.1   单位：Kw；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_Realtimealowdischapower,batteryDischargePower,自定义数据采集标志,0x8B,float,0.1,0,409.5,Kw
+BMS自检状态,0x00: void;0x01: 未完成;0x02: 已完成;0x03: 初始化失败;0xFE:异常，0xFF:无效；,BMS_Initstatus,bmsSelfTestStatus,自定义数据采集标志,0x8B,enum,1,0,3,
+BMS运行模式,"0x00:Init,
+0x01:HV_Standby，
+0x02:Reserved,
+0x03:HV_Ready,
+0x04:AC_Charging,
+0x05:DC_Chariging,
+0x06:V2V discharging,
+0xFE:异常，0xFF:无效；",BMS_HVBattSt,bmsOperationMode,自定义数据采集标志,0x8B,enum,1,0,7,
+动力电池当前电量kWh,"偏移量：0；_x000D_
+分辨率：0.1   单位：kWh；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_SOE,batteryQuantity,自定义数据采集标志,0x8B,float,0.1,0,102.3,kWh
+本次（实时）充电电量 kWh,"偏移量：0；_x000D_
+分辨率：0.1   单位：kWh；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_SingleChrgEnergy,lastChargingCapacity,自定义数据采集标志,0x8B,float,0.1,0,6553.5,kwh
+SOH（电池健康度）,"偏移量：0；_x000D_
+分辨率：0.1   单位：%；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_Batterysoh,soh,自定义数据采集标志,0x8B,float,0.1,0,100,%
+BMS正极接触器状态,"0x00: 初始化,
+0x01: 闭合,
+0x02: 断开,
+0x03: 粘连,
+0x04: 无法闭合,
+0xFE:异常，0xFF:无效；",IPU_Mainrelayposistatus,bmsPositiveStatus,自定义数据采集标志,0x8B,enum,1,0,7,
+BMS负极接触器状态,"0x00: 初始值,
+0x01: 断开,
+0x02: 闭合,
+0x03: 粘连,
+0x04: 无法闭合,
+0xFE:异常，0xFF:无效；",BMS_Mainrelaynega_status,bmsCathodeStatus,自定义数据采集标志,0x8B,enum,1,0,7,
+充电模式,"0x00: Init（初始化）,
+0x01: not charging/discharging（不充电/放电）,
+0x02: AC charging（交流充电）,
+0x03: DC charging（直流充电）,
+0x04: charging completed（充电完成）,
+0x05: charging error（充电错误）,
+0xFE:异常，0xFF:无效；",VCU_ChrgSts,chargingMode,自定义数据采集标志,0x8B,enum,1,0,5,
+实时充电电流请求值,"偏移量：1000(表示-1000A～+1000A)；_x000D_
+分辨率：0.1   单位：A；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_BattInfo4_DCChargReqCurr,chargingCurrentRequest,自定义数据采集标志,0x8B,float,0.1,0,1000,A
+实时充电电压请求值,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_BattInfo4_DCChargReqVol,chargingVoltageRequest,自定义数据采集标志,0x8B,float,0.1,0,6553.5,V
+实时直流充电电压,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_BattInfo4_MachPutVolt,chargingVoltage,自定义数据采集标志,0x8B,float,0.1,0,6553.5,V
+实时直流充电电流,"偏移量：1000(表示-1000A～+1000A)；_x000D_
+分辨率：0.1   单位：A；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",BMS_BattInfo4_MachPutCurr,chargingCurrent,自定义数据采集标志,0x8B,float,0.1,0,1000,A
+快充接触器控制命令,"0x00: 断开,
+0x01: 闭合,
+0x02: 粘连,
+0x03: 无法闭合,
+0xFE:异常，0xFF:无效；",VCU_DcChrgRlySts,fastChargingCtlCmd,自定义数据采集标志,0x8B,enum,1,0,3,
+快充口负极触点温度,"偏移量：-40；_x000D_
+分辨率：1   单位：℃；",BMS_DEG_DCcharsockettemp2,negativeTempFastChargingPort,自定义数据采集标志,0x8B,int,1,-40,210,℃
+快充口正极触点温度,"偏移量：-40；_x000D_
+分辨率：1   单位：℃；",BMS_DEG_DCcharsockettemp1,positiveTempFastChargingPort,自定义数据采集标志,0x8B,int,1,-40,210,
+DCDC输出电压,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",IPU_DCDCrealtimeopvolt,dcdcOutputVoltage,自定义数据采集标志,0x8B,float,0.1,0,409.5,V
+DCDC输出电流,"偏移量：0；_x000D_
+分辨率：0.1   单位：A；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",IPU_DCDCrealtimeopcurr,dcdcOutputCurrent,自定义数据采集标志,0x8B,float,0.1,0,409.5,A
+DCDC工作温度,"偏移量：-40；_x000D_
+分辨率：1   单位：℃；",IPU_DCDCbodytemp,dcdcOperatingTemperature,自定义数据采集标志,0x8B,int,1,-40,210,℃
+HCM工作使能状态,"0x00: void,
+0x01: 恒流充电,
+0x02: 恒压充电,
+0x03: 充电完成,
+0xFE:异常，0xFF:无效；",IPU_Workstatus,hcmWorkingEnableStatus,自定义数据采集标志,0x8B,enum,1,0,3,
+快充接触器状态,"0x00: 断开,
+0x01: 闭合,
+0x02: 粘连,
+0x03: 无法闭合,
+0xFE:异常，0xFF:无效；",VCU_DcChrgRlySts,fastChargingContactorStatus,自定义数据采集标志,0x8B,enum,1,0,3,
+高压环路互锁状态,"0x00: 正常_x000D_
+0x01: 故障_x000D_
+0xFE:异常，0xFF:无效；",IPU_IPUHVILSta,highVoltageLoopInterlockStatus,自定义数据采集标志,0x8B,bool,1,0,1,
+MCU状态,"0x00: disable（禁用）,
+0x01: enable（启用）,
+0xFE:异常，0xFF:无效；",MCU_Motoropermode,mcuStatus,自定义数据采集标志,0x8B,int,1,0,8,
+CP占空比,"有效值：0-100，0xFE:异常，0xFF:无效；_x000D_
+分辨率：1  单位：%",IPU_CPdutycycle,cpDutyCycle,自定义数据采集标志,0x8B,int,1,0,100,
+OBC输入充电电流,"偏移量：1000(表示-1000A～+1000A)；_x000D_
+分辨率：0.1   单位：A；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",IPU_OBCinputcurrent,obcInputChargingCurrent,自定义数据采集标志,0x8B,float,0.1,0,1000,A
+OBC输入充电电压,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；",IPU_OBCinputvoltage,obcInputChargingVoltage,自定义数据采集标志,0x8B,float,0.1,0,6553,V
+OBC输出充电电流,"偏移量：1000(表示-1000A～+1000A)；_x000D_
+分辨率：0.1   单位：A；",IPU_OBC_output_current,obcOutputChargingCurrent,自定义数据采集标志,0x8B,float,0.1,0,1000,A
+OBC输出充电电压,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；",IPU_OBC_output_voltage,obcOutputChargingVoltage,自定义数据采集标志,0x8B,float,0.1,0,6553,V
+低压蓄电池电压值,"偏移量：0；_x000D_
+分辨率：0.1   单位：V；_x000D_
+其它值保留，OxFFFE:异常，0xFFFF:无效；",VCU_PowerSupplyVoltag,lowVoltageBatteryVoltageValue,自定义数据采集标志,0x8B,float,0.1,0,25.5,V
+VCU对冷却系统开关使能(水泵\风扇),"0x00: 正常运行；
+0x01: PWM信号线输入占空比大于80%-正常全速；
+0x02: PWM信号线悬空或与VBAT(+)短接故障；
+0x03: 空转故障；
+0x04: 堵转故障；
+0x05: 过压/欠压故障；
+0x06: 过流故障；
+0x07: 过温故障,
+0x08: 半堵转,
+0x09: PWM信号线输入占空比小于20%-正常停止,
+0x0A: PWM信号线与GND(-)短接故障,
+0xFE:异常，0xFF:无效；",VCU_MotWaterPumpStatus,vcuEnablesCoolingSystemSwitch,自定义数据采集标志,0x8B,enum,1,0,10,
+VCU对MCU请求转矩,"偏移量：-500；_x000D_
+分辨率：0.1   单位：Nm；",VCU_Tqreq,vcuRequestsTorqueFromMCU,自定义数据采集标志,0x8B,float,0.1,-500,6053.4,Nm
+指示动力系统READY状态,"0x00: Init/Afterrun,
+0x01: Standby,
+0x02: HV Ready,
+0x03: Drive/Remote Drive,
+0x04:Charging or Discharging,
+0x05: Diagnostic,
+0xFE:异常，0xFF:无效；",VCU_PtSt,indicatingPowerSystem,自定义数据采集标志,0x8B,enum,1,0,7,
+VCU硬件版本号,如果字段无法获取，以 0x00 进行填充；,VCU_Hardware_num,vcuHardwareVersionNumber,自定义数据采集标志,0x8B,int,1,0,65535,
+VCU软件版本号,如果字段无法获取，以 0x00 进行填充；,VCU_Sofeware_num,vcuSoftwareVersionNumber,自定义数据采集标志,0x8B,int,1,0,65535,
+BMS软件版本号,高字节在前低字节在后，如果字段无法获取，以 0x00 进行填充；,BMS_Softwareversion,bmsSoftwareVersionNumber,自定义数据采集标志,0x8B,int,1,0,16777215,
+OBC硬件版本号,与IPU硬件版本号保持一致，高字节在前低字节在后，如果字段无法获取，以 0x00 进行填充；,IPU_Hardware_num,obcHardwareVersionNumber,自定义数据采集标志,0x8B,int,1,0,65535,
+OBC软件版本号,与IPU软件版本号保持一致，高字节在前低字节在后，如果字段无法获取，以 0x00 进行填充；,IPU_Sofeware_num,obcSoftwareVersionNumber,自定义数据采集标志,0x8B,int,1,0,65535,
+空调制冷功率,"精度：0.1_x000D_
+单位：KW_x000D_
+有效值：0~25.5",EAS_Crtpwr,airConditioningCoolingPower,自定义数据采集标志,0x8B,float,0.1,0,25.5,Kw
+真空泵系统故障标志,"0x00: 正常_x000D_
+0x01: 故障_x000D_
+0xFE:异常，0xFF:无效；",VCU_VacumPumpFault,vacuumPumpSystemFaultSign,自定义数据采集标志,0x8B,bool,1,0,1,
+整车防盗状态,0x00：未设置；0x01：预设防；0x02：设防；0x03：报警,BCM_VehAlrmSysSt,antiTheftStatus,自定义整车状态,0x90,enum,1,0,3,
+高压状态,0x01:高压上电；0x02:高压下电,VCU_Hvpower,highVoltageState,自定义整车状态,0x90,enum,1,0,3,
+程序版本切换控制状态,0x01:锁车版本；0x00：非锁车版本,VCU_Version,versionControlStatus,自定义整车状态,0x90,enum,1,0,3,
+"锁车控制标志
+（下行指令输入）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,CCM_SpeedLimitLevel,lockControlSign,自定义整车状态,0x90,enum,1,0,3,
+"锁车控制状态
+（VCU反馈状态）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockControlStatus,自定义整车状态,0x90,enum,1,0,3,
+保养提示,"0x00:正常   0x01：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,maintenanceTips,自定义整车状态,0x90,,,,,
+缴费提示,"0x00:正常   0x01：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,paymentPrompt,自定义整车状态,0x90,,,,,
+年审提示,"0x00:正常   0x01：提示中_x000D_
+0xFE：异常，0xFF：无效；",123456,promptForAnnualReview,自定义整车状态,0x90,,,,,
+动力电池保养维护标志,"0x00:未请求保养维护_x000D_
+0x01:请求保养维护",CCM_BattMaintainCtrCmd,batteryMaintenanceMark,自定义整车状态,0x90,bool,1,0,1,
+动力电池保养维护状态,"0x00:未进行保养维护,
+0x01:保养维护中,
+0x02:保养维护失败,
+0x03:保养维护完成",CCM_BattMaintainSts,batteryMaintenanceStatus,自定义整车状态,0x90,enum,1,0,3,
+剩余续航里程,0~9999，单位公里,CCM_RemaRangeDisp,remainingMileage,自定义整车状态,0x90,int,1,0,800,
+剩余电量SOC,0~100，百分比,BMS_Batterysoc,remainingPower,自定义整车状态,0x90,float,0.1,0,100,%
+充/放电枪连接状态,0x00：未知;0x01：未连接;0x02：交流枪连接;0x03：直接枪连接;0x04：连接错误,VCU_ChrgCnctrSts,chargingDisConnStatus,自定义整车状态,0x90,enum,1,0,7,
+充电状态,0x00：未知;0x01：未充电;0x02：交流充电;0x03：直流充电;0x04：充电完成;0x05：充电错误,VCU_ChrgSts,stateOfCharge,自定义整车状态,0x90,enum,1,0,5,
+充电目标电量,"范围：0 ~ 100 _x000D_
+系数：1 %_x000D_
+0xFE：Init_x000D_
+0xFF：SNA/Fault",VCU_ChrgSocTarSp,chargingTargetPower,自定义整车状态,0x90,int,1,0,100,
+剩余充电时间,"0~1440，单位分钟_x000D_
+【仅充电状态为交流充电或直流充电时有效，无效时填充0xffff】","VCU_ChrgSts/BMS_Remainingchargetime:[0,60,0XFFFF],[1,59,0XFFFF],[2,60,60],[2,1440,1440],[3,1,1],[4,60,0XFFFF]",remainingChargingTime,自定义整车状态,0x90,int,1,0,1440,min
+充电电流,"交流：0~16，单位A_x000D_
+直流：0~125，单位A_x000D_
+【仅充电状态为交流充电或直流充电时有效，无效时填充0xff】","VCU_ChrgSts/BMS_Batterycurrent:[0,-1.1,0XFF],[1,0,0XFF],[2,-1.1,-1.1],[2,-1,-1],[3,-1,-1],[4,-1.1,0XFF],[3,1,1]",chargingCurrent,自定义整车状态,0x90,float,0.1,-500,1138.3,A
+充电电压,"交流：90~264,单位V_x000D_
+直流：260~385,单位V_x000D_
+【仅充电状态为交流充电或直流充电时有效，无效时填充0xffff】","VCU_ChrgSts/BMS_Packvoltage:[0,60,0XFFFF],[1,59,0XFFFF],[2,90,90],[2,264,264],[3,385,385],[4,4,0XFFFF]",chargingVoltage,自定义整车状态,0x90,int,1,0,1023,V
+左前轮胎气压,"分辨率：0.03_x000D_
+有效值：0.0 ~ 5.10_x000D_
+单位：Bar",TPMS_tyrepressure_FL,leftFrontTirePressure,自定义整车状态,0x90,float,0.03,0,5.1,Bar
+右前轮胎气压,"分辨率：0.03_x000D_
+有效值：0.0 ~ 5.10_x000D_
+单位：Bar",TPMS_tyrepressure_FR,rightFrontTirePressure,自定义整车状态,0x90,float,0.03,0,5.1,Bar
+左后轮胎气压,"分辨率：0.03_x000D_
+有效值：0.0 ~ 5.10_x000D_
+单位：Bar",TPMS_tyrepressure_RL,rearLeftTirePressure,自定义整车状态,0x90,float,0.03,0,5.1,Bar
+右后轮胎气压,"分辨率：0.03_x000D_
+有效值：0.0 ~ 5.10_x000D_
+单位：Bar",TPMS_tyrepressure_RR,rearRightTirePressure,自定义整车状态,0x90,float,0.03,0,5.1,Bar
+空调开启/关闭状态,0x01:关；0x02:开,AC_HAVCState,airConditioningSwitch,空调状态,0x92,enum,1,0,3,
+循环模式,0x01：内循环，0x02：外循环,"AC_FreshReciState/:[0,2],[1,1],[2,255]",cycleMode,空调状态,0x92,enum,1,0,3,
+吹风模式,0x01：吹面，0x02：吹脚，0x03：吹面吹脚，0x04：吹脚吹窗，0x05：吹窗,"AC_AIRdistributionMode/:[0,1],[1,3],[2,2],[3,4],[4,5]",airOutletMode,空调状态,0x92,enum,1,0,7,
+空调制冷状态,0x01:关；0x02:开,"AC_ACstate/:[0,1],[1,2]",refrigerationSwitch,空调状态,0x92,enum,1,0,3,
+空调加热状态,0x01:OFF；0x02:ON,AC_HeatState,heatingSwitch,空调状态,0x92,bool,1,0,1,
+一键除霜状态,0x01:OFF；0x02:ON,AC_FrontDefrostState,defrostSwitch,空调状态,0x92,bool,1,0,1,
+空调风量档位状态,0x01~0x07：7个档位，默认反馈0x07,AC_BlowerLevel,airVolumeAdjustment,空调状态,0x92,int,1,0,7,
+空调温度设置反馈（值和CAN上差1）,0x00:低；0x03:中；0x06:高，三个档位,AC_LeftSetTemperature,thermoregulation,空调状态,0x92,int,1,0,255,

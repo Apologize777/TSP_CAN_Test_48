@@ -1,0 +1,99 @@
+﻿数据项名称,GB要求,CANID,信号名称,数据项编码,数据项类型名称,数据项类型编码,value_tpye,resolution,min_value,max_value,unit
+ICCID,SIM卡ICCID号（ICCID应为终端从SIM卡获取的值，不应该认为填写或修改）,/,89860623400006463129,ICCID,车辆登入,0x01,,,,,
+可充电储能子系统数,可充电储能子系统数n,/,1,storageSubsystems,车辆登入,0x01,,,,,
+可充电储能系统编码长度,可充电储能系统编码长度m，“0”表示不上传该编码,/,1,codeLen,车辆登入,0x01,,,,,
+可充电储能系统编码,"n*m, 可充电储能系统编码为终端从车辆获取的值，可以直接提供（把编码填写在报文解析说明中），不一定通过CAN解析获得",/,1,energyStorageSubsystemsCode,车辆登入,0x01,,,,,
+车辆状态,"0x01:启动,0x02:熄火,0x03:其他状态,0xFE:异常,0xFF:无效",CCU_VehInfo_BAC_0X1A0,VCU_PTActlOprtMode,vehicleState,整车数据,0x01,enum,1.0,0.0,7.0,
+充电状态,0x01：停车充电；0x02：行驶充电；0x03：未充电状态；0x04：充电完成，0xFE:异常，0xFF:无效,"BMS_10_DC_ChargeStates_BAC_0x15A
+IPU_OBC_1_State_BAC_0x238","BMS_DCS_ActOprtMode/IPU_OBC_ActlOprtMode/BMS_ActlExchgCurnt/ESC_VehicleSpeedV/ESC_VehicleSpeed:[5,0,0,1,2.025,0x01],[0,2,0,1,219.99375,0x01],[6,0,0,1,50.00625,0x04],[0,3,0,1,2.025,0x04],[0,0,0,1,2.025,0x03],[0,1,0,1,2.025,0x03],[0,4,0,1,2.025,0x03],[7,4,0,1,2.025,0x03],[5,0,-1,1,2.025,0x02],[0,3,-1,1,0.9375,0x04]",chargeState,整车数据,0x01,enum,,,,
+运行模式,0x01: 纯电；0x02：混动；0x03：燃油；0xFE:异常；0xFF:无效,/,1,runningMode,整车数据,0x01,enum,,,,
+车速,"有效值范围：0～2200（表示0 km/h～220 km/h），最小计量单元：0.1km/h，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",ESC_7_FuncStatus_BAC_0x125,"ESC_VehicleSpeed/ESC_VehicleSpeedV:[2.025,1,2.025],[219.99375,1,219.99375],[50.00625,1,50.00625]",speed,整车数据,0x01,float,0.05625,0.0,220.05,KPH
+累积里程,"有效值范围：0～9999999（表示0km～999999.9km），最小计量单元：0.1km。
+“0xFF, 0xFF, 0xFF,0xFE”表示异常，“0xFF,0xFF,0xFF,0xFF”表示无效。",,ICU_ICUTotalOdometer,kilometer,整车数据,0x01,float,0.1,0.0,1670000.0,KM
+总电压,"有效值范围：0～10000（表示0V～1000V），最小计量单元：0.1V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_2_BatState_BAC_0x12A,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,7]",totalVoltage,整车数据,0x01,float,,,,
+总电流,"有效值范围： 0～20000（偏移量1000A，表示-1000A～+1000A），最小计量单元：0.1A，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_1_MainState_BAC_0X11D,BMS_ActlExchgCurnt,current,整车数据,0x01,float,0.1,-1000.0,1000.0,A
+SOC,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0xFE”表示异常，“0xFF”表示无效。,BMS_2_BatState_BAC_0x12A,BMS_BatSOC_Rpt,SOC,整车数据,0x01,int,1.0,0.0,100.0,%
+DC-DC状态,"0x1:工作,0x2:断开,0xFE:异常,0xFF:无效",IPU_DCC_1_State_EPT_230,IPU_DCC_ActlOprtMode,dc_dc,整车数据,0x01,enum,1.0,0.0,7.0,
+档位制动力,0x01：有制动力；0x02：无制动力,,"VCU_BrkPedalPos/EHB_BrkPedlValVld:[0,1,0],[1,0,0],[1,1,1]",brakeForce,整车数据,0x01,enum,,,,
+档位驱动力,0x01：有驱动力；0x02：无驱动力,,VCU_AcclPedalPos,driveForce,整车数据,0x01,enum,1.0,0.0,1.0,
+档位,0x0:停车P档;0x01:空档;0x02:自动D档;0x03:倒挡,CCU_VehInfo_BAC_0X1A0,"VCU_VhclActlGearPos/VCU_VhclActlGearPosV:[0,1,0],[1,1,1],[2,1,2],[3,1,3]",gear,整车数据,0x01,enum,,,,
+绝缘电阻,有效范围0~60000（表示0KΩ~60000KΩ），最小计量单元：1KΩ,BMS_4_AC_ChargeState_EPT_0x145,BMS_IsoResistance,resistance,整车数据,0x01,float,0.02,0.0,40.94,MOhm
+加速踏板行程值,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0xFE”表示异常，“0xFF”表示无效。,VCU_D_Status_BAC_0X1B6,VCU_AcclPedalPos,throttle,整车数据,0x01,float,0.4,0.0,100.0,%
+制动踏板状态,有效值范围：0～100（表示0%～100%），最小计量单元：1%，“0”表示制动关的状态；在无具体行程值情况下，用“0x65”即“101”表示制动有效状态，“0xFE”表示异常，“0xFF”表示无效。,VCU_D_Status_BAC_0X1B6,"BCM_BrakePedalSta/EHB_BrkPedlValPercVld/EHB_BrkPedlValPerc:[1,1,0,0],[1,1,29,29],[1,1,77,77],[1,1,100,100]",brake,整车数据,0x01,,,,,
+驱动电机个数,有效值范围1～253,/,1,numberOfDriveMotors,驱动电机数据,0x02,,,,,
+驱动电机序号,驱动电机顺序号，有效值范围1～253,/,1,motorIndex,驱动电机数据,0x02,,,,,
+驱动电机状态,"0x01：耗电；0x02：发电；0x03：关闭状态；0x04：准备状态,0xFE:异常，0xFF:无效",VCU_DispInfo_BAC_0x106,VCU_DrvMotorSta,state,驱动电机数据,0x02,enum,1.0,0.0,4.0,
+驱动电机控制器温度,有效值范围：0～250 （数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,"INV_2_Value_EPT_0xF2
+INV_2_IgbtMaxTem",INV_2_IgbtMaxTem,tempCtl,驱动电机数据,0x02,int,1.0,-40.0,210.0,
+驱动电机转速,"有效值范围：0～65531（数值偏移量20000表示-20000 r/min～45531 r/min），最小计量单元：1r/min，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","INV_1_Value_EPT_0xF1
+INV_1_MotSpeed",INV_1_MotSpeed,rotateSpeed,驱动电机数据,0x02,int,1.0,-12000.0,20766.0,rpm
+驱动电机转矩,"有效值范围：0～65531（数值偏移量20000表示-2000N*m～4553.1N*m），最小计量单元：0.1N*m，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","INV_1_Value_EPT_0xF1
+INV_1_ActTorque",INV_1_ActTorque,torque,驱动电机数据,0x02,float,0.1,-819.2,819.0,Nm
+驱动电机温度,有效值范围：0～250 （数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,"INV_2_Value_EPT_0xF2
+INV_2_MotorMaxTem",INV_2_MotorMaxTem,tempMotor,驱动电机数据,0x02,int,1.0,-40.0,210.0,
+电机控制器输入电压,"有效值范围：0～60000（表示0V～6000V），最小计量单元：0.1V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","INV_2_Value_EPT_0xF2
+INV_2_InpVoltage",INV_2_InpVoltage,InputVoltage,驱动电机数据,0x02,int,1.0,0.0,1022.0,V
+电机控制器直流母线电流,"有效值范围： 0～20000（数值偏移量1000A，表示-1000A～+1000A），最小计量单元：0.1A，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。","INV_2_Value_EPT_0xF2
+INV_2_InpCurrent",INV_2_InpCurrent,dcBusCurrent ,驱动电机数据,0x02,float,0.1,-819.2,819.0,
+定位状态,内容包含：定位是否有效；南/北纬；东/西经,adb shell getprop persist.location.validity,1,state,车辆位置,0x05,,,,,
+经度,精确到百万分之一度,adb shell getprop persist.latitude,0,longitude,车辆位置,0x05,,,,,
+纬度,精确到百万分之一度,adb shell getprop persist.longitude,0,latitude,车辆位置,0x05,,,,,
+最高电压电池子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,/,1,voltageMaxSystemId,极值数据,0x06,,,,,
+最高电压电池单体代号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_7_CellVolt_EPT_0x22E,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,3]",voltageMaxCellIndex,极值数据,0x06,int,1.0,1.0,250.0,
+电池单体电压最高值,"有效值范围：0～15000（表示0V～15V），最小计量单元：0.001V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_7_CellVolt_EPT_0x22E,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,3.456]",voltageMax,极值数据,0x06,int,1.0,0.0,8191.0,mV
+最低电压电池子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,/,1,voltageMinSystemId,极值数据,0x06,,,,,
+最低电压电池单体代号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_7_CellVolt_EPT_0x22E,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,1]",voltageMinCellIndex,极值数据,0x06,int,1.0,1.0,250.0,
+电池单体电压最低值,"有效值范围：0～15000（表示0V～15V），最小计量单元：0.001V，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_7_CellVolt_EPT_0x22E,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,1.234]",voltageMin,极值数据,0x06,int,1.0,0.0,8191.0,mV
+最高温度子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,/,1,tempMaxSystemId,极值数据,0x06,,,,,
+最高温度探针序号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_5_BatTemp_EPT_0x1BA,"BMS_TotalTempProbe/BMS_TempProbe_Index/BMS_TempProbe0/BMS_TempProbe1/BMS_TempProbe2/BMS_TempProbe3/BMS_TempProbe4/BMS_TempProbe5:[6,0,21,22,23,24,25,26,6]",tempMaxCellIndex,极值数据,0x06,int,1.0,1.0,250.0,
+最高温度值,有效值范围：0～250（数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,BMS_5_BatTemp_EPT_0x1BA,"BMS_TotalTempProbe/BMS_TempProbe_Index/BMS_TempProbe0/BMS_TempProbe1/BMS_TempProbe2/BMS_TempProbe3/BMS_TempProbe4/BMS_TempProbe5:[6,0,21,22,23,24,25,26,26]",tempMax,极值数据,0x06,int,1.0,-40.0,210.0,℃
+最低温度子系统号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,/,1,tempMinSystemId,极值数据,0x06,,,,,
+最低温度探针序号,有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_5_BatTemp_EPT_0x1BA,"BMS_TotalTempProbe/BMS_TempProbe_Index/BMS_TempProbe0/BMS_TempProbe1/BMS_TempProbe2/BMS_TempProbe3/BMS_TempProbe4/BMS_TempProbe5:[6,0,21,22,23,24,25,26,1]",tempMinCellIndex,极值数据,0x06,int,1.0,1.0,250.0,
+最低温度值,有效值范围：0～250（数值偏移量40℃，表示-40℃～+210℃），最小计量单元：1℃，“0xFE”表示异常，“0xFF”表示无效。,BMS_5_BatTemp_EPT_0x1BA,"BMS_TotalTempProbe/BMS_TempProbe_Index/BMS_TempProbe0/BMS_TempProbe1/BMS_TempProbe2/BMS_TempProbe3/BMS_TempProbe4/BMS_TempProbe5:[6,0,21,22,23,24,25,26,21]",tempMin,极值数据,0x06,int,1.0,-40.0,210.0,℃
+最高报警等级,"为当前发生的故障中的最高等级值，有效值范围：0～3，“0”表示无故障；“1”表示1级故障，指代不影响车辆正常行驶的故障；“2”表示2级故障，指代影响车辆性能，需驾驶员限制行驶的故障；“3”表示3级故障，为最高级别故障，指代驾驶员应立即停车处理或请求救援的故障；具体等级对应的故障内容由厂商自行定义；
+VCU_PCUFailSta：
+0x0：No Error
+0x1：Error
+VCU_PCUFailSta=0x1时，
+VCU_SysFailSta(1~6级)
+VCU_SysFailSta=0x4,5,6,国标上报3级故障，
+VCU_SysFailSta=0x2,3,国标上报2级故障，
+VCU_SysFailSta=0x1国标上报1级故障。",CCU_VehInfo_BAC_0X1A0,"VCU_PCUFailSta/VCU_SysFailSta:[1,1,1],[1,2,2],[1,3,2],[1,4,3],[1,5,3],[1,6,3],[0,6,0]",level,报警数据,0x07,,,,,
+温度差异报警,0x1:温度差异报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_TempDifferWrning,tempDiffAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+电池高温报警,0x1:电池高温报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_HighTempWrning,battHighTempAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+车载储能装置类型过压报警,0x1:车载储能装置类型过压报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_BatteryOverVolWrning,storageOverVoltAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+车载储能装置类型欠压报警,0x1:车载储能装置类型欠压报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_BatteryUnderrVolWrning,storageUnderVoltAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+SOC低报警,0x1:SOC低报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_LowSOCWrning,socLowAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+单体电池过压报警,0x1:单体电池过压报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_CellOverVolWrning,cellOverVoltAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+单体电池欠压报警,0x1:单体电池欠压报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_CellUnderrVolWrning,cellUnderVoltAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+SOC过高报警,0x1:SOC过高报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_HighSOCWrning,socHighAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+SOC跳变报警,0x1:SOC跳变报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_AbnormallSOCWrning,socJumpAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+可充电储能系统不匹配报警,0x1:可充电储能系统不匹配报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_BatterytSysMismatchingWrning,storageMismatchAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+电池单体一致性差报警,0x1:电池单体一致性差报警；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_CellInconsistencyWrning,cellInconsistentAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+绝缘报警,0x1:绝缘报警；0x0:正常,"BMS_A_GB_EPT_0x3FC
+BMS_1_MainState_BAC",BMS_InsulationWrningDistgsh,insulationAlm,报警数据,0x07,enum,1.0,0.0,3.0,
+DC-DC温度报警,0x1:DC-DC温度报警；0x0:正常,IPU_DCC_1_State_BAC,IPU_OverTemperatureFail,dcDcTempAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+制动系统报警,0x1:制动系统报警；0x0:正常,EHB_A_BOD_0x165,"EHB_FailureSts/EHB_EPB_FltSts/ESC_ESCorTCSFailed:[1,0,0,0x1],[0,1,0,0x1],[0,2,0,0x1],[0,0,1,0x1],[0,0,0,0x0]",brakeSysAlm,报警数据,0x07,enum,,,,
+DC-DC状态报警,0x1:DC-DC状态报警；0x0:正常,IPU_DCC_1_State_EPT_0x230,IPU_DCC_SysFailSta ,dcDcStatusAlm,报警数据,0x07,enum,1.0,0.0,4.0,
+驱动电机控制器温度报警,0x1:驱动电机控制器温度报警；0x0:正常,VCU_DispInfo_BAC_0x106,VCU_MCUHighTempWrning,motorCtrlTempAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+高压互锁状态报警,"0x0:正常,0x1:高压互锁状态报警",VCUF_L_Package_0x3FA,BMS_HighVolInterLockWrning ,highVoltageInterlockAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+驱动电机温度报警,0x1:驱动电机温度报警；0x0:正常,VCU_DispInfo_BAC_0x106,VCU_MotorHighTempWrning,driveMotorTempAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+车载储能装置类型过充,0x1:车载储能装置类型过充；0x0:正常,BMS_A_GB_EPT_0x3FC,BMS_BatteryOverChrgWrning,storageOverChargeAlm,报警数据,0x07,enum,1.0,0.0,1.0,
+可充电储能装置故障总数N1,N1个可充电储能装置故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,BMS_B_GB_EPT_0x3FD,"BMS_BatteryDTC_Num/BMS_BatteryDTC_List:[1,1,1]",n1,报警数据,0x07,,,,,
+可充电储能装置故障代码列表,扩展性数据，由厂商自行定义，可充电储能装置故障个数等于可充电储能装置故障总数N1。,BMS_B_GB_EPT_0x3FD,"BMS_BatteryDTC_Num/BMS_BatteryDTC_List:[1,1,1]",n1Data,报警数据,0x07,,,,,
+驱动电机故障总数 N2,N2个驱动电机故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,,"INV_4_ErrBits/INV_4_ErrBits:[3,3,1]",n2,报警数据,0x07,,,,,
+驱动电机故障代码列表,厂商自行定义，驱动电机故障个数等于驱动电机故障总数N2。,INV_4_Value_BAC_0XF4,"INV_4_ErrBits/INV_4_ErrBits:[3,3,3]",n2Data,报警数据,0x07,,,,,
+其他故障总数N4,N4个其他故障，有效值范围：0～252，“0xFE”表示异常，“0xFF”表示无效。,VCU_B_AccIPedal_BAC_0x82,"VCU_ErrAmount/VCU_ErrBit:[1,1,1]",n4,报警数据,0x07,,,,,
+其他故障代码列表,厂商自行定义，故障个数等于故障总数N4。,VCU_B_AccIPedal_BAC_0x82,"VCU_ErrAmount/VCU_ErrBit:[1,1,1]",n4Data,报警数据,0x07,,,,,
+可充电储能子系统个数,N个可充电储能子系统，有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_B_GB_EPT_0x3FD,"BMS_BatterySubSysNum/BMS_BatterySubSysCod:[1,1,1]",bms_B_GB_EPT,可充电储能装置电压数据,0x08,,,,,
+可充电储能子系统号,可充电储能子系统序号，有效值范围：1～250,BMS_B_GB_EPT_0x3FD,"BMS_BatterySubSysNum/BMS_BatterySubSysCod:[1,1,1]",subSystemId,可充电储能装置电压数据,0x08,int,1.0,0.0,15.0,
+可充电储能装置电压,,,"BMS_HVBatActlVoltage/BMS_HVBatActlVoltageV:[0,1,0],[249.9,1,249.9],[500,1,500],[1000,1,1000],[1000,0,1000]",voltage,可充电储能装置电压数据,0x08,float,,,,
+可充电储能装置电流,,BMS_1_MainState_BAC_0X11D,BMS_ActlExchgCurnt,current,可充电储能装置电压数据,0x08,float,0.1,-1000.0,1000.0,A
+本帧起始电池序号,"当本帧单体个数超过 200时 ,应拆分成多帧数据进行传输 ,有
+效值范围 :1~65531",,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,1]",batteryIndex,可充电储能装置电压数据,0x08,int,1.0,0.0,255.0,
+本帧单体电池总数,,BMS_C_GB_EPT_0x3FE,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,3]",frameNum,可充电储能装置电压数据,0x08,int,1.0,0.0,255.0,
+单体电池电压,,,"BMS_Cell_Index/BMS_TotalCellNo/BMS_CellVol0/BMS_CellVol1/BMS_CellVol2:[1,3,1234,2345,3456,2345]",batteryVoltage,可充电储能装置电压数据,0x08,,,,,
+可充电储能子系统个数,N个可充电储能子系统，有效值范围：1～250，“0xFE”表示异常，“0xFF”表示无效。,BMS_B_GB_EPT_0x3FD,"BMS_BatterySubSysNum/BMS_BatterySubSysCod:[1,1,1]",bms_B_GB_EPT,可充电储能装置温度数据,0x09,,,,,
+可充电储能子系统号,可充电储能子系统序号，有效值范围：1～250,BMS_B_GB_EPT_0x3FD,"BMS_BatterySubSysNum/BMS_BatterySubSysCod:[1,1,1]",subSystemId;,可充电储能装置温度数据,0x09,,,,,
+可充电储能温度探针个数,"N个温度探针，有效值范围：1～65531，“0xFF,0xFE”表示异常，“0xFF,0xFF”表示无效。",BMS_D_GB_EPT_0x3FF,"BMS_TotalTempProbe/BMS_TempProbe_Index/BMS_TempProbe0/BMS_TempProbe1/BMS_TempProbe2/BMS_TempProbe3/BMS_TempProbe4/BMS_TempProbe5:[6,0,21,22,23,24,25,26,6]",proberNum,可充电储能装置温度数据,0x09,,,,,
+可充电储能子系统各温度探针检测到的温度值,有效值范围：0～165 （数值偏移量40℃，表示-40℃～+125℃），最小计量单元：1℃，“0xFF”表示无效。,BMS_D_GB_EPT_0x3FF,"BMS_BatterySubSysNum/BMS_BatterySubSysCod/BMS_TotalTempProbe/BMS_TempProbe0:[1,1,1,37,37]",temp,可充电储能装置温度数据,0x09,,,,,

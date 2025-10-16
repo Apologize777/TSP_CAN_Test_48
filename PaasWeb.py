@@ -22,12 +22,11 @@ class PaasWeb:
         self.user_defined_data_request_url = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/unpackNew"
         self.user_defined_data_request_url_gb = "https://paas-devop.jenhoo.cn/dst-apis/services/platformtenant/api/data/raw"
         self.session = None
-        self.access_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2ZWhpY2xlTW9kZWxJZHMiOm51bGwsInVzZXJfbmFtZSI6InRpYW50aWFuIiwicm9sZUlkIjoyLCJhY2NvdW50VHlwZSI6MCwidHlwZSI6bnVsbCwidGVuYW50U3ViSWQiOjg1ODEwNTMsImF1dGhvcml0aWVzIjpbIlJPTEVfVEVOQU5UX0FETUlOIl0sImNsaWVudF9pZCI6IndlYl9hcHAiLCJ1c2FibGUiOnRydWUsInNjb3BlIjpbIm9wZW5pZCJdLCJncmFkZSI6MCwidGVuYW50SWQiOjEsImN1c3RvbWVySWQiOm51bGwsImFjdGl2YXRlIjpudWxsLCJleHAiOjE3NjAwMDQwNzQsImlhdCI6MTc1OTk5Njg3NCwianRpIjoiYTd4dTRQZDRfV0J6bktTR2VRai1xeGtSQjZBIn0.fNjff8SXCH3lFnM2n9I1Jsf18E3v8teE7NC5ikPNr3R35b6XPr7rbBx5pgg9dXH8fN3Z8hFI4ZRH2y7jhJXxCNJ0MF7lBEVvVVNro47Z_klHz6Nea3EtKiOyZRTZrsfJbUqUn6FKP4ZyB4gBYCYhGzLZpqTbwfoOKneIb-snJ4dg2HN3tbvhyXjgbexdzb84Aw4md-H-Ur2Ywy5lFMuOAx4ooxwkTSPy194PP-25fClx8KMOs7eXuzBeoNrYoiGoAqsbNKxQMdeK4ejla-98TugOJ66omiEaqhX0yiCY-4KaqXS3nCZIAe7UUbNsihJZ8bkgvi1LUgcRvKHldcsacw"
+        self.access_token = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2ZWhpY2xlTW9kZWxJZHMiOm51bGwsInVzZXJfbmFtZSI6InRpYW50aWFuIiwicm9sZUlkIjoyLCJhY2NvdW50VHlwZSI6MCwidHlwZSI6bnVsbCwidGVuYW50U3ViSWQiOjg1ODEwNTMsImF1dGhvcml0aWVzIjpbIlJPTEVfVEVOQU5UX0FETUlOIl0sImNsaWVudF9pZCI6IndlYl9hcHAiLCJ1c2FibGUiOnRydWUsInNjb3BlIjpbIm9wZW5pZCJdLCJncmFkZSI6MCwidGVuYW50SWQiOjEsImN1c3RvbWVySWQiOm51bGwsImFjdGl2YXRlIjpudWxsLCJleHAiOjE3NjA2NzY1MzAsImlhdCI6MTc2MDY2OTMzMCwianRpIjoiT1lOaHoxWF9Gd2RBdl9QZjRwbFVYOURWUGZnIn0.aK-vNHIfBuVkSI69wM3p-OmlxSyqINDdsD0qXyJC93zH4tAannvOdPfQRCXH4PvV1dNfgrDCXCSFSdwge5V5ojpsM4PEvjl8q3vqUpmoqzCQifp9QbOWCpSsVuiNAYHFJnJh5oTUT4_FG2HCv9FF69zuPkRlXB8wLL45G6845YotHFC31Wc_AiPPibQJiY3WY7TMMwwICg0Sqfb25slK4jMhNDAjFMIVIV3G3KgCYvjd8X31fxt2M_i_VioCPVk4GYDL2AGmIKxYtMouRGYyYG0jjMSJxWt6FzsyNjsXck0T7bgL6A9pM2TEziCnhNivamsXxMLEpDo3kVOaup_NeA"
         self.random_uuid = None
         self.headers = {
             'Content-Type': 'application/json'
         }
-        self.session = requests.Session()
         # self.login_and_scrape()
     def save_base64_image(self,base64_str, filename):
         img_data = base64.b64decode(base64_str)
@@ -156,6 +155,7 @@ class PaasWeb:
     
     
     def query_data(self, vin, gb_data = True) -> json:
+        self.session = requests.Session()
         try:
             headers = {
                 "Authorization": f"Bearer {self.access_token}",
