@@ -114,17 +114,14 @@ BCM软件版本号,,BCM_Sofeware_num,softwareVersionBCM,上报车辆信息,0x1B,
 终端绑定状态,"0x01：已绑定；0x00：未绑定_x000D_
 镁佳车机：设置无效0xff",123456,bindState,自定义信息标志,0x8A,,,,,
 程序版本切换控制状态,0x01:锁车版本；0x00：非锁车版本,VCU_Version,ctlState,自定义信息标志,0x8A,enum,1,0,3,
-"锁车控制状态
-（VCU反馈状态）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速; 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockState,自定义信息标志,0x8A,enum,,,,
+锁车控制状态（VCU反馈状态）,0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速; 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockState,自定义信息标志,0x8A,enum,,,,
 本次充电电量,"精度0.01kwh, 在开始充电时间开始计算充电电量 w = u*i*t , 以1秒钟的计算频率. 电压取电池电压,电流取电池电流,下次充电重新计算.",BMS_SingleChrgEnergy,lastCharge,自定义信息标志,0x8A,float,0.1,0,6553.5,kwh
-"VCU版本号
-（软件版本号）","VCU版本号, 高字节在前，低字节在后_x000D_
+VCU版本号,"VCU版本号, 高字节在前，低字节在后_x000D_
 2022/10/26：字符串格式，占位8byte，填写VCU软件版本号后7byte，例如：SV01.01。该字段为客户定制要求，车辆监管平台已在“车辆信息”中展示，这里不需要重复展示。",VCU_Sofeware_num,vcuVersion,自定义信息标志,0x8A,int,1,0,65535,
 车辆快慢充标志,0x00：非充电；0x01：快充；0x02：慢充,"VCU_ChrgSts/:[0,0],[1,0],[2,2],[2,2],[3,1]",qcFlag,自定义信息标志,0x8A,enum,1,0,5,
 锁车控制标志（下行指令输入）,0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速; 0x07：动力阻断,"CCM_SpeedLimitLevel/CCM_StopPwrCmd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3],[6,0,6],[7,0,7]",lockFlag,自定义信息标志,0x8A,enum,,,,
 故障数,车辆每次上电后发生的不同故障数量累计,123456,faultCount,自定义信息标志,0x8A,,,,,
-"车型识别
-(车辆型号)",详见后续章节车辆型号定义,123456,vehicleType,自定义信息标志,0x8A,,,,,
+车型识别(车辆型号),详见后续章节车辆型号定义,123456,vehicleType,自定义信息标志,0x8A,,,,,
 车载终端工作状态,"0x00: 无数据_x000D_
 0x01:工作_x000D_
 0x02: 休眠_x000D_
@@ -336,10 +333,8 @@ OBC软件版本号,与IPU软件版本号保持一致，高字节在前低字节�
 整车防盗状态,0x00：未设置；0x01：预设防；0x02：设防；0x03：报警,BCM_VehAlrmSysSt,antiTheftStatus,自定义整车状态,0x90,enum,1,0,3,
 高压状态,0x01:高压上电；0x02:高压下电,VCU_Hvpower,highVoltageState,自定义整车状态,0x90,enum,1,0,3,
 程序版本切换控制状态,0x01:锁车版本；0x00：非锁车版本,VCU_Version,versionControlStatus,自定义整车状态,0x90,enum,1,0,3,
-"锁车控制标志
-（下行指令输入）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,CCM_SpeedLimitLevel,lockControlSign,自定义整车状态,0x90,enum,1,0,3,
-"锁车控制状态
-（VCU反馈状态）",0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockControlStatus,自定义整车状态,0x90,enum,1,0,3,
+锁车控制标志（下行指令输入）,0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,CCM_SpeedLimitLevel,lockControlSign,自定义整车状态,0x90,enum,1,0,3,
+锁车控制状态（VCU反馈状态）,0x00：未限速；0x01：一级限速；0x02：二级限速；0x03：三级限速；0x04：四级限速（预留）；0x05：五级限速（预留）；0x06：库存融限速； 0x07：动力阻断,"VCU_SpeedLimitLevel/VCU_StopPwrStaFd:[0,1,7],[0,0,0],[1,0,1],[2,0,2],[3,0,3]",lockControlStatus,自定义整车状态,0x90,enum,1,0,3,
 保养提示,"0x00:正常   0x01：提示中_x000D_
 0xFE：异常，0xFF：无效；",123456,maintenanceTips,自定义整车状态,0x90,,,,,
 缴费提示,"0x00:正常   0x01：提示中_x000D_
@@ -380,7 +375,7 @@ OBC软件版本号,与IPU软件版本号保持一致，高字节在前低字节�
 右后轮胎气压,"分辨率：0.03_x000D_
 有效值：0.0 ~ 5.10_x000D_
 单位：Bar",TPMS_tyrepressure_RR,rearRightTirePressure,自定义整车状态,0x90,float,0.03,0,5.1,Bar
-空调开启/关闭状态,0x01:关；0x02:开,AC_HAVCState,airConditioningSwitch,空调状态,0x92,enum,1,0,3,
+空调开启/关闭状态,0x01:关；0x02:开,AC_HAVCState,airConditioningSwitch,空调状态,0x92,enum,1,1,2,
 循环模式,0x01：内循环，0x02：外循环,"AC_FreshReciState/:[0,2],[1,1],[2,255]",cycleMode,空调状态,0x92,enum,1,0,3,
 吹风模式,0x01：吹面，0x02：吹脚，0x03：吹面吹脚，0x04：吹脚吹窗，0x05：吹窗,"AC_AIRdistributionMode/:[0,1],[1,3],[2,2],[3,4],[4,5]",airOutletMode,空调状态,0x92,enum,1,0,7,
 空调制冷状态,0x01:关；0x02:开,"AC_ACstate/:[0,1],[1,2]",refrigerationSwitch,空调状态,0x92,enum,1,0,3,

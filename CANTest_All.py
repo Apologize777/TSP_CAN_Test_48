@@ -40,7 +40,7 @@ class CANTest_All(DbcParser,  PaasWeb):
         self.time_wait_for_server = 19
         # Add stop event flag
         self._stop_event = threading.Event()
-        self.vin = "CCMQUWEITESTAEBS7"  
+        self.vin = "LXWAERE19TT116626"  
         self.result = None  
         self.test_config_data  =  None #(testdata_combined_signal_dic, testdata_one_signal_dic)
         self.test_config_file = "paas_config\TSP_Test_Config_Data_EV48_with_attr.csv"
@@ -718,11 +718,11 @@ class CANTest_All(DbcParser,  PaasWeb):
             sig_data_expected_value = row.ExpectedValue
             type_code = row.数据项类型编码
             found_flag = False
-            if sig_data_code in ['vcuVersion']:
-                self.logger.info(f"DataItem {sig_data_name} not in this test: {tag}, skip it")
-                result_value_lst.append(None)
-                result_displayvalue_lst.append(None)    
-                continue
+            # if sig_data_code in ['vcuVersion']:
+            #     self.logger.info(f"DataItem {sig_data_name} not in this test: {tag}, skip it")
+            #     result_value_lst.append(None)
+            #     result_displayvalue_lst.append(None)    
+            #     continue
             for item in data:
                 # 在json_list中查找匹配的JSON对象
                 #{'hex': None, 'code': '0x01', 'name': '整车数据', 'name_i18n': None, 'bitLength': None, 'header': None, 'parseDetails': [{...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}, {...}], 'parseDetailGroups': None, 'subParseRestults': None, 'exceptionFlag': False, 'maySkip': True, 'headerDetails': None, 'arrayFlag': False}
@@ -1025,10 +1025,10 @@ if __name__ == "__main__":
     test_db = CANTest_All()
     test_db.get_test_config_data()
     test_db.connect_tsmaster(canfd=False)
-    test_db.run_can_test_combined_signal()
-    test_db.run_can_test_one_signal()
-    test_db.add_summary()
-    # test_db.re_generate_report()
+    # test_db.run_can_test_combined_signal()
+    # test_db.run_can_test_one_signal()
+    # test_db.add_summary()
+    test_db.re_generate_report()
     
     # test_db.run_test_all()
     # test_db.run_can_test()

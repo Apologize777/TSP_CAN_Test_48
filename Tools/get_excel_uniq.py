@@ -10,7 +10,7 @@ import pandas as pd
 #     print(item)
 class Get_Dataitem:   
     def __init__(self):
-        self.file_path = "C:\\Users\\zjiam\\TSP_CAN_GB_Test_Result\\TSP_CAN_Test_Result_EV48_QW_SV0402_2025_10_31_1525.xlsx"
+        self.file_path = "C:\\Users\\zjiam\\TSP_CAN_GB_Test_Result\\TSP_CAN_Test_Result_2025_11_12_1341 - 副本.xlsx"
         
     def get_excel_uniq(self,tittle):
         df = pd.read_excel("D:\TEMP_TASK\EV48_整车测试问题统计_V1.2_07021752.xlsx",sheet_name="Bug",header=0)
@@ -395,6 +395,7 @@ class Get_Dataitem:
                 combined_df.to_excel(writer, sheet_name=f'filtered_', index=False)
             
             print(f"✅ 完成！结果已保存到 filtered_{target_dataitem} sheet")
+            os.startfile(tempfile)
             
            
         else:
@@ -406,7 +407,7 @@ class Get_Dataitem:
 if __name__ == "__main__":
     processor = Get_Dataitem()
     # result = processor.process_failed_dataitems()
-    result = processor.simple_filter_excel(["空调开启/关闭状态",""])
+    result = processor.simple_filter_excel(["充电状态"])
     
     
 # # 使用示例
