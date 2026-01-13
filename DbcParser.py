@@ -11,11 +11,10 @@ from TSMasterController import *
 class DbcParser(TSMasterController):
     def __init__(self):
         super().__init__()
-        # self.TSMASTER.__init__()
         self.logger = logging.getLogger(self.__class__.__name__)
         self.logger.info(f"Initialized {self.__class__.__name__}")
         self.message = None
-        self.can_channel_id = 0 # default channel id
+        self.can_channel_id = 0
         self.database1 = None
         self.database2 = None
         self.database3 = None
@@ -27,7 +26,6 @@ class DbcParser(TSMasterController):
     def load_dbc(self, dbc_file, dbc_file2, dbc_file3 = None):
         """
         加载DBC文件
-        
         :param dbc_file: 待加载的DBC文件的完整路径
         """
         self.database1 = cantools.db.load_file(dbc_file, encoding='gbk')
@@ -37,21 +35,14 @@ class DbcParser(TSMasterController):
     def verify_signal_value_from_received_message(self, can_id:str, can_datas:list, signal_name:str, expected_signal_value:int):
         """
         从 CAN 报文中获取指定信号名称的值并进行验证。
-        
         :param can_id: 要过滤出来的消息id, 16进制字符串形式，0x不用写，比如：1A0
-        
         :param can_datas: 接收到的 CAN 报文（bytes 或 bytearray）组成的列表
-        
         :param signal_name: 期望获取的信号名称（str）
-
         :param expected_signal_value: 期望获取的信号要验证的值
-        
         :return: 找打对应的信号名称的期望值返回True，否则返回False
         """
         frame_id = eval('0x' + can_id)
-
         singal_values = []
-        
         for data in can_datas:
             # 解码 CAN 报文
             decoded_message = self.database.decode_message(frame_id, data, decode_choices=False)
@@ -59,12 +50,12 @@ class DbcParser(TSMasterController):
 
             # 获取指定信号的值
             if signal_name in decoded_message:
+                # 检查指定的 signal_name 是否在解码后的报文中，若存在则获取其值并添加到 singal_values 列表中
                 singal_values.append(int(decoded_message[signal_name]))
             else:
                 raise ValueError(f"信号名称 '{signal_name}' 不存在于报文中")
-
         print(singal_values)
-        
+        # 最后检查期望的信号值是否在 singal_values 列表中
         if int(expected_signal_value) in singal_values:
             return True
         else:
@@ -73,29 +64,22 @@ class DbcParser(TSMasterController):
     def generate_can_message_by_signal_name(self,  *args, **kwargs):
         """
         通过信号名和信号值来生成待发送的报文。
-
         有2种情况：
         一、只提供1组信号名和信号值；
         二、提供2组或以上信号名和信号值，这种情况下，信号名必须是同一报文ID下面的，否则会报错
-        
         :param args: 信号名称和值的键值对，例如：'signal1', value1, 'signal2', value2, ...
         信号要发送的物理值，必需是十进制数
-        
         :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
-        
         :param kwargs: SysPwrMode=True ,当messageID = 416 且SysPwrMode不在信号列表内时,是否设置系统电源模式为ON, default:True
-        
         :return: 封装后的消息id, 数据，周期值
         """
         msg_data = {}
         message = None
-        channel_id = 0 # default channel id
-        channel_id = 0 # default channel id
+        channel_id = 0
         # 遍历所有报文，查找包含该信号的报文
         for msg in self.database.messages:
             if args[0] in msg.signal_tree:
                 message = msg
-                channel_id = 0
                 channel_id = 0
                 break
         if not message:
@@ -113,21 +97,6 @@ class DbcParser(TSMasterController):
                     channel_id = 2
                     break
         if not message:
-            print(f'{args[0]} not found in dbc1,tring to find it in dbc2')
-            for msg in self.database2.messages:
-                if args[0] in msg.signal_tree:
-                    message = msg
-                    channel_id = 1
-                    break
-        if not message:
-            print(f'{args[0]} not found in dbc2,tring to find it in dbc3')
-            for msg in self.database3.messages:
-                if args[0] in msg.signal_tree:
-                    message = msg
-                    channel_id = 2
-                    break
-        if not message:
-            # print(f"信号名{signal_name}未找到")
             raise Exception("信号名未找到")
 
 ##        # 打印报文信息  
@@ -146,49 +115,40 @@ class DbcParser(TSMasterController):
                     value = int(raw_value)
             else:
                 value = 0
-             
             msg_data[signal.name] = value
-        powermode = True
-        if 'SysPwrMode' in kwargs.keys():
-            powermode = kwargs['SysPwrMode']
+
         powermode = True
         if 'SysPwrMode' in kwargs.keys():
             powermode = kwargs['SysPwrMode']
         if message.frame_id == 416: # 0x1A0，ME11电源模式
             if not "BCM_SysPwrMode" in args[::2]  and powermode: 
                 msg_data["BCM_SysPwrMode"] = 2
-            if not "BCM_SysPwrMode" in args[::2]  and powermode: 
-                msg_data["BCM_SysPwrMode"] = 2
             msg_data["BCM_SysPwrModeV"] = 1
         if message.frame_id == 491: # 0x1EB
             if not "HU_vSetDis" in args[::2]:
                 msg_data["HU_vSetDis"] = 30 # 该信号的最小值为30
-        
         if message.frame_id == 285: # 0x11D
             if not "BMS_PwrTrainConnectSta" in args[::2]:
-                msg_data["BMS_PwrTrainConnectSta"] = 1 # set   动力电池断开告警关闭      
+                msg_data["BMS_PwrTrainConnectSta"] = 1 # set 动力电池断开告警关闭
 
-        # 编码报文
+        # 码报文并返回结果
         encoded_data = message.encode(msg_data)
-##        print(f"Message Data: {encoded_data}")
-
-        return message.frame_id, encoded_data, message.cycle_time, channel_id
         return message.frame_id, encoded_data, message.cycle_time, channel_id
 
     def generate_can_message_boundary_value(self, msg_id:int, *args):
-        """
-      
-        """
         msg_data = {}
         message = None
         print(os.path.curdir)
+        # 检查目录是否存在，如果不存在则创建
+        dir_path = './paas_config'
+        if not os.path.exists(dir_path):
+            os.makedirs(dir_path)
         # 遍历所有报文，查找包含该信号的报文
         message = self.database.get_message_by_frame_id(msg_id)
         lst = []
-        with open(f'./libraries/paas_config/signalsof {str(msg_id)}.txt','w', encoding = 'utf-8') as f:
+        with open(f'./paas_config/signalsof {str(msg_id)}.txt','w', encoding = 'utf-8') as f:
             for signal in message.signals:
                 print(dir(signal))
-                # f.write(f'{key}:signal.key' for key in signal.keys())
                 dic ={
                     f'signal name: {signal.name},\
                          signal minimum: {signal.minimum}, signal maximum: {signal.maximum}, signal initial: {signal.initial},\
@@ -203,14 +163,9 @@ class DbcParser(TSMasterController):
                                 signal choice_to_number:{signal.choice_to_number}, signal conversion: {signal.conversion}]}}\n')
            
     def generate_can_signal_attr(self, *args):
-        """
-        generate service msg test data as excel file
-        """
         msg_data = {}
         message = None
         print(os.path.curdir)
-        #get all message of dbc
-        # message = self.database.get_message_by_frame_id(msg_id)
         '''signal name FCM_ABALevel, signal conversion: NamedSignalConversion(scale=1, offset=0, choices={7: 'reversed', 6: 'reversed', 5: 'reversed', 4: 'reversed', 3: 'level 3', 2: 'level 2', 1: 'level 1', 0: 'level 0'}, is_float=False), \
             signal minimum: 0, signal maximum: 7, signal is_float: False, signal choices: OrderedDict([(7, 'reversed'), (6, 'reversed'), (5, 'reversed'), (4, 'reversed'), (3, 'level 3'), (2, 'level 2'), (1, 'level 1'), (0, 'level 0')]), \
                 signal choice_to_number:<bound method Signal.choice_to_number of signal('FCM_ABALevel', 311, 3, 'big_endian', False, 0, 1, 0, 0, 7, 'None', False, None, {7: 'reversed', 6: 'reversed', 5: 'reversed', 4: 'reversed', 3: 'level 3', 2: 'level 2', 1: 'level 1', 0: 'level 0'}, 0, {None: 'ABA level to the ESP HBA'})>, signal is_signed:False
@@ -222,25 +177,15 @@ class DbcParser(TSMasterController):
         max_value_map = []	
         typical_value_map = []
         invalid_value_map = []
-        #creat df of each signal
-        # usecols = ["企标名称", "数据项编码","数据项类型名称","数据项类型编码","信号名称","CAN_ID"]		
-        # df = pd.read_excel("paas_config\~$TSP_Test_Config_Data_EV48_with_attr.xlsx", header= 0)
         tempdic = {}
         with open("send_data_frame_dic_combined_0.json", 'r', encoding='utf-8') as jsonfile:    
             tempdic = json.load(jsonfile)
-        
-        # def gen_msg(message):
-        #     for msg in message:
-        #         yield msg
-        # messages = gen_msg(self.database.messages)
-        pattern = r"'big_endian', False, (.*?), False"  #'big_endian', False, 12400, 0.5, -6200, -6200, 6200, 'Nm', False  : canmin,resolution,offset,min,max
+
+        pattern = r"'big_endian', False, (.*?), False"
         for k,v in tempdic.items():
             print(k,v)
             sig_frame_id = int(k)
-        # for i in df.index:
             flag = False
-            # sig_name = df.at[i,"信号名称"].strip() 
-            # sig_frame_id = int(df.at[i,"CAN_ID"],16) # STR'0xAB' to INT 0xAB
             message = self.database1.get_message_by_frame_id(sig_frame_id)
             if not message:
                 # print(f"信号名{signal_name}未找到")
@@ -275,25 +220,10 @@ class DbcParser(TSMasterController):
                         max_value_map.append('NULL')
                         raise Warning(f'NO signal.choice_to_number attribute in signal {sig_name}, please check!')
                     flag = True
-            # if not flag:
-        #         sig_data_not_fufilled.append(i)
-        # for k in sig_data_not_fufilled:
-        #     print (df.at[k,"信号名称"])
-        # #creat new df 
-        # new_df = pd.DataFrame(index=df.index)
-        # new_df['value_tpye'] = sig_value_tpye_map
-        # new_df['resolution'] = sig_value_resolution_map
-        # new_df['min_value'] = min_value_map
-        # new_df['max_value'] = max_value_map
-        # temp_df = pd.concat([df, new_df], axis=1)
-        # temp_df.to_excel("./libraries/paas_config/paas_config_new.xlsx", index=False)  # index=False 表示不写入行索引
-        
     def  get_frame_id_by_signal_name (self, signal_name:str)->tuple:
         """
         get frame_id by signal name,
-        
         :param signal_name
-        
         :return: frame_id, channel_id
         """
         for message in self.database1.messages:
@@ -316,11 +246,8 @@ class DbcParser(TSMasterController):
         return None, None
         
     def add_unit (self):
-        """add unit tittle
-        """
         df = pd.read_excel("../paas_config/paas_config_data_enmu_prased.xlsx",header= 0)
-        df = df.replace(np.nan, None) #treat nan as None
-
+        df = df.replace(np.nan, None)
         prased_lst = []
         unit_lst = []
         for row in df.itertuples():
@@ -407,16 +334,6 @@ class DbcParser(TSMasterController):
             else:
                 value = 0
             msg_data[signal.name] = value
-
-        # if self.message.frame_id == 416: # 0x1A0，ME11电源模式
-        #     if not "BCM_SysPwrMode" in signal_value_dic.keys(): 
-        #         msg_data["BCM_SysPwrMode"] = 2
-        #     msg_data["BCM_SysPwrModeV"] = 1
-
-        # if self.message.frame_id == 491: # 0x1EB
-        #     if not "HU_vSetDis" in signal_value_dic.keys():
-        #         msg_data["HU_vSetDis"] = 30 # 该信号的最小值为30
-
         # 编码报文
         encoded_data = self.message.encode(msg_data)
         return encoded_data
